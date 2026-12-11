@@ -172,6 +172,13 @@ Characters are drawn at 72% of the canvas and nudged down 6% to leave headroom.
 ![squid in a beanie](examples/squid-beanie-on-ink-blue.png)
 ![robot in a beanie](examples/robot-beanie-on-ink-blue.png)
 
+## Other styles
+
+`styles/` holds prompt files for looks that are deliberately NOT the pixel
+art, drawn standalone with Grok and never run through the layer pipeline.
+Currently `styles/figurative-surreal.md`: old-master figurative painting
+with one surreal substitution.
+
 ## Style rules
 
 Dark, premium, restrained. Crisp square pixels, nearest-neighbour scaling, one
