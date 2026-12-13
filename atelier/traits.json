@@ -20,18 +20,18 @@
     "format": {
       "Bust": {
         "weight": 45,
-        "prompt": "a close bust portrait, head and shoulders filling a square frame, one figure only",
+        "prompt": "a close bust portrait, head and shoulders filling a square canvas, one figure only",
         "ar": "1:1"
       },
       "Figure": {
         "weight": 25,
-        "prompt": "one seated full figure in classical drapery, no other figures",
-        "ar": "2:3"
+        "prompt": "one seated full figure in classical drapery composed within a square canvas, no other figures",
+        "ar": "1:1"
       },
       "Scene": {
         "weight": 30,
-        "prompt": "a wide scene with several figures and a place, no single hero",
-        "ar": "3:2"
+        "prompt": "a scene with several figures and a place composed within a square canvas, no single hero",
+        "ar": "1:1"
       }
     },
     "subject": {
@@ -208,23 +208,23 @@
     "light": {
       "Single candle": {
         "weight": 40,
-        "prompt": "lit by a single candle, chiaroscuro from one side"
+        "prompt": "lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible"
       },
       "Moonlight": {
         "weight": 25,
-        "prompt": "cold moonlight from above, long soft shadows"
+        "prompt": "cold moonlight falling from above and outside the frame, long soft shadows, no moon visible"
       },
       "Storm light": {
         "weight": 20,
-        "prompt": "storm light, a bruised sky breaking open behind"
+        "prompt": "storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen"
       },
       "Golden hour": {
         "weight": 10,
-        "prompt": "low golden-hour light raking across from the side"
+        "prompt": "low golden-hour light raking in from one side, warm edges, the sun itself out of frame"
       },
       "Divine shaft": {
         "weight": 5,
-        "prompt": "a single divine shaft of light from high above, everything else in darkness"
+        "prompt": "a single shaft of light from high above and out of frame, everything else in darkness"
       }
     },
     "surface": {
@@ -336,6 +336,11 @@
     "Figurative Surreal never rolls impossible=None: reroll until it has one.",
     "A Squid subject never rolls impossible=Squid.",
     "Frame and Mark are metadata-only for now; composite them later so the painting file stays clean.",
-    "Cameo (hidden squid) is a Scene-only trait, not a rule; most scenes have none."
-  ]
+    "Cameo (hidden squid) is a Scene-only trait, not a rule; most scenes have none.",
+    "Light values describe the quality of light only; the source (candle, moon, sun) stays out of frame and is never the subject."
+  ],
+  "canvas": {
+    "aspect": "1:1",
+    "note": "Every Atelier token is painted on the same square canvas regardless of format."
+  }
 }
