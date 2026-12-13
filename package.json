@@ -5,10 +5,12 @@
   "description": "Pocket Pixels: a pixel-art NFT collection built from layered PNG traits.",
   "type": "module",
   "scripts": {
-    "dev": "node site/server.mjs",
+    "dev": "node atelier/site/server.mjs",
+    "dev:pixels": "node site/server.mjs",
     "compose": "node scripts/compose.mjs",
     "compose:all": "node scripts/compose.mjs --all",
-    "generate": "node scripts/generate.mjs"
+    "generate": "node scripts/generate.mjs",
+    "atelier:collect": "node scripts/atelier-collect.mjs"
   },
   "dependencies": {
     "sharp": "^0.33.5"

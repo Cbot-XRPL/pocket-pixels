@@ -98,9 +98,7 @@ function parseCombo(m, params) {
 }
 const readBody = (req) => new Promise((resolve, reject) => { let b = ""; req.on("data", (d) => (b += d)); req.on("end", () => resolve(b)); req.on("error", reject); });
 
-const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
-  const p = url.pathname.replace(/^\/+/, "");
+export async function handlePixels(req, res, url, p) {
   try {
     if (req.method === "GET" && (p === "" || p === "index.html")) return sendFile(res, path.join(here, "index.html"));
     if (req.method === "GET" && (p === "app.js" || p === "style.css")) return sendFile(res, path.join(here, p));
@@ -177,6 +175,14 @@ const server = http.createServer(async (req, res) => {
     console.error(err);
     send(res, 500, String(err?.message ?? err), "text/plain");
   }
-});
+}
 
-server.listen(port, "127.0.0.1", () => console.log(`pocket-pixels home page on http://127.0.0.1:${port}`));
+// Run directly: serve the pixel builder on its own. Imported by the Atelier
+// site, it is mounted under /pixels/ instead.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
+    return handlePixels(req, res, url, url.pathname.replace(/^\/+/, ""));
+  });
+  server.listen(port, "127.0.0.1", () => console.log(`pocket-pixels builder on http://127.0.0.1:${port}`));
+}

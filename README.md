@@ -37,7 +37,18 @@ plate `#0F3D8A`, no glow. Together they are the CCLU app icon.
 | `ink-glow-soft` | Dark ink navy, soft turquoise glow lower right.        |
 | `ink-glow-grid` | Dark ink navy, turquoise glow, faint pixel grid.       |
 
-## Home page
+## Atelier site (the live one)
+
+```sh
+npm run dev          # Atelier gallery, piece pages and rarity on http://127.0.0.1:4610
+```
+
+`atelier/site/` serves the painted collection from `atelier/collection.json`
+(built by `npm run atelier:collect`, which copies painted recipes into
+`atelier/gallery/` and computes rarity). The older pixel-art builder is parked
+at `/pixels/` on the same server, or on its own with `npm run dev:pixels`.
+
+## Pixel builder page (parked)
 
 ```sh
 npm run dev        # http://127.0.0.1:4610  (PORT overrides)
