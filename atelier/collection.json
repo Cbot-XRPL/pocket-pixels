@@ -554,7 +554,7 @@
       "name": "The Creation of Adam, after Michelangelo, at Golden Hour",
       "image": "gallery/025.jpg",
       "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Michelangelo's Creation of Adam staged exactly: a reclining figure on a green slope at the left reaching out, a bearded figure in a swirl of drapery and attendants at the right reaching back, two index fingers nearly touching across the void; the reclining figure is a tin robot, the reaching god an old Greek philosopher, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners. A palette of crimson, gold and black with a touch of cobalt, used boldly and saturated where the light hits; low golden-hour light raking in from one side, warm edges, the sun itself out of frame; freshly varnished, deep glossy darks. A squid-shaped stain on the canvas edge. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
-      "hide": "a faint squid-shaped stain in the paint texture near an edge",
+      "hide": "no visible squid; the corner is dark ground",
       "traits": {
         "format": "Homage",
         "scene": "The Creation of Adam",
@@ -566,7 +566,7 @@
         "surface": "Fresh varnish",
         "impossible": "None"
       },
-      "painted": 1797131972343.737,
+      "painted": 1797132049679.1917,
       "rarity": 166.16222222222223,
       "rank": 1
     },
@@ -1059,5 +1059,5 @@
     }
   },
   "count": 29,
-  "updated": 1797131990313
+  "updated": 1797132061027
 }
