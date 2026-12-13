@@ -424,7 +424,8 @@
     "Every piece hides a small pale squid somewhere.",
     "Light values describe the quality of light only; the source stays out of frame.",
     "Every token is painted on the same square canvas.",
-    "Palette spans the whole spectrum; no house colour. Grisaille and Zorn are rare."
+    "Palette spans the whole spectrum; no house colour. Grisaille and Zorn are rare.",
+    "The hidden squid is a detail, never a subject: small, low-contrast, never in the corner at full size."
   ],
   "canvas": {
     "aspect": "1:1",
@@ -534,11 +535,11 @@
   "hides": [
     "a tiny squid hidden in the pattern of a fabric, nearly invisible",
     "the shadow on the wall quietly forms the shape of a squid",
-    "a squid shape in the clouds or smoke, easy to miss",
+    "a faint squid shape in the clouds or smoke, easy to miss",
     "a small squid carved into a piece of furniture or stone",
-    "a squid-shaped stain on the canvas edge",
+    "a faint squid-shaped stain in the paint texture near an edge",
     "a squid reflected faintly in a glass or metal surface",
     "a squid as a small hat badge, button or ring",
-    "a tiny pale squid somewhere in the picture, easy to miss"
+    "a very small pale squid tucked into a dark corner, no bigger than a hand, easy to miss"
   ]
 }

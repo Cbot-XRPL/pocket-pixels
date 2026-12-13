@@ -12,12 +12,15 @@
       "light": "Golden hour",
       "surface": "Fresh varnish",
       "impossible": "None",
-      "hide": "a squid-shaped stain on the canvas edge",
+      "hide": "a faint squid-shaped stain in the paint texture near an edge",
       "name": "The Creation of Adam, after Michelangelo, at Golden Hour",
       "ar": "1:1",
       "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Michelangelo's Creation of Adam staged exactly: a reclining figure on a green slope at the left reaching out, a bearded figure in a swirl of drapery and attendants at the right reaching back, two index fingers nearly touching across the void; the reclining figure is a tin robot, the reaching god an old Greek philosopher, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners. A palette of crimson, gold and black with a touch of cobalt, used boldly and saturated where the light hits; low golden-hour light raking in from one side, warm edges, the sun itself out of frame; freshly varnished, deep glossy darks. A squid-shaped stain on the canvas edge. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
-      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-08-24-081-atelier-s701-1-the-creation-of-adam-1.jpg",
-      "drawId": "lEf6AeXA_d"
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-19-32-343-atelier-s701-fix-1.jpg",
+      "drawId": "lEf6AeXA_d",
+      "edits": [
+        "corner repainted: prominent squid removed"
+      ]
     }
   ]
 }

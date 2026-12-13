@@ -64,7 +64,7 @@ export function prompt(recipe) {
     cap(sentence([p("medium"), p("metal")].filter(Boolean).join("; "))),
     cap(sentence([`a palette of ${p("palette")}, used boldly and saturated where the light hits`, p("light"), p("surface")].filter(Boolean).join("; "))),
     cap(sentence(p("impossible"))),
-    cap(sentence(recipe.hide)),
+    cap(sentence(recipe.hide ? `${recipe.hide}; the squid is a tiny detail, not a subject` : "")),
     T.closing,
     "No text, no border, no visible frame.",
   ].filter(Boolean);
