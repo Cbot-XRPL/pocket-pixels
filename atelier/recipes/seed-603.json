@@ -1,0 +1,25 @@
+{
+  "seed": 603,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Philosopher",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on linen",
+      "metal": "None",
+      "palette": "Fever",
+      "light": "Storm light",
+      "surface": "Matte, unvarnished",
+      "impossible": "Smoke",
+      "look": "a young philosopher drawing geometry in sand with a stick",
+      "pose": "seen from slightly below, monumental",
+      "hide": "the shadow on the wall quietly forms the shape of a squid",
+      "name": "Portrait of a Philosopher Unravelling",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A young philosopher drawing geometry in sand with a stick, seen from slightly below, monumental, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on linen, fine canvas weave visible at the corners. A palette of hot pink, acid lime, cadmium orange and black, loud and feverish, used boldly and saturated where the light hits; storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen; unvarnished, matte, the raw paint surface. One surreal substitution: a figure unravels into drifting smoke from the shoulders up. The shadow on the wall quietly forms the shape of a squid. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T02-00-35-440-atelier-s603-1-philosopher-1.jpg",
+      "drawId": "d_7qRXQPNh"
+    }
+  ]
+}

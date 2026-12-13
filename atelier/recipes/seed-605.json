@@ -1,0 +1,25 @@
+{
+  "seed": 605,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Figure",
+      "scene": "Stag",
+      "manner": "Tenebrist",
+      "medium": "Oil on linen",
+      "metal": "Burnished gold ground",
+      "palette": "Fever",
+      "light": "Moonlight",
+      "surface": "Craquelure",
+      "impossible": "None",
+      "look": "a stag with great antlers, turned toward the viewer",
+      "pose": "seen from slightly below, monumental",
+      "hide": "a tiny squid hidden in the pattern of a fabric, nearly invisible",
+      "name": "Seated Stag on Gold Ground",
+      "ar": "1:1",
+      "prompt": "An oil painting in pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork over a dark ground, thick lights and thin glazed shadows. A stag with great antlers, turned toward the viewer, seen from slightly below, monumental, one seated full figure in classical drapery composed within a square canvas, no other figures. Oil on linen, fine canvas weave visible at the corners; the whole background is burnished gold leaf like a Sienese icon, mirror-bright with faint punched tooling, the figures painted directly on the gold. A palette of hot pink, acid lime, cadmium orange and black, loud and feverish, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; an old craquelure network of fine age cracks across the paint. A tiny squid hidden in the pattern of a fabric, nearly invisible. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T02-01-29-335-atelier-s605-1-stag-1.jpg",
+      "drawId": "II9a_lf8TE"
+    }
+  ]
+}

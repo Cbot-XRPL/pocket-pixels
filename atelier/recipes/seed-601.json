@@ -1,0 +1,23 @@
+{
+  "seed": 601,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Scene",
+      "scene": "The Hearth",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on linen",
+      "metal": "Gold leaf accents",
+      "palette": "Sea Glass",
+      "light": "Moonlight",
+      "surface": "Fresh varnish",
+      "impossible": "Squid",
+      "hide": "a tiny pale squid somewhere in the picture, easy to miss",
+      "name": "The Hearth in Gold Leaf",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A dark winter room with a fire out of frame throwing warm light, a window onto snow over mountains, figures in heavy coats each different: a grizzled skeleton captain warming his bones, a soot-blackened foundry robot with one glowing eye feeding the fire, a muse in a dark peplos reading, a grizzled old hound asleep on a cloak; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Oil on linen, fine canvas weave visible at the corners; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. A palette of pale sea-glass green, turquoise, sand and coral pink, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. One surreal substitution: in place of a head, a pale luminous squid, tentacles falling like hair. A tiny pale squid somewhere in the picture, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T01-59-44-119-atelier-s601-1-the-hearth-1.jpg",
+      "drawId": "yrJQmxWNvy"
+    }
+  ]
+}

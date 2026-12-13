@@ -1,0 +1,23 @@
+{
+  "seed": 604,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Scene",
+      "scene": "The Teahouse",
+      "manner": "Figurative Surreal",
+      "medium": "Egg tempera on gesso",
+      "metal": "Bronze powder",
+      "palette": "Sea Glass",
+      "light": "Single candle",
+      "surface": "Matte, unvarnished",
+      "impossible": "Squid",
+      "hide": "a squid as a small hat badge, button or ring",
+      "name": "The Teahouse in Bronze",
+      "ar": "1:1",
+      "prompt": "An oil painting in a contemporary figurative old-master manner: anatomically precise, classical pose, layered glazes over a textured ground, soft canvas weave, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. A tatami room open onto a pond and a distant mountain at dusk, a paper lantern glowing, figures at a low table each different: a delicate silver robot in a chiton pouring tea, an old Greek philosopher cross-legged, a skeleton navigator studying a chart, a young scholar with ink-stained fingers; shoji screens, a hanging scroll; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Egg tempera on a white gesso panel, fine hatched strokes, matte and luminous; bronze powder dusted into the wet paint, a rough warm sparkle. A palette of pale sea-glass green, turquoise, sand and coral pink, used boldly and saturated where the light hits; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; unvarnished, matte, the raw paint surface. One surreal substitution: in place of a head, a pale luminous squid, tentacles falling like hair. A squid as a small hat badge, button or ring. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T02-01-06-293-atelier-s604-1-the-teahouse-1.jpg",
+      "drawId": "VsVshtYUHA"
+    }
+  ]
+}
