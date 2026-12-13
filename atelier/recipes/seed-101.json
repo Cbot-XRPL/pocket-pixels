@@ -1,0 +1,22 @@
+{
+  "seed": 101,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Homage",
+      "scene": "The Last Supper",
+      "manner": "Spontaneous Realism",
+      "medium": "Egg tempera on gesso",
+      "metal": "None",
+      "palette": "Cobalt & Ash",
+      "light": "Single candle",
+      "surface": "Craquelure",
+      "impossible": "None",
+      "name": "The Last Supper, after Leonardo by Candlelight",
+      "ar": "1:1",
+      "prompt": "Expressive oil, spontaneous realism, alla prima: the focal point rendered tightly and dissolving into loose abstraction at the edges, heavy impasto and palette-knife strokes left visible, paint splatter, flicks and thin drips, scraped and dragged passages, raw unfinished energy. The Last Supper composition after Leonardo, a long table facing the viewer with thirteen seated figures in a dark hall, but the company is skeleton pirates, tin robots, Greek philosophers and scholars, and the centre seat is taken by a great pale squid, bread and goblets on the cloth, a reimagining of a famous painting's composition within a square canvas. Egg tempera on a white gesso panel, fine hatched strokes, matte and luminous. Cobalt blue, ash grey, bone white and black; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; an old craquelure network of fine age cracks across the paint. Somewhere in the picture a small pale squid is hidden, easy to miss. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T00-40-58-213-atelier-s101-1-the-last-supper-1.jpg",
+      "drawId": "aFD21kc9Mn"
+    }
+  ]
+}

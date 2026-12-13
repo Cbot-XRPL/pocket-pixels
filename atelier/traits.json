@@ -3,7 +3,6 @@
   "description": "One-of-one paintings from the Pocket Pixels world. Each token's traits are the recipe it was painted from.",
   "order": [
     "format",
-    "subject",
     "scene",
     "manner",
     "medium",
@@ -11,98 +10,200 @@
     "palette",
     "light",
     "surface",
-    "impossible",
-    "cameo",
-    "frame",
-    "mark"
+    "impossible"
   ],
   "traits": {
     "format": {
       "Bust": {
-        "weight": 45,
+        "weight": 40,
         "prompt": "a close bust portrait, head and shoulders filling a square canvas, one figure only",
         "ar": "1:1"
       },
       "Figure": {
-        "weight": 25,
+        "weight": 22,
         "prompt": "one seated full figure in classical drapery composed within a square canvas, no other figures",
         "ar": "1:1"
       },
       "Scene": {
-        "weight": 30,
+        "weight": 28,
         "prompt": "a scene with several figures and a place composed within a square canvas, no single hero",
+        "ar": "1:1"
+      },
+      "Homage": {
+        "weight": 10,
+        "prompt": "a reimagining of a famous painting's composition within a square canvas",
         "ar": "1:1"
       }
     },
-    "subject": {
-      "_when": {
-        "format": [
+    "scene": {
+      "_doc": "The Scene trait holds the subject name for busts and figures, the place for scenes, the master's picture for homages.",
+      "Squid": {
+        "formats": [
           "Bust",
           "Figure"
-        ]
-      },
-      "Squid": {
-        "weight": 30,
+        ],
+        "weight": 26,
         "prompt": "a great pale squid, its eye and the curl of its mantle"
       },
       "Robot": {
-        "weight": 22,
+        "formats": [
+          "Bust",
+          "Figure"
+        ],
+        "weight": 20,
         "prompt": "an antique boxy tin robot with two round glass eyes, in a dark velvet coat with a lace collar"
       },
       "Pirate": {
-        "weight": 18,
+        "formats": [
+          "Bust",
+          "Figure"
+        ],
+        "weight": 16,
         "prompt": "a skeleton pirate in a tricorn hat and red brocade coat"
       },
       "Scholar": {
-        "weight": 12,
+        "formats": [
+          "Bust",
+          "Figure"
+        ],
+        "weight": 10,
         "prompt": "a scholar in heavy drapery at a dark table with an open book and a brass instrument"
       },
-      "Hound": {
+      "Muse": {
+        "formats": [
+          "Bust",
+          "Figure"
+        ],
         "weight": 8,
+        "prompt": "a Greek muse in a white chiton with a laurel wreath, holding a lyre"
+      },
+      "Philosopher": {
+        "formats": [
+          "Bust",
+          "Figure"
+        ],
+        "weight": 8,
+        "prompt": "an old Greek philosopher with a grey beard, bare-shouldered in a himation, one hand raised mid-argument"
+      },
+      "Hound": {
+        "formats": [
+          "Bust",
+          "Figure"
+        ],
+        "weight": 5,
         "prompt": "a lean hunting hound, alert, in a collar of worn leather"
       },
       "Stag": {
-        "weight": 6,
+        "formats": [
+          "Bust",
+          "Figure"
+        ],
+        "weight": 4,
         "prompt": "a stag with great antlers, turned toward the viewer"
       },
-      "Sailor": {
-        "weight": 4,
-        "prompt": "a weathered sailor in a torn shirt holding a coil of rope"
-      }
-    },
-    "scene": {
-      "_when": {
-        "format": [
-          "Scene"
-        ]
+      "Oracle": {
+        "formats": [
+          "Bust",
+          "Figure"
+        ],
+        "weight": 3,
+        "prompt": "the Oracle of Delphi, veiled, seated on a bronze tripod in rising vapour"
       },
       "The Harbour": {
-        "weight": 22,
+        "formats": [
+          "Scene"
+        ],
+        "weight": 18,
         "prompt": "a night harbour of tall ships and lanterns, a crowd of sailors unloading crates, black water"
       },
       "The Banquet": {
-        "weight": 18,
+        "formats": [
+          "Scene"
+        ],
+        "weight": 15,
         "prompt": "a baroque banquet table crowded with skeletons, scholars and a tin robot, goblets, gold cloth, curtains"
       },
+      "The Symposium": {
+        "formats": [
+          "Scene"
+        ],
+        "weight": 14,
+        "prompt": "a Greek symposium, philosophers reclining on couches with wine cups, marble columns, a tin robot pouring from an amphora"
+      },
       "The Hunt": {
-        "weight": 16,
+        "formats": [
+          "Scene"
+        ],
+        "weight": 13,
         "prompt": "a crowded stag hunt after Rubens, riders, hounds and horses tangled in motion"
       },
       "The Wreck": {
-        "weight": 14,
+        "formats": [
+          "Scene"
+        ],
+        "weight": 12,
         "prompt": "sailors and a giant squid tangled on the deck of a ship in a storm"
       },
       "The Atelier": {
-        "weight": 12,
-        "prompt": "a painter's studio by candlelight, canvases stacked against the walls, a robot sitting for its portrait"
+        "formats": [
+          "Scene"
+        ],
+        "weight": 11,
+        "prompt": "a painter's studio, canvases stacked against the walls, a robot sitting for its portrait"
       },
       "The Teahouse": {
-        "weight": 10,
+        "formats": [
+          "Scene"
+        ],
+        "weight": 9,
         "prompt": "a tatami room open to a pond and a distant mountain, figures at a low table, a paper lantern"
       },
       "The Hearth": {
+        "formats": [
+          "Scene"
+        ],
         "weight": 8,
-        "prompt": "a dark winter room, a fire, a window onto snow over mountains, figures in heavy coats"
+        "prompt": "a dark winter room, a fire out of frame, a window onto snow over mountains, figures in heavy coats"
+      },
+      "The Last Supper": {
+        "formats": [
+          "Homage"
+        ],
+        "weight": 35,
+        "after": "Leonardo",
+        "prompt": "the Last Supper composition after Leonardo, a long table facing the viewer with thirteen seated figures in a dark hall, but the company is skeleton pirates, tin robots, Greek philosophers and scholars, and the centre seat is taken by a great pale squid, bread and goblets on the cloth"
+      },
+      "La Gioconda": {
+        "formats": [
+          "Homage"
+        ],
+        "weight": 30,
+        "after": "Leonardo",
+        "prompt": "La Gioconda after Leonardo, a half-length seated sitter with folded hands before a hazy winding landscape, but the sitter is an antique tin robot in a dark Renaissance gown with the famous faint smile on its tin face"
+      },
+      "The Birth of Venus": {
+        "formats": [
+          "Homage"
+        ],
+        "weight": 15,
+        "after": "Botticelli",
+        "prompt": "the Birth of Venus after Botticelli, a figure standing in a great scallop shell on a calm sea with attendants to either side, but the figure rising from the shell is a pale luminous squid"
+      },
+      "Girl with a Pearl Earring": {
+        "formats": [
+          "Homage"
+        ],
+        "weight": 12,
+        "after": "Vermeer",
+        "prompt": "Girl with a Pearl Earring after Vermeer, a head turned over the shoulder in a blue and gold turban against a dark ground, but the sitter is a skeleton pirate, the pearl still catching the light"
+      },
+      "The Creation of Adam": {
+        "formats": [
+          "Homage"
+        ],
+        "weight": 8,
+        "after": "Michelangelo",
+        "prompt": "the Creation of Adam after Michelangelo, two outstretched hands nearly touching across a void, one a human hand and one a tin robot's hand"
       }
     },
     "manner": {
@@ -282,65 +383,44 @@
         "weight": 1,
         "prompt": "one surreal substitution: the forms softly melting downward like wax"
       }
-    },
-    "frame": {
-      "_metadataOnly": true,
-      "Raw canvas": {
-        "weight": 45
-      },
-      "Gilded baroque": {
-        "weight": 25
-      },
-      "Black Dutch ripple": {
-        "weight": 15
-      },
-      "Tabernacle": {
-        "weight": 10
-      },
-      "Museum floater": {
-        "weight": 5
-      }
-    },
-    "mark": {
-      "_metadataOnly": true,
-      "Unsigned": {
-        "weight": 50
-      },
-      "Monogram": {
-        "weight": 30
-      },
-      "Red chop seal": {
-        "weight": 15
-      },
-      "Wax seal": {
-        "weight": 5
-      }
-    },
-    "cameo": {
-      "_when": {
-        "format": [
-          "Scene"
-        ]
-      },
-      "None": {
-        "weight": 65,
-        "prompt": ""
-      },
-      "Hidden squid": {
-        "weight": 35,
-        "prompt": "somewhere in the scene a small pale squid is hidden, easy to miss"
-      }
     }
   },
   "rules": [
     "Figurative Surreal never rolls impossible=None: reroll until it has one.",
-    "A Squid subject never rolls impossible=Squid.",
-    "Frame and Mark are metadata-only for now; composite them later so the painting file stays clean.",
-    "Cameo (hidden squid) is a Scene-only trait, not a rule; most scenes have none.",
-    "Light values describe the quality of light only; the source (candle, moon, sun) stays out of frame and is never the subject."
+    "A Squid scene value never rolls impossible=Squid.",
+    "Homage never rolls an Impossible Element: the twist is the cast.",
+    "Every piece hides a small pale squid somewhere.",
+    "Light values describe the quality of light only; the source stays out of frame.",
+    "Every token is painted on the same square canvas."
   ],
   "canvas": {
     "aspect": "1:1",
     "note": "Every Atelier token is painted on the same square canvas regardless of format."
+  },
+  "signature": "somewhere in the picture a small pale squid is hidden, easy to miss",
+  "naming": {
+    "metal": {
+      "Gold leaf accents": "in Gold Leaf",
+      "Silver leaf": "in Silver",
+      "Bronze powder": "in Bronze",
+      "Burnished gold ground": "on Gold Ground",
+      "Palladium leaf": "in Palladium",
+      "Shell gold": "in Shell Gold"
+    },
+    "impossible": {
+      "Star field": "with a Star Field",
+      "Squid": "with a Squid's Head",
+      "Smoke": "Unravelling",
+      "Gold-leaf blot": "with a Gold Blot",
+      "Hidden second face": "with a Second Face",
+      "Melting": "Melting"
+    },
+    "light": {
+      "Single candle": "by Candlelight",
+      "Moonlight": "by Moonlight",
+      "Storm light": "in Storm Light",
+      "Golden hour": "at Golden Hour",
+      "Divine shaft": "Under the Shaft"
+    }
   }
 }

@@ -175,15 +175,20 @@ Characters are drawn at 72% of the canvas and nudged down 6% to leave headroom.
 ## Atelier (painted one-of-ones)
 
 A second collection in `atelier/`, separate from the pixel art: each token is
-a single Grok painting whose traits ARE the prompt recipe. `atelier/traits.json`
-holds Format (Bust / Figure / Scene with branded scenes), Subject, Manner,
-Medium & Support, Metal & Sheen, Palette, Light, Surface & Age, Impossible
-Element, Cameo (hidden squid, scenes only), plus metadata-only Frame and Mark.
+a single Grok painting whose traits ARE the prompt recipe, all on one square
+canvas, every piece hiding a small squid. `atelier/traits.json` holds nine
+traits: Format (Bust / Figure / Scene / Homage), Scene (the subject name, the
+place, or the master's picture), Manner, Medium & Support, Metal & Sheen,
+Palette, Light, Surface & Age, Impossible Element. Every token gets a name
+built from its recipe ("Portrait of a Robot in Gold Leaf", "The Last Supper,
+after Leonardo, by Candlelight").
 
 ```sh
 node scripts/atelier.mjs roll --count 8 --seed 7   # roll recipes -> atelier/recipes/seed-7.json
 node scripts/atelier.mjs prompt 7 4                # print recipe #4's prompt
 node scripts/atelier.mjs paint 7 4                 # paint it with Grok, record the image path
+node scripts/atelier.mjs roll --pin "scene=The Last Supper" --seed 101   # curated piece
+node scripts/atelier.mjs roll --stats 5000          # check the rarity distribution
 ```
 
 ## Other styles

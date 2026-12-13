@@ -23,24 +23,30 @@ function pick(rand, trait) {
   const vs = values(trait); const total = vs.reduce((s, [, v]) => s + v.weight, 0);
   let r = rand() * total; for (const [k, v] of vs) if ((r -= v.weight) < 0) return k; return vs.at(-1)[0];
 }
-function applies(trait, recipe) {
-  const when = T.traits[trait]._when; if (!when) return true;
-  return Object.entries(when).every(([t, allowed]) => allowed.includes(recipe[t]));
+function applies() { return true; }
+// Scene values are filtered by the rolled format (subject names for busts and
+// figures, places for scenes, master pictures for homages).
+function pickScene(rand, recipe) {
+  const vs = values("scene").filter(([, v]) => v.formats.includes(recipe.format));
+  const total = vs.reduce((s, [, v]) => s + v.weight, 0);
+  let r = rand() * total; for (const [k, v] of vs) if ((r -= v.weight) < 0) return k; return vs.at(-1)[0];
 }
-export function roll(rand) {
+export function roll(rand, pins = {}) {
   const recipe = {};
   for (const trait of T.order) {
     if (!applies(trait, recipe)) continue;
-    let v = pick(rand, trait);
-    if (trait === "impossible" && recipe.manner === "Figurative Surreal") while (v === "None") v = pick(rand, "impossible");
-    if (trait === "impossible" && recipe.subject === "Squid") while (v === "Squid") v = pick(rand, "impossible"); // a squid with a squid head is no substitution
+    if (pins[trait]) { recipe[trait] = pins[trait]; continue; }
+    let v = trait === "scene" ? pickScene(rand, recipe) : pick(rand, trait);
+    if (trait === "impossible" && recipe.format === "Homage") v = "None";
+    if (trait === "impossible" && recipe.manner === "Figurative Surreal" && recipe.format !== "Homage") while (v === "None") v = pick(rand, "impossible");
+    if (trait === "impossible" && recipe.scene === "Squid") while (v === "Squid") v = pick(rand, "impossible"); // a squid with a squid head is no substitution
     recipe[trait] = v;
   }
   return recipe;
 }
 export function prompt(recipe) {
   const p = (trait) => (recipe[trait] ? T.traits[trait][recipe[trait]].prompt ?? "" : "");
-  const what = recipe.format === "Scene" ? p("scene") : p("subject");
+  const what = p("scene");
   const sentence = (s) => (s ? s.trim().replace(/[.;,]?$/, ".") : "");
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
   const parts = [
@@ -49,24 +55,42 @@ export function prompt(recipe) {
     cap(sentence([p("medium"), p("metal")].filter(Boolean).join("; "))),
     cap(sentence([p("palette"), p("light"), p("surface")].filter(Boolean).join("; "))),
     cap(sentence(p("impossible"))),
-    cap(sentence(p("cameo"))),
+    cap(sentence(T.signature)),
     "No text, no border, no visible frame.",
   ].filter(Boolean);
   return parts.join(" ").replace(/\s+/g, " ");
 }
 const ar = (recipe) => T.traits.format[recipe.format].ar;
-const file = (seed) => path.join(root, "atelier/recipes", `seed-${seed}.json`);
+export function name(recipe) {
+  const sc = T.traits.scene[recipe.scene];
+  const base = recipe.format === "Bust" ? `Portrait of a ${recipe.scene}`
+    : recipe.format === "Figure" ? `Seated ${recipe.scene}`
+    : recipe.format === "Homage" ? `${recipe.scene}, after ${sc.after}`
+    : recipe.scene;
+  const N = T.naming;
+  const epithet = (recipe.metal !== "None" && N.metal[recipe.metal]) || (recipe.impossible !== "None" && N.impossible[recipe.impossible]) || N.light[recipe.light];
+  return epithet ? `${base} ${epithet}` : base;
+}
+const file = (seed) => path.join(root, "atelier/recipes", `seed-${String(seed)}.json`);
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 if (cmd === "roll") {
   const seed = Number(args.seed ?? 1), count = Number(args.count ?? 6);
+  if (args.stats) { // distribution check: node scripts/atelier.mjs roll --stats 5000
+    const n = Number(args.stats), rand = mulberry32(seed), tally = {};
+    for (let i = 0; i < n; i++) for (const [k, v] of Object.entries(roll(rand))) ((tally[k] ??= {})[v] = (tally[k][v] ?? 0) + 1);
+    for (const [k, t] of Object.entries(tally)) console.log(k.padEnd(11), Object.entries(t).sort((a, b) => b[1] - a[1]).map(([v, c]) => `${v} ${(100 * c / n).toFixed(0)}%`).join("  "));
+    process.exit(0);
+  }
   const rand = mulberry32(seed);
   // Freeze the prompt and aspect into the recipe: later manifest edits must
   // never silently change what an already-rolled token gets painted from.
-  const recipes = Array.from({ length: count }, (_, i) => { const r = { id: i + 1, ...roll(rand) }; return { ...r, ar: ar(r), prompt: prompt(r) }; });
+  const pins = Object.fromEntries((args.pin ?? "").split(",").filter(Boolean).map((kv) => kv.split("=").map((x) => x.trim())));
+  if (pins.scene && !pins.format) pins.format = T.traits.scene[pins.scene]?.formats[0];
+  const recipes = Array.from({ length: count }, (_, i) => { const r = { id: i + 1, ...roll(rand, pins) }; return { ...r, name: name(r), ar: ar(r), prompt: prompt(r) }; });
   await mkdir(path.dirname(file(seed)), { recursive: true });
   await writeFile(file(seed), JSON.stringify({ seed, recipes }, null, 2) + "\n");
-  for (const r of recipes) console.log(`#${r.id}  ${r.format.padEnd(6)} ${(r.scene ?? r.subject).padEnd(12)} ${r.manner.padEnd(20)} ${r.medium.padEnd(20)} ${r.metal.padEnd(21)} ${r.palette.padEnd(14)} ${r.light.padEnd(13)} ${r.surface.padEnd(18)} ${r.impossible}`);
+  for (const r of recipes) console.log(`#${String(r.id).padEnd(3)} ${r.name.padEnd(44)} ${r.format.padEnd(6)} ${r.manner.padEnd(20)} ${r.medium.padEnd(20)} ${r.metal.padEnd(21)} ${r.palette.padEnd(14)} ${r.light.padEnd(13)} ${r.surface.padEnd(18)} ${r.impossible}`);
   console.log(`\nwrote ${path.relative(root, file(seed))}`);
 } else if (cmd === "prompt") {
   const [seed, id] = pos.map(Number);
@@ -76,7 +100,7 @@ if (cmd === "roll") {
   const [seed, id] = pos.map(Number);
   const data = JSON.parse(await readFile(file(seed), "utf8"));
   const r = data.recipes.find((x) => x.id === id);
-  const label = `atelier-s${seed}-${id}-${slug(r.scene ?? r.subject)}`;
+  const label = `atelier-s${seed}-${id}-${slug(r.scene)}`;
   const { stdout } = await run("cclu", ["draw", "--engine", "grok", "--n", "1", "--ar", r.ar ?? ar(r), "--label", label, "--json", r.prompt ?? prompt(r)], { maxBuffer: 1 << 24 });
   const line = stdout.trim().split("\n").pop();
   const out = JSON.parse(line);
