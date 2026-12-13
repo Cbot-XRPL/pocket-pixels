@@ -12,6 +12,7 @@ const TRAIT_LABEL = { format: "Format", scene: "Scene", manner: "Manner", medium
 const SWATCH = { "Earth & Bone": ["#6b4a2b","#c8a24a","#e8dcc3","#5a4e6b"], "Crimson & Gold": ["#8c1b1b","#d8b365","#111","#2c4c8c"], "Viridian & Rose": ["#1f6b55","#c2617a","#efe6d2"], "Violet & Saffron": ["#4a2a6b","#e6a632","#b5551e"], "Peacock": ["#0f6f73","#1f8a4c","#1d3f9c","#c2187a"], "Venetian": ["#9b2d20","#e3c15c","#1f3c88","#f1e9d8"], "Sea Glass": ["#a9d3c3","#4fb6b4","#d9c5a0","#ee8c7a"], "Fever": ["#ff3d8a","#b8ff3a","#ff7a1a","#111"], "Prussian & Copper": ["#0f2f5c","#4a8f7b","#b5612f"], "Olive & Plum": ["#6b6b2e","#4a1f3c","#9c7a8f","#e8e2d6"], "Cobalt & Ash": ["#2a4fb8","#8a8a8a","#eee8dc","#111"], "Zorn": ["#c69b3b","#c23b22","#111","#f3efe6"], "Grisaille": ["#f0ece3","#9a9a9a","#4a4a4a","#111"], "Verdigris": ["#3f9a7a","#7fb5a0","#111"] };
 const dots = (pal) => el("span", { class: "palette-dots", "aria-hidden": "true" }, (SWATCH[pal] ?? []).map((c) => el("i", { style: `background:${c}` })));
 const pct = (x) => `${(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`;
+const src = (t) => `/${t.image}?v=${Math.round(t.painted ?? 0)}`;
 const pad = (n) => `No. ${String(n).padStart(3, "0")}`;
 
 const [coll, T] = await Promise.all([fetch("/api/collection").then((r) => r.json()), fetch("/api/traits").then((r) => r.json())]);
@@ -51,7 +52,7 @@ function renderGallery() {
       el("p", { class: "eyebrow" }, "One-of-one paintings"),
       el("h1", {}, "Pocket Pixels Atelier"),
       el("p", { class: "lede" }, coll.description),
-      el("div", { class: "wall", id: "wall" }, featured.map((t, i) => el("img", { src: `/${t.image}`, alt: "", class: i === 0 ? "on" : "", "data-token": t.token })),
+      el("div", { class: "wall", id: "wall" }, featured.map((t, i) => el("img", { src: src(t), alt: "", class: i === 0 ? "on" : "", "data-token": t.token })),
         el("div", { class: "wall-cap" }, el("span", { class: "t", id: "wall-title" }, featured[0]?.name ?? ""), el("a", { href: `/piece/${featured[0]?.token}`, id: "wall-link" }, "View piece →"))),
       el("dl", { class: "stats" },
         el("div", {}, el("dt", {}, "Pieces"), el("dd", {}, coll.count)),
@@ -83,7 +84,7 @@ function renderGallery() {
 }
 function card(t) {
   return el("a", { class: "card", href: `/piece/${t.token}` },
-    el("img", { src: `/${t.image}`, alt: t.name, width: 1024, height: 1024, loading: "lazy" }),
+    el("img", { src: src(t), alt: t.name, width: 1024, height: 1024, loading: "lazy" }),
     el("span", { class: `rank-pill${t.rank <= 3 ? " top" : ""}` }, `#${t.rank}`),
     el("div", { class: "hover", "aria-hidden": "true" }, el("span", { class: "badge" }, t.traits.format), el("span", { class: "badge" }, t.traits.medium), el("span", { class: "badge" }, t.traits.light), t.traits.impossible !== "None" ? el("span", { class: "badge" }, t.traits.impossible) : ""),
     el("div", { class: "cap" },
@@ -101,9 +102,9 @@ function renderPiece(n) {
   app.replaceChildren(
     el("article", { class: "piece" },
       el("div", {},
-        el("div", { class: "piece-art", onclick: () => openLightbox(t.token), title: "Open full size" }, el("img", { src: `/${t.image}`, alt: t.name, width: 1024, height: 1024 })),
+        el("div", { class: "piece-art", onclick: () => openLightbox(t.token), title: "Open full size" }, el("img", { src: src(t), alt: t.name, width: 1024, height: 1024 })),
         el("p", { class: "zoom-hint" }, "Click the painting to view full size · ", el("span", { class: "kbd" }, "←"), " ", el("span", { class: "kbd" }, "→"), " to move between pieces"),
-        el("div", { class: "thumbs", "aria-label": "All pieces" }, tokens.map((x) => el("a", { href: `/piece/${x.token}`, "aria-current": x.token === n ? "true" : null, title: x.name }, el("img", { src: `/${x.image}`, alt: "", loading: "lazy" }))))),
+        el("div", { class: "thumbs", "aria-label": "All pieces" }, tokens.map((x) => el("a", { href: `/piece/${x.token}`, "aria-current": x.token === n ? "true" : null, title: x.name }, el("img", { src: src(x), alt: "", loading: "lazy" }))))),
       el("div", {},
         el("header", { class: "piece-head" },
           el("div", { class: "num" }, pad(t.token)),
@@ -118,7 +119,7 @@ function renderPiece(n) {
             el("span", { class: "bar" }, el("i", { style: `width:${Math.max(2, s.designed * 100)}%` })));
         })),
         el("div", { class: "share-row" },
-          el("a", { class: "btn", href: `/${t.image}`, download: `atelier-${String(t.token).padStart(3, "0")}.jpg` }, "Download"),
+          el("a", { class: "btn", href: src(t), download: `atelier-${String(t.token).padStart(3, "0")}.jpg` }, "Download"),
           el("button", { class: "btn", type: "button", onclick: async (e) => { try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Link copied"; setTimeout(() => (e.target.textContent = "Copy link"), 1500); } catch {} } }, "Copy link")),
         el("details", { class: "details" }, el("summary", {}, "Details of this piece"),
           el("div", { class: "body" },
@@ -133,7 +134,7 @@ function renderPiece(n) {
 
 // ---- lightbox + keyboard ----
 const lb = $("#lightbox"); let lbToken = null;
-function openLightbox(tok) { const t = byToken.get(tok); if (!t) return; lbToken = tok; $("#lb-img").src = `/${t.image}`; $("#lb-img").alt = t.name; $("#lb-cap").textContent = `${pad(t.token)} · ${t.name}`; lb.hidden = false; document.body.style.overflow = "hidden"; $("#lb-close").focus(); }
+function openLightbox(tok) { const t = byToken.get(tok); if (!t) return; lbToken = tok; $("#lb-img").src = src(t); $("#lb-img").alt = t.name; $("#lb-cap").textContent = `${pad(t.token)} · ${t.name}`; lb.hidden = false; document.body.style.overflow = "hidden"; $("#lb-close").focus(); }
 function closeLightbox() { lb.hidden = true; document.body.style.overflow = ""; }
 function stepLightbox(d) { const i = tokens.findIndex((x) => x.token === lbToken); const nx = tokens[(i + d + tokens.length) % tokens.length]; openLightbox(nx.token); }
 $("#lb-close").addEventListener("click", closeLightbox);

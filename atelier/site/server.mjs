@@ -14,7 +14,7 @@ const port = Number(process.env.PORT ?? 4610);
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 
 function send(res, status, body, type = "application/json; charset=utf-8", extra = {}) {
-  res.writeHead(status, { "content-type": type, "cache-control": "no-store", ...extra }); res.end(body);
+  res.writeHead(status, { "content-type": type, "cache-control": "no-store, no-cache, must-revalidate", pragma: "no-cache", expires: "0", ...extra }); res.end(body);
 }
 async function sendFile(res, abs) {
   try { send(res, 200, await readFile(abs), MIME[path.extname(abs)] ?? "application/octet-stream"); }
