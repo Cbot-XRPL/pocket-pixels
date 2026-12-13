@@ -171,7 +171,7 @@
         ],
         "weight": 35,
         "after": "Leonardo",
-        "prompt": "the Last Supper composition after Leonardo, a long table facing the viewer with thirteen seated figures in a dark hall, but the company is skeleton pirates, tin robots, Greek philosophers and scholars, and the centre seat is taken by a great pale squid, bread and goblets on the cloth"
+        "prompt": "Leonardo's Last Supper staged exactly: the refectory in deep one-point perspective with a coffered ceiling and tapestried walls, three windows behind opening onto a pale evening landscape, a long table draped in white cloth facing the viewer with bread, plates and wine, thirteen figures seated along the far side in four agitated groups of three, hands gesturing, leaning, arguing; the calm centre figure apart from the rest is a robed man whose head is a pale squid, the same size as the others; the disciples are skeleton pirates in tricorns, antique tin robots, grey-bearded Greek philosophers and hooded scholars"
       },
       "La Gioconda": {
         "formats": [
@@ -179,7 +179,7 @@
         ],
         "weight": 30,
         "after": "Leonardo",
-        "prompt": "La Gioconda after Leonardo, a half-length seated sitter with folded hands before a hazy winding landscape, but the sitter is an antique tin robot in a dark Renaissance gown with the famous faint smile on its tin face"
+        "prompt": "Leonardo's Mona Lisa staged exactly: a half-length sitter in three-quarter turn, hands folded left over right on a chair arm, dark sleeves and a thin veil, a loggia balustrade behind, a hazy blue-green landscape of winding road, bridge and river in sfumato; the sitter is an antique tin robot, dented and worn, riveted plates, with the faint knowing smile on its tin face"
       },
       "The Birth of Venus": {
         "formats": [
@@ -187,7 +187,7 @@
         ],
         "weight": 15,
         "after": "Botticelli",
-        "prompt": "the Birth of Venus after Botticelli, a figure standing in a great scallop shell on a calm sea with attendants to either side, but the figure rising from the shell is a pale luminous squid"
+        "prompt": "Botticelli's Birth of Venus staged exactly: a great scallop shell on a pale green sea, the wind gods blowing from the left, the hour reaching with a cloak from the right, a flat decorative shore; standing in the shell is a pale luminous squid, mantle tall, tentacles trailing into the foam"
       },
       "Girl with a Pearl Earring": {
         "formats": [
@@ -195,7 +195,7 @@
         ],
         "weight": 12,
         "after": "Vermeer",
-        "prompt": "Girl with a Pearl Earring after Vermeer, a head turned over the shoulder in a blue and gold turban against a dark ground, but the sitter is a skeleton pirate, the pearl still catching the light"
+        "prompt": "Vermeer's Girl with a Pearl Earring staged exactly: head turned over the left shoulder toward the viewer, blue and gold turban, ochre jacket, a black ground, the pearl catching one point of light; the sitter is a skeleton pirate, bone jaw slightly open"
       },
       "The Creation of Adam": {
         "formats": [
@@ -203,25 +203,25 @@
         ],
         "weight": 8,
         "after": "Michelangelo",
-        "prompt": "the Creation of Adam after Michelangelo, two outstretched hands nearly touching across a void, one a human hand and one a tin robot's hand"
+        "prompt": "Michelangelo's Creation of Adam staged exactly: a reclining figure on a green slope at the left reaching out, a bearded figure in a swirl of drapery and attendants at the right reaching back, two index fingers nearly touching across the void; the reclining figure is a tin robot, the reaching god an old Greek philosopher"
       }
     },
     "manner": {
       "Spontaneous Realism": {
         "weight": 40,
-        "prompt": "expressive oil, spontaneous realism, alla prima: the focal point rendered tightly and dissolving into loose abstraction at the edges, heavy impasto and palette-knife strokes left visible, paint splatter, flicks and thin drips, scraped and dragged passages, raw unfinished energy"
+        "prompt": "a heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke"
       },
       "Gestural Neo-Baroque": {
         "weight": 30,
-        "prompt": "gestural neo-baroque oil in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter"
+        "prompt": "a heavy raw oil painting in gestural neo-baroque in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, figures half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter"
       },
       "Figurative Surreal": {
         "weight": 20,
-        "prompt": "contemporary figurative oil in an old-master manner: anatomically precise, classical pose, visible glazing and soft canvas texture, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka"
+        "prompt": "an oil painting in a contemporary figurative old-master manner: anatomically precise, classical pose, layered glazes over a textured ground, soft canvas weave, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka"
       },
       "Tenebrist": {
         "weight": 10,
-        "prompt": "pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork, oil glazes"
+        "prompt": "an oil painting in pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork over a dark ground, thick lights and thin glazed shadows"
       }
     },
     "medium": {
@@ -257,11 +257,11 @@
       },
       "Gold leaf accents": {
         "weight": 15,
-        "prompt": "real gold leaf laid into the brightest highlights and edges, small bright flakes catching the light"
+        "prompt": "real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint"
       },
       "Silver leaf": {
         "weight": 10,
-        "prompt": "passages of silver leaf, cool and mirror-bright, slightly tarnished at the edges"
+        "prompt": "passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges"
       },
       "Bronze powder": {
         "weight": 7,
@@ -269,7 +269,7 @@
       },
       "Burnished gold ground": {
         "weight": 5,
-        "prompt": "the entire background is a flat burnished gold-leaf ground like a Sienese icon panel, bright mirror gold with faint tooling, the figure painted directly on the gold"
+        "prompt": "the whole background is burnished gold leaf like a Sienese icon, mirror-bright with faint punched tooling, the figures painted directly on the gold"
       },
       "Palladium leaf": {
         "weight": 2,
@@ -422,5 +422,6 @@
       "Golden hour": "at Golden Hour",
       "Divine shaft": "Under the Shaft"
     }
-  }
+  },
+  "closing": "Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital."
 }

@@ -46,16 +46,18 @@ export function roll(rand, pins = {}) {
 }
 export function prompt(recipe) {
   const p = (trait) => (recipe[trait] ? T.traits[trait][recipe[trait]].prompt ?? "" : "");
-  const what = p("scene");
   const sentence = (s) => (s ? s.trim().replace(/[.;,]?$/, ".") : "");
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+  // Order matters to the model: how it is painted first, what it shows second,
+  // then materials and light, and the paint handling again to close.
   const parts = [
-    cap(sentence(`${p("manner")}`)),
-    cap(sentence(`${what}, ${p("format")}`)),
+    cap(sentence(p("manner"))),
+    cap(sentence(`${p("scene")}, ${p("format")}`)),
     cap(sentence([p("medium"), p("metal")].filter(Boolean).join("; "))),
     cap(sentence([p("palette"), p("light"), p("surface")].filter(Boolean).join("; "))),
     cap(sentence(p("impossible"))),
     cap(sentence(T.signature)),
+    T.closing,
     "No text, no border, no visible frame.",
   ].filter(Boolean);
   return parts.join(" ").replace(/\s+/g, " ");
