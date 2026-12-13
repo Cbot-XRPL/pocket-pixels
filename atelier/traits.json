@@ -114,7 +114,7 @@
           "Scene"
         ],
         "weight": 18,
-        "prompt": "a night harbour of tall ships and lanterns: a crowd unloading crates on a wet quay, each figure different: a skeleton boatswain in a striped shirt hauling rope, a drowned skeleton pirate with seaweed in his ribs sitting on a bollard, a squat rusted iron robot in a sailor's cap carrying a barrel, a young scholar with a ledger counting cargo, a one-eyed sailor with a lantern, a hound barking at the black water; masts and rigging against a bruised sky; no two figures share a costume, species or pose"
+        "prompt": "a night harbour of tall ships and lanterns: a crowd unloading crates on a wet quay, each figure different: a skeleton boatswain in a striped shirt hauling rope, a drowned skeleton pirate with seaweed in his ribs sitting on a bollard, a squat rusted iron robot in a sailor's cap carrying a barrel, a young scholar with a ledger counting cargo, a one-eyed sailor with a lantern; masts and rigging against a bruised sky; no two figures share a costume, species or pose"
       },
       "The Banquet": {
         "formats": [
@@ -149,7 +149,7 @@
           "Scene"
         ],
         "weight": 11,
-        "prompt": "a painter's studio by night: canvases stacked against the walls, an easel, jars of brushes, a clockwork robot with an exposed glass chest of turning gears sitting for its portrait in a Renaissance doublet, the painter a skeleton in a smock with a palette, a Greek muse leaning on the window ledge, a hound asleep under the table; no two figures share a costume, species or pose"
+        "prompt": "a painter's studio by night: canvases stacked against the walls, an easel, jars of brushes, a clockwork robot with an exposed glass chest of turning gears sitting for its portrait in a Renaissance doublet, the painter a skeleton in a smock with a palette, a Greek muse leaning on the window ledge fully draped in cloth; no two figures share a costume, species or pose"
       },
       "The Teahouse": {
         "formats": [
@@ -163,7 +163,7 @@
           "Scene"
         ],
         "weight": 8,
-        "prompt": "a dark winter room with a fire out of frame throwing warm light, a window onto snow over mountains, figures in heavy coats each different: a grizzled skeleton captain warming his bones, a soot-blackened foundry robot with one glowing eye feeding the fire, a muse in a dark peplos reading, a grizzled old hound asleep on a cloak; no two figures share a costume, species or pose"
+        "prompt": "a dark winter room with a fire out of frame throwing warm light, a window onto snow over mountains, figures in heavy coats each different: a grizzled skeleton captain warming his bones, a soot-blackened foundry robot with one glowing eye feeding the fire, a muse in a dark peplos reading; no two figures share a costume, species or pose"
       },
       "The Last Supper": {
         "formats": [
@@ -425,7 +425,8 @@
     "Light values describe the quality of light only; the source stays out of frame.",
     "Every token is painted on the same square canvas.",
     "Palette spans the whole spectrum; no house colour. Grisaille and Zorn are rare.",
-    "The hidden squid is a detail, never a subject: small, low-contrast, never in the corner at full size."
+    "The hidden squid is a detail, never a subject: small, low-contrast, never in the corner at full size.",
+    "Hounds appear only as the Hound subject or in The Hunt; no stray dogs in other scenes."
   ],
   "canvas": {
     "aspect": "1:1",
@@ -494,10 +495,10 @@
       "a scholar in a fur-lined gown holding an armillary sphere"
     ],
     "Muse": [
-      "a Greek muse in a white chiton with a laurel wreath, holding a lyre",
-      "a muse in a dark peplos with a theatre mask held aside, eyes closed",
-      "a muse with a scroll and stylus, hair bound in gold cord",
-      "a muse with a broken column and a crown of stars"
+      "a Greek muse in a white chiton with a laurel wreath, holding a lyre, fully draped",
+      "a muse in a dark peplos with a theatre mask held aside, eyes closed, fully draped",
+      "a muse with a scroll and stylus, hair bound in gold cord, fully draped",
+      "a muse with a broken column and a crown of stars, fully draped"
     ],
     "Philosopher": [
       "an old Greek philosopher with a grey beard, bare-shouldered in a himation, one hand raised mid-argument",
