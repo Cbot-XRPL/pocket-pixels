@@ -69,7 +69,7 @@ export function name(recipe) {
     : recipe.scene;
   const N = T.naming;
   const epithet = (recipe.metal !== "None" && N.metal[recipe.metal]) || (recipe.impossible !== "None" && N.impossible[recipe.impossible]) || N.light[recipe.light];
-  return epithet ? `${base} ${epithet}` : base;
+  return epithet ? `${base}${recipe.format === "Homage" ? "," : ""} ${epithet}` : base;
 }
 const file = (seed) => path.join(root, "atelier/recipes", `seed-${String(seed)}.json`);
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
