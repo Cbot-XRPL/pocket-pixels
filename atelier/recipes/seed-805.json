@@ -16,8 +16,11 @@
       "name": "La Gioconda, after Leonardo, by Moonlight",
       "ar": "1:1",
       "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Leonardo's Mona Lisa staged exactly: a half-length sitter in three-quarter turn, hands folded left over right on a chair arm, dark sleeves and a thin veil, a loggia balustrade behind, a hazy blue-green landscape of winding road, bridge and river in sfumato; the sitter is an antique tin robot, dented and worn, riveted plates, with the faint knowing smile on its tin face, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners. A palette of rich violet and aubergine against saffron yellow and burnt orange, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; unvarnished, matte, the raw paint surface. A faint squid shape in the clouds or smoke, easy to miss; the squid is a tiny detail, not a subject. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
-      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-33-17-184-atelier-s805-1-la-gioconda-1.jpg",
-      "drawId": "niy8M5uBy5"
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-38-38-297-atelier-s805-fix-1.jpg",
+      "drawId": "niy8M5uBy5",
+      "edits": [
+        "face replaced with a riveted tin robot head, lens eyes, grille mouth"
+      ]
     }
   ]
 }
