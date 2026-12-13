@@ -1,0 +1,23 @@
+{
+  "seed": 304,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Pirate",
+      "manner": "Figurative Surreal",
+      "medium": "Oil on linen",
+      "metal": "Gold leaf accents",
+      "palette": "Cobalt & Ash",
+      "light": "Moonlight",
+      "surface": "Fresh varnish",
+      "impossible": "Squid",
+      "look": "a skeleton captain in a tricorn and red brocade coat",
+      "pose": "looking back over the shoulder",
+      "hide": "a squid as a small hat badge, button or ring",
+      "name": "Portrait of a Pirate in Gold Leaf",
+      "ar": "1:1",
+      "prompt": "An oil painting in a contemporary figurative old-master manner: anatomically precise, classical pose, layered glazes over a textured ground, soft canvas weave, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. A skeleton captain in a tricorn and red brocade coat, looking back over the shoulder, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on linen, fine canvas weave visible at the corners; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. Cobalt blue, ash grey, bone white and black; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. One surreal substitution: in place of a head, a pale luminous squid, tentacles falling like hair. A squid as a small hat badge, button or ring. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame."
+    }
+  ]
+}

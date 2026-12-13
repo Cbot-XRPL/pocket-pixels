@@ -1,0 +1,23 @@
+{
+  "seed": 301,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Pirate",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on linen",
+      "metal": "None",
+      "palette": "Earth & Bone",
+      "light": "Golden hour",
+      "surface": "Yellowed varnish",
+      "impossible": "None",
+      "look": "a skeleton captain in a tricorn and red brocade coat",
+      "pose": "slumped, exhausted, hands loose",
+      "hide": "a squid as a small hat badge, button or ring",
+      "name": "Portrait of a Pirate at Golden Hour",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A skeleton captain in a tricorn and red brocade coat, slumped, exhausted, hands loose, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on linen, fine canvas weave visible at the corners. Muted earth palette of umber, ochre, bone and slate violet; low golden-hour light raking in from one side, warm edges, the sun itself out of frame; under a yellowed old varnish, warm and dim. A squid as a small hat badge, button or ring. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame."
+    }
+  ]
+}

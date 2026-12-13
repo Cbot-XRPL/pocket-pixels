@@ -1,0 +1,25 @@
+{
+  "seed": 201,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Pirate",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on linen",
+      "metal": "None",
+      "palette": "Crimson & Gold",
+      "light": "Storm light",
+      "surface": "Fresh varnish",
+      "impossible": "None",
+      "look": "a skeleton admiral in a powdered wig and blue naval coat heavy with medals",
+      "pose": "seen from slightly below, monumental",
+      "hide": "a squid-shaped stain on the canvas edge",
+      "name": "Portrait of a Pirate in Storm Light",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A skeleton admiral in a powdered wig and blue naval coat heavy with medals, seen from slightly below, monumental, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on linen, fine canvas weave visible at the corners. Dark umber and black ground with crimson, gold and a touch of cobalt; storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen; freshly varnished, deep glossy darks. A squid-shaped stain on the canvas edge. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T00-56-40-673-atelier-s201-1-pirate-1.jpg",
+      "drawId": "Jwp0omE8GO"
+    }
+  ]
+}

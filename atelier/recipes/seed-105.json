@@ -1,0 +1,23 @@
+{
+  "seed": 105,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Homage",
+      "scene": "The Last Supper",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on linen",
+      "metal": "None",
+      "palette": "Grisaille",
+      "light": "Storm light",
+      "surface": "Matte, unvarnished",
+      "impossible": "None",
+      "hide": "a squid as a small hat badge, button or ring",
+      "name": "The Last Supper, after Leonardo, in Storm Light",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Leonardo's Last Supper staged exactly: the refectory in deep one-point perspective with a coffered ceiling and tapestried walls, three windows behind opening onto a pale evening landscape, a long table draped in white cloth facing the viewer with bread, plates and wine, thirteen figures seated along the far side in four agitated groups of three, hands gesturing, leaning, arguing; the calm centre figure apart from the rest is a dark-robed Christ-like figure, arms open on the cloth, his face a deep night sky with faint stars; among the disciples one hooded figure near the end of the table has a pale squid for a head; the rest are skeleton pirates in tricorns, antique tin robots, grey-bearded Greek philosophers and scholars, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners. Grisaille, a monochrome of greys from bone white to black; storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen; unvarnished, matte, the raw paint surface. A squid as a small hat badge, button or ring. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T00-57-50-874-atelier-s105-1-the-last-supper-1.jpg",
+      "drawId": "fVr7w8Fgup"
+    }
+  ]
+}

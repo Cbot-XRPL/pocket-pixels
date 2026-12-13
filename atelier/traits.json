@@ -171,7 +171,7 @@
         ],
         "weight": 35,
         "after": "Leonardo",
-        "prompt": "Leonardo's Last Supper staged exactly: the refectory in deep one-point perspective with a coffered ceiling and tapestried walls, three windows behind opening onto a pale evening landscape, a long table draped in white cloth facing the viewer with bread, plates and wine, thirteen figures seated along the far side in four agitated groups of three, hands gesturing, leaning, arguing; the calm centre figure apart from the rest is a robed man whose head is a pale squid, the same size as the others; the disciples are skeleton pirates in tricorns, antique tin robots, grey-bearded Greek philosophers and hooded scholars"
+        "prompt": "Leonardo's Last Supper staged exactly: the refectory in deep one-point perspective with a coffered ceiling and tapestried walls, three windows behind opening onto a pale evening landscape, a long table draped in white cloth facing the viewer with bread, plates and wine, thirteen figures seated along the far side in four agitated groups of three, hands gesturing, leaning, arguing; the calm centre figure apart from the rest is a dark-robed Christ-like figure, arms open on the cloth, his face a deep night sky with faint stars; among the disciples one hooded figure near the end of the table has a pale squid for a head; the rest are skeleton pirates in tricorns, antique tin robots, grey-bearded Greek philosophers and scholars"
       },
       "La Gioconda": {
         "formats": [
@@ -397,7 +397,7 @@
     "aspect": "1:1",
     "note": "Every Atelier token is painted on the same square canvas regardless of format."
   },
-  "signature": "somewhere in the picture a small pale squid is hidden, easy to miss",
+  "signature": null,
   "naming": {
     "metal": {
       "Gold leaf accents": "in Gold Leaf",
@@ -423,5 +423,89 @@
       "Divine shaft": "Under the Shaft"
     }
   },
-  "closing": "Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital."
+  "closing": "Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital.",
+  "looks": {
+    "Squid": [
+      "a great pale squid, mantle tall, one huge eye",
+      "a dark reef squid mottled with iridescent bronze spots, fins rippling",
+      "a small translucent glass squid, organs faintly visible, lit from within",
+      "a colossal squid, hooked tentacles, scarred mantle, ancient",
+      "a broad-finned cuttlefish-like squid, skin flickering between ochre and violet",
+      "a squid in a torn admiral's coat, tentacles spilling from the sleeves",
+      "a squid curled asleep around a brass astrolabe"
+    ],
+    "Robot": [
+      "an antique boxy tin robot with two round glass eyes in a dark velvet coat with a lace collar",
+      "a tall thin brass automaton with a porcelain face and a cracked monocle, in a frock coat",
+      "a squat riveted iron robot, dented and rusted, wearing a sailor's cap",
+      "a clockwork robot with an exposed glass chest of turning gears, in a Renaissance doublet",
+      "a soot-blackened foundry robot with one glowing eye and a leather apron",
+      "a delicate silver robot in a Greek chiton, its face a smooth mirror",
+      "a toy-like wind-up robot in a tricorn far too big for it"
+    ],
+    "Pirate": [
+      "a skeleton captain in a tricorn and red brocade coat",
+      "a one-eyed skeleton boatswain in a striped shirt and bandana, a gold tooth in the jaw",
+      "a drowned skeleton pirate, seaweed in the ribs, barnacles on the skull, a rusted cutlass",
+      "a skeleton admiral in a powdered wig and blue naval coat heavy with medals",
+      "a young skeleton deckhand in a torn shirt holding a parrot's skull",
+      "a skeleton pirate queen in a plumed hat and black lace",
+      "a fat skeleton cook in an apron with a cleaver, grinning",
+      "a skeleton navigator hunched over charts with brass dividers"
+    ],
+    "Scholar": [
+      "a scholar in heavy drapery at a dark table with an open book and a brass instrument",
+      "a young scholar with ink-stained fingers surrounded by toppling stacks of books",
+      "an old blind scholar reading a map with his fingertips",
+      "a scholar in a fur-lined gown holding an armillary sphere"
+    ],
+    "Muse": [
+      "a Greek muse in a white chiton with a laurel wreath, holding a lyre",
+      "a muse in a dark peplos with a theatre mask held aside, eyes closed",
+      "a muse with a scroll and stylus, hair bound in gold cord",
+      "a muse with a broken column and a crown of stars"
+    ],
+    "Philosopher": [
+      "an old Greek philosopher with a grey beard, bare-shouldered in a himation, one hand raised mid-argument",
+      "a shaven-headed philosopher holding a cup of hemlock, calm",
+      "a wild-haired philosopher with a lantern in daylight",
+      "a young philosopher drawing geometry in sand with a stick"
+    ],
+    "Hound": [
+      "a lean hunting hound, alert, in a collar of worn leather",
+      "a grizzled old hound asleep on a cloak, one ear raised",
+      "a black hound baying, chain taut",
+      "a white hound with a wounded paw, bandaged"
+    ],
+    "Stag": [
+      "a stag with great antlers, turned toward the viewer",
+      "a stag at dusk with antlers tangled in vines and candles",
+      "a white stag, pale as fog, mid-step"
+    ],
+    "Oracle": [
+      "the Oracle of Delphi, veiled, seated on a bronze tripod in rising vapour",
+      "the Oracle with laurel leaves in her mouth, eyes rolled back, hands open"
+    ]
+  },
+  "poses": [
+    "three-quarter view, turned slightly away, eyes to the viewer",
+    "in strict profile",
+    "looking back over the shoulder",
+    "seen from slightly below, monumental",
+    "head bowed, face half in shadow",
+    "leaning in toward the viewer",
+    "slumped, exhausted, hands loose",
+    "mid-gesture, caught moving",
+    "seated very still, hands folded"
+  ],
+  "hides": [
+    "a tiny squid hidden in the pattern of a fabric, nearly invisible",
+    "the shadow on the wall quietly forms the shape of a squid",
+    "a squid shape in the clouds or smoke, easy to miss",
+    "a small squid carved into a piece of furniture or stone",
+    "a squid-shaped stain on the canvas edge",
+    "a squid reflected faintly in a glass or metal surface",
+    "a squid as a small hat badge, button or ring",
+    "a tiny pale squid somewhere in the picture, easy to miss"
+  ]
 }

@@ -17,7 +17,10 @@ const [cmd, ...rest] = process.argv.slice(2);
 const args = {}; for (let i = 0; i < rest.length; i++) if (rest[i].startsWith("--")) { args[rest[i].slice(2)] = rest[i + 1]; i++; }
 const pos = rest.filter((r, i) => !r.startsWith("--") && !(i > 0 && rest[i - 1].startsWith("--")));
 
-function mulberry32(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// Adjacent seeds share their first few outputs in plain mulberry32 (seeds 201
+// and 202 rolled the same pirate look), so scramble the seed first.
+function scramble(seed) { let x = (seed ^ 0x9e3779b9) >>> 0; x = Math.imul(x ^ (x >>> 16), 0x85ebca6b) >>> 0; x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35) >>> 0; return (x ^ (x >>> 16)) >>> 0; }
+function mulberry32(seed) { let a = scramble(seed); for (let i = 0; i < 4; i++) { a = (a + 0x6d2b79f5) >>> 0; } return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const values = (trait) => Object.entries(T.traits[trait]).filter(([k]) => !k.startsWith("_"));
 function pick(rand, trait) {
   const vs = values(trait); const total = vs.reduce((s, [, v]) => s + v.weight, 0);
@@ -31,6 +34,7 @@ function pickScene(rand, recipe) {
   const total = vs.reduce((s, [, v]) => s + v.weight, 0);
   let r = rand() * total; for (const [k, v] of vs) if ((r -= v.weight) < 0) return k; return vs.at(-1)[0];
 }
+const choice = (rand, arr) => arr[Math.floor(rand() * arr.length)];
 export function roll(rand, pins = {}) {
   const recipe = {};
   for (const trait of T.order) {
@@ -42,6 +46,10 @@ export function roll(rand, pins = {}) {
     if (trait === "impossible" && recipe.scene === "Squid") while (v === "Squid") v = pick(rand, "impossible"); // a squid with a squid head is no substitution
     recipe[trait] = v;
   }
+  // Details, not traits: a distinct look and pose per subject so no two pirates
+  // or squids come out alike, and a way of hiding the squid.
+  if (T.looks[recipe.scene]) { recipe.look = choice(rand, T.looks[recipe.scene]); recipe.pose = choice(rand, T.poses); }
+  recipe.hide = choice(rand, T.hides);
   return recipe;
 }
 export function prompt(recipe) {
@@ -52,11 +60,11 @@ export function prompt(recipe) {
   // then materials and light, and the paint handling again to close.
   const parts = [
     cap(sentence(p("manner"))),
-    cap(sentence(`${p("scene")}, ${p("format")}`)),
+    cap(sentence(`${recipe.look ?? p("scene")}${recipe.pose ? ", " + recipe.pose : ""}, ${p("format")}`)),
     cap(sentence([p("medium"), p("metal")].filter(Boolean).join("; "))),
     cap(sentence([p("palette"), p("light"), p("surface")].filter(Boolean).join("; "))),
     cap(sentence(p("impossible"))),
-    cap(sentence(T.signature)),
+    cap(sentence(recipe.hide)),
     T.closing,
     "No text, no border, no visible frame.",
   ].filter(Boolean);

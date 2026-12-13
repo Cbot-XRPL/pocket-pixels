@@ -1,0 +1,25 @@
+{
+  "seed": 203,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Pirate",
+      "manner": "Spontaneous Realism",
+      "medium": "Egg tempera on gesso",
+      "metal": "None",
+      "palette": "Crimson & Gold",
+      "light": "Single candle",
+      "surface": "Craquelure",
+      "impossible": "Hidden second face",
+      "look": "a fat skeleton cook in an apron with a cleaver, grinning",
+      "pose": "seated very still, hands folded",
+      "hide": "a tiny pale squid somewhere in the picture, easy to miss",
+      "name": "Portrait of a Pirate with a Second Face",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A fat skeleton cook in an apron with a cleaver, grinning, seated very still, hands folded, a close bust portrait, head and shoulders filling a square canvas, one figure only. Egg tempera on a white gesso panel, fine hatched strokes, matte and luminous. Dark umber and black ground with crimson, gold and a touch of cobalt; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; an old craquelure network of fine age cracks across the paint. One surreal detail: within the shadow of the main face a faint second face is emerging, no additional figure. A tiny pale squid somewhere in the picture, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T00-57-22-960-atelier-s203-1-pirate-1.jpg",
+      "drawId": "XwmoC35iID"
+    }
+  ]
+}

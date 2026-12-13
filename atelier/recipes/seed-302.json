@@ -1,0 +1,23 @@
+{
+  "seed": 302,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Pirate",
+      "manner": "Figurative Surreal",
+      "medium": "Oil on oak panel",
+      "metal": "None",
+      "palette": "Earth & Bone",
+      "light": "Storm light",
+      "surface": "Matte, unvarnished",
+      "impossible": "Star field",
+      "look": "a one-eyed skeleton boatswain in a striped shirt and bandana, a gold tooth in the jaw",
+      "pose": "looking back over the shoulder",
+      "hide": "the shadow on the wall quietly forms the shape of a squid",
+      "name": "Portrait of a Pirate with a Star Field",
+      "ar": "1:1",
+      "prompt": "An oil painting in a contemporary figurative old-master manner: anatomically precise, classical pose, layered glazes over a textured ground, soft canvas weave, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. A one-eyed skeleton boatswain in a striped shirt and bandana, a gold tooth in the jaw, looking back over the shoulder, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on a smooth oak panel, faint wood grain through the thin passages. Muted earth palette of umber, ochre, bone and slate violet; storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen; unvarnished, matte, the raw paint surface. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. The shadow on the wall quietly forms the shape of a squid. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame."
+    }
+  ]
+}

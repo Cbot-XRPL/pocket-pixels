@@ -1,0 +1,25 @@
+{
+  "seed": 202,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Pirate",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on linen",
+      "metal": "Burnished gold ground",
+      "palette": "Earth & Bone",
+      "light": "Moonlight",
+      "surface": "Fresh varnish",
+      "impossible": "None",
+      "look": "a skeleton admiral in a powdered wig and blue naval coat heavy with medals",
+      "pose": "seen from slightly below, monumental",
+      "hide": "a squid shape in the clouds or smoke, easy to miss",
+      "name": "Portrait of a Pirate on Gold Ground",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A skeleton admiral in a powdered wig and blue naval coat heavy with medals, seen from slightly below, monumental, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on linen, fine canvas weave visible at the corners; the whole background is burnished gold leaf like a Sienese icon, mirror-bright with faint punched tooling, the figures painted directly on the gold. Muted earth palette of umber, ochre, bone and slate violet; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. A squid shape in the clouds or smoke, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T00-57-00-936-atelier-s202-1-pirate-1.jpg",
+      "drawId": "jFT_ycCmCS"
+    }
+  ]
+}
