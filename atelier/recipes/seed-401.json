@@ -1,0 +1,25 @@
+{
+  "seed": 401,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Squid",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on oak panel",
+      "metal": "None",
+      "palette": "Peacock",
+      "light": "Single candle",
+      "surface": "Craquelure",
+      "impossible": "Star field",
+      "look": "a small translucent glass squid, organs faintly visible, lit from within",
+      "pose": "leaning in toward the viewer",
+      "hide": "a squid reflected faintly in a glass or metal surface",
+      "name": "Portrait of a Squid with a Star Field",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A small translucent glass squid, organs faintly visible, lit from within, leaning in toward the viewer, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on a smooth oak panel, faint wood grain through the thin passages. A palette of peacock teal, emerald, sapphire and a flash of magenta, used boldly and saturated where the light hits; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; an old craquelure network of fine age cracks across the paint. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. A squid reflected faintly in a glass or metal surface. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T01-01-33-526-atelier-s401-1-squid-1.jpg",
+      "drawId": "ONZTgg8bsX"
+    }
+  ]
+}

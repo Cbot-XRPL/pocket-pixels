@@ -252,15 +252,15 @@
     },
     "metal": {
       "None": {
-        "weight": 60,
+        "weight": 50,
         "prompt": ""
       },
       "Gold leaf accents": {
-        "weight": 15,
+        "weight": 20,
         "prompt": "real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint"
       },
       "Silver leaf": {
-        "weight": 10,
+        "weight": 12,
         "prompt": "passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges"
       },
       "Bronze powder": {
@@ -282,23 +282,55 @@
     },
     "palette": {
       "Earth & Bone": {
-        "weight": 35,
-        "prompt": "muted earth palette of umber, ochre, bone and slate violet"
+        "weight": 12,
+        "prompt": "umber, ochre, bone and slate violet"
       },
       "Crimson & Gold": {
-        "weight": 25,
-        "prompt": "dark umber and black ground with crimson, gold and a touch of cobalt"
+        "weight": 10,
+        "prompt": "crimson, gold and black with a touch of cobalt"
+      },
+      "Viridian & Rose": {
+        "weight": 10,
+        "prompt": "deep viridian green, rose madder and warm ivory"
+      },
+      "Violet & Saffron": {
+        "weight": 10,
+        "prompt": "rich violet and aubergine against saffron yellow and burnt orange"
+      },
+      "Peacock": {
+        "weight": 9,
+        "prompt": "peacock teal, emerald, sapphire and a flash of magenta"
+      },
+      "Venetian": {
+        "weight": 9,
+        "prompt": "Venetian red, Naples yellow, ultramarine and warm white, Titian-rich"
+      },
+      "Sea Glass": {
+        "weight": 8,
+        "prompt": "pale sea-glass green, turquoise, sand and coral pink"
+      },
+      "Fever": {
+        "weight": 7,
+        "prompt": "hot pink, acid lime, cadmium orange and black, loud and feverish"
+      },
+      "Prussian & Copper": {
+        "weight": 7,
+        "prompt": "Prussian blue, oxidised copper green and burnished copper orange"
+      },
+      "Olive & Plum": {
+        "weight": 6,
+        "prompt": "olive, dark plum, dusty mauve and chalk"
       },
       "Cobalt & Ash": {
-        "weight": 20,
+        "weight": 5,
         "prompt": "cobalt blue, ash grey, bone white and black"
       },
       "Zorn": {
-        "weight": 12,
+        "weight": 3,
         "prompt": "Zorn limited palette: yellow ochre, vermilion, ivory black and white only"
       },
       "Grisaille": {
-        "weight": 6,
+        "weight": 2,
         "prompt": "grisaille, a monochrome of greys from bone white to black"
       },
       "Verdigris": {
@@ -391,7 +423,8 @@
     "Homage never rolls an Impossible Element: the twist is the cast.",
     "Every piece hides a small pale squid somewhere.",
     "Light values describe the quality of light only; the source stays out of frame.",
-    "Every token is painted on the same square canvas."
+    "Every token is painted on the same square canvas.",
+    "Palette spans the whole spectrum; no house colour. Grisaille and Zorn are rare."
   ],
   "canvas": {
     "aspect": "1:1",

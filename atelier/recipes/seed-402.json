@@ -1,0 +1,25 @@
+{
+  "seed": 402,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Robot",
+      "manner": "Figurative Surreal",
+      "medium": "Oil on linen",
+      "metal": "Bronze powder",
+      "palette": "Violet & Saffron",
+      "light": "Storm light",
+      "surface": "Relined after fire",
+      "impossible": "Gold-leaf blot",
+      "look": "a tall thin brass automaton with a porcelain face and a cracked monocle, in a frock coat",
+      "pose": "head bowed, face half in shadow",
+      "hide": "the shadow on the wall quietly forms the shape of a squid",
+      "name": "Portrait of a Robot in Bronze",
+      "ar": "1:1",
+      "prompt": "An oil painting in a contemporary figurative old-master manner: anatomically precise, classical pose, layered glazes over a textured ground, soft canvas weave, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. A tall thin brass automaton with a porcelain face and a cracked monocle, in a frock coat, head bowed, face half in shadow, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on linen, fine canvas weave visible at the corners; bronze powder dusted into the wet paint, a rough warm sparkle. A palette of rich violet and aubergine against saffron yellow and burnt orange, used boldly and saturated where the light hits; storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen; scorched at one edge and relined, smoke-darkened, a survivor. One surreal substitution: a flat blot of gold leaf where a face should be. The shadow on the wall quietly forms the shape of a squid. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T01-01-55-270-atelier-s402-1-robot-1.jpg",
+      "drawId": "Nw1AhEd7UV"
+    }
+  ]
+}

@@ -62,7 +62,7 @@ export function prompt(recipe) {
     cap(sentence(p("manner"))),
     cap(sentence(`${recipe.look ?? p("scene")}${recipe.pose ? ", " + recipe.pose : ""}, ${p("format")}`)),
     cap(sentence([p("medium"), p("metal")].filter(Boolean).join("; "))),
-    cap(sentence([p("palette"), p("light"), p("surface")].filter(Boolean).join("; "))),
+    cap(sentence([`a palette of ${p("palette")}, used boldly and saturated where the light hits`, p("light"), p("surface")].filter(Boolean).join("; "))),
     cap(sentence(p("impossible"))),
     cap(sentence(recipe.hide)),
     T.closing,
