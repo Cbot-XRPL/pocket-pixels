@@ -114,28 +114,28 @@
           "Scene"
         ],
         "weight": 18,
-        "prompt": "a night harbour of tall ships and lanterns, a crowd of sailors unloading crates, black water"
+        "prompt": "a night harbour of tall ships and lanterns: a crowd unloading crates on a wet quay, each figure different: a skeleton boatswain in a striped shirt hauling rope, a drowned skeleton pirate with seaweed in his ribs sitting on a bollard, a squat rusted iron robot in a sailor's cap carrying a barrel, a young scholar with a ledger counting cargo, a one-eyed sailor with a lantern, a hound barking at the black water; masts and rigging against a bruised sky; no two figures share a costume, species or pose"
       },
       "The Banquet": {
         "formats": [
           "Scene"
         ],
         "weight": 15,
-        "prompt": "a baroque banquet table crowded with skeletons, scholars and a tin robot, goblets, gold cloth, curtains"
+        "prompt": "a baroque banquet table under heavy curtains, goblets and gold cloth, the company each different: a skeleton pirate queen in a plumed hat and black lace raising a goblet, a tall brass automaton with a porcelain face and cracked monocle carving a roast, a fat skeleton cook in an apron bringing a platter, an old blind scholar in a fur-lined gown, a Greek philosopher reclining with a cup, a toy-like wind-up robot in a too-big tricorn standing on the table; no two figures share a costume, species or pose"
       },
       "The Symposium": {
         "formats": [
           "Scene"
         ],
         "weight": 14,
-        "prompt": "a Greek symposium, philosophers reclining on couches with wine cups, marble columns, a tin robot pouring from an amphora"
+        "prompt": "a Greek symposium in a marble hall at night: philosophers reclining on couches with wine cups, each one different: a shaven-headed philosopher calm with a cup, a wild-haired one holding a lantern, a young one drawing geometry on the floor, a grey-bearded one mid-argument; a Greek muse in a laurel wreath playing a lyre; a delicate silver robot in a chiton pouring from an amphora; a skeleton pirate in a tricorn asleep on a couch; fluted columns, a brazier, grapes and bread on low tables; no two figures share a costume, species or pose"
       },
       "The Hunt": {
         "formats": [
           "Scene"
         ],
         "weight": 13,
-        "prompt": "a crowded stag hunt after Rubens, riders, hounds and horses tangled in motion"
+        "prompt": "a crowded stag hunt after Rubens: riders, hounds and horses tangled in motion, the riders each different: a skeleton admiral in a powdered wig, a Greek philosopher clinging to a rearing horse, a brass automaton with a spear, a skeleton pirate queen with a horn; the stag with great antlers breaking through the centre; no two figures share a costume, species or pose"
       },
       "The Wreck": {
         "formats": [
@@ -149,21 +149,21 @@
           "Scene"
         ],
         "weight": 11,
-        "prompt": "a painter's studio, canvases stacked against the walls, a robot sitting for its portrait"
+        "prompt": "a painter's studio by night: canvases stacked against the walls, an easel, jars of brushes, a clockwork robot with an exposed glass chest of turning gears sitting for its portrait in a Renaissance doublet, the painter a skeleton in a smock with a palette, a Greek muse leaning on the window ledge, a hound asleep under the table; no two figures share a costume, species or pose"
       },
       "The Teahouse": {
         "formats": [
           "Scene"
         ],
         "weight": 9,
-        "prompt": "a tatami room open to a pond and a distant mountain, figures at a low table, a paper lantern"
+        "prompt": "a tatami room open onto a pond and a distant mountain at dusk, a paper lantern glowing, figures at a low table each different: a delicate silver robot in a chiton pouring tea, an old Greek philosopher cross-legged, a skeleton navigator studying a chart, a young scholar with ink-stained fingers; shoji screens, a hanging scroll; no two figures share a costume, species or pose"
       },
       "The Hearth": {
         "formats": [
           "Scene"
         ],
         "weight": 8,
-        "prompt": "a dark winter room, a fire out of frame, a window onto snow over mountains, figures in heavy coats"
+        "prompt": "a dark winter room with a fire out of frame throwing warm light, a window onto snow over mountains, figures in heavy coats each different: a grizzled skeleton captain warming his bones, a soot-blackened foundry robot with one glowing eye feeding the fire, a muse in a dark peplos reading, a grizzled old hound asleep on a cloak; no two figures share a costume, species or pose"
       },
       "The Last Supper": {
         "formats": [

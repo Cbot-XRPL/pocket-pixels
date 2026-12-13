@@ -1,0 +1,25 @@
+{
+  "seed": 505,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Robot",
+      "manner": "Tenebrist",
+      "medium": "Oil on oak panel",
+      "metal": "Silver leaf",
+      "palette": "Viridian & Rose",
+      "light": "Moonlight",
+      "surface": "Fresh varnish",
+      "impossible": "Smoke",
+      "look": "an antique boxy tin robot with two round glass eyes in a dark velvet coat with a lace collar",
+      "pose": "looking back over the shoulder",
+      "hide": "a tiny squid hidden in the pattern of a fabric, nearly invisible",
+      "name": "Portrait of a Robot in Silver",
+      "ar": "1:1",
+      "prompt": "An oil painting in pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork over a dark ground, thick lights and thin glazed shadows. An antique boxy tin robot with two round glass eyes in a dark velvet coat with a lace collar, looking back over the shoulder, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on a smooth oak panel, faint wood grain through the thin passages; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of deep viridian green, rose madder and warm ivory, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. One surreal substitution: a figure unravels into drifting smoke from the shoulders up. A tiny squid hidden in the pattern of a fabric, nearly invisible. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T01-49-04-154-atelier-s505-1-robot-1.jpg",
+      "drawId": "XyqMX87IuJ"
+    }
+  ]
+}

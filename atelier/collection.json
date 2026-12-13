@@ -21,7 +21,7 @@
       },
       "painted": 1797122930737.191,
       "rarity": 118.73333333333335,
-      "rank": 1
+      "rank": 2
     },
     {
       "token": 2,
@@ -43,7 +43,7 @@
       },
       "painted": 1797123669255.2078,
       "rarity": 79.03253968253968,
-      "rank": 5
+      "rank": 8
     },
     {
       "token": 3,
@@ -65,7 +65,7 @@
       },
       "painted": 1797123853854.8567,
       "rarity": 78.03253968253968,
-      "rank": 6
+      "rank": 9
     },
     {
       "token": 4,
@@ -89,7 +89,7 @@
       },
       "painted": 1797123400674.0789,
       "rarity": 38.74286738351255,
-      "rank": 14
+      "rank": 19
     },
     {
       "token": 5,
@@ -113,7 +113,7 @@
       },
       "painted": 1797123420936.9185,
       "rarity": 53.53620071684588,
-      "rank": 11
+      "rank": 16
     },
     {
       "token": 6,
@@ -137,7 +137,7 @@
       },
       "painted": 1797123442960.6365,
       "rarity": 76.18731182795699,
-      "rank": 7
+      "rank": 10
     },
     {
       "token": 7,
@@ -161,7 +161,7 @@
       },
       "painted": 1797123693527.2134,
       "rarity": 41.3101406120761,
-      "rank": 13
+      "rank": 18
     },
     {
       "token": 8,
@@ -185,7 +185,7 @@
       },
       "painted": 1797123715271.2534,
       "rarity": 91.64388120839733,
-      "rank": 4
+      "rank": 7
     },
     {
       "token": 9,
@@ -206,7 +206,7 @@
       },
       "painted": 1797122910437.1414,
       "rarity": 112.64365079365079,
-      "rank": 2
+      "rank": 3
     },
     {
       "token": 10,
@@ -228,7 +228,7 @@
       },
       "painted": 1797123470874.6182,
       "rarity": 106.23365079365078,
-      "rank": 3
+      "rank": 4
     },
     {
       "token": 11,
@@ -250,7 +250,7 @@
       },
       "painted": 1797126120745.097,
       "rarity": 70.32888888888888,
-      "rank": 9
+      "rank": 12
     },
     {
       "token": 12,
@@ -274,7 +274,7 @@
       },
       "painted": 1797126142537.6575,
       "rarity": 47.72559791463017,
-      "rank": 12
+      "rank": 17
     },
     {
       "token": 13,
@@ -296,7 +296,7 @@
       },
       "painted": 1797126168542.9988,
       "rarity": 53.9531746031746,
-      "rank": 10
+      "rank": 15
     },
     {
       "token": 14,
@@ -318,57 +318,171 @@
       },
       "painted": 1797126188641.4758,
       "rarity": 74.60666666666665,
-      "rank": 8
+      "rank": 11
+    },
+    {
+      "token": 15,
+      "recipe": "s501-1",
+      "name": "The Symposium in Silver",
+      "image": "gallery/015.jpg",
+      "prompt": "A heavy raw oil painting in gestural neo-baroque in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, figures half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter. A Greek symposium in a marble hall at night: philosophers reclining on couches with wine cups, each one different: a shaven-headed philosopher calm with a cup, a wild-haired one holding a lantern, a young one drawing geometry on the floor, a grey-bearded one mid-argument; a Greek muse in a laurel wreath playing a lyre; a delicate silver robot in a chiton pouring from an amphora; a skeleton pirate in a tricorn asleep on a couch; fluted columns, a brazier, grapes and bread on low tables; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Encaustic, pigmented hot wax built up in translucent ridged layers; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of Venetian red, Naples yellow, ultramarine and warm white, Titian-rich, used boldly and saturated where the light hits; a single shaft of light from high above and out of frame, everything else in darkness; under a yellowed old varnish, warm and dim. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. A squid-shaped stain on the canvas edge. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "hide": "a squid-shaped stain on the canvas edge",
+      "traits": {
+        "format": "Scene",
+        "scene": "The Symposium",
+        "manner": "Gestural Neo-Baroque",
+        "medium": "Encaustic",
+        "metal": "Silver leaf",
+        "palette": "Venetian",
+        "light": "Divine shaft",
+        "surface": "Yellowed varnish",
+        "impossible": "Star field"
+      },
+      "painted": 1797126444481.985,
+      "rarity": 99.66496598639456,
+      "rank": 5
+    },
+    {
+      "token": 16,
+      "recipe": "s502-1",
+      "name": "Seated Muse in Gold Leaf",
+      "image": "gallery/016.jpg",
+      "prompt": "An oil painting in a contemporary figurative old-master manner: anatomically precise, classical pose, layered glazes over a textured ground, soft canvas weave, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. A muse in a dark peplos with a theatre mask held aside, eyes closed, seen from slightly below, monumental, one seated full figure in classical drapery composed within a square canvas, no other figures. Egg tempera on a white gesso panel, fine hatched strokes, matte and luminous; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. A palette of Zorn limited palette: yellow ochre, vermilion, ivory black and white only, used boldly and saturated where the light hits; low golden-hour light raking in from one side, warm edges, the sun itself out of frame; an old craquelure network of fine age cracks across the paint. One surreal substitution: in place of a head, a pale luminous squid, tentacles falling like hair. A tiny squid hidden in the pattern of a fabric, nearly invisible. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "look": "a muse in a dark peplos with a theatre mask held aside, eyes closed",
+      "pose": "seen from slightly below, monumental",
+      "hide": "a tiny squid hidden in the pattern of a fabric, nearly invisible",
+      "traits": {
+        "format": "Figure",
+        "scene": "Muse",
+        "manner": "Figurative Surreal",
+        "medium": "Egg tempera on gesso",
+        "metal": "Gold leaf accents",
+        "palette": "Zorn",
+        "light": "Golden hour",
+        "surface": "Craquelure",
+        "impossible": "Squid"
+      },
+      "painted": 1797126471715.5215,
+      "rarity": 97.89007820136852,
+      "rank": 6
+    },
+    {
+      "token": 17,
+      "recipe": "s503-1",
+      "name": "Girl with a Pearl Earring, after Vermeer, in Silver",
+      "image": "gallery/017.jpg",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Vermeer's Girl with a Pearl Earring staged exactly: head turned over the left shoulder toward the viewer, blue and gold turban, ochre jacket, a black ground, the pearl catching one point of light; the sitter is a skeleton pirate, bone jaw slightly open, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of pale sea-glass green, turquoise, sand and coral pink, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. A squid-shaped stain on the canvas edge. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "hide": "a squid-shaped stain on the canvas edge",
+      "traits": {
+        "format": "Homage",
+        "scene": "Girl with a Pearl Earring",
+        "manner": "Spontaneous Realism",
+        "medium": "Oil on linen",
+        "metal": "Silver leaf",
+        "palette": "Sea Glass",
+        "light": "Moonlight",
+        "surface": "Fresh varnish",
+        "impossible": "None"
+      },
+      "painted": 1797126489607.2698,
+      "rarity": 127.13888888888889,
+      "rank": 1
+    },
+    {
+      "token": 18,
+      "recipe": "s504-1",
+      "name": "The Harbour in Bronze",
+      "image": "gallery/018.jpg",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A night harbour of tall ships and lanterns: a crowd unloading crates on a wet quay, each figure different: a skeleton boatswain in a striped shirt hauling rope, a drowned skeleton pirate with seaweed in his ribs sitting on a bollard, a squat rusted iron robot in a sailor's cap carrying a barrel, a young scholar with a ledger counting cargo, a one-eyed sailor with a lantern, a hound barking at the black water; masts and rigging against a bruised sky; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Oil on linen, fine canvas weave visible at the corners; bronze powder dusted into the wet paint, a rough warm sparkle. A palette of Prussian blue, oxidised copper green and burnished copper orange, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; unvarnished, matte, the raw paint surface. The shadow on the wall quietly forms the shape of a squid. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "hide": "the shadow on the wall quietly forms the shape of a squid",
+      "traits": {
+        "format": "Scene",
+        "scene": "The Harbour",
+        "manner": "Spontaneous Realism",
+        "medium": "Oil on linen",
+        "metal": "Bronze powder",
+        "palette": "Prussian & Copper",
+        "light": "Moonlight",
+        "surface": "Matte, unvarnished",
+        "impossible": "None"
+      },
+      "painted": 1797126519572.0115,
+      "rarity": 66.27777777777777,
+      "rank": 13
+    },
+    {
+      "token": 19,
+      "recipe": "s505-1",
+      "name": "Portrait of a Robot in Silver",
+      "image": "gallery/019.jpg",
+      "prompt": "An oil painting in pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork over a dark ground, thick lights and thin glazed shadows. An antique boxy tin robot with two round glass eyes in a dark velvet coat with a lace collar, looking back over the shoulder, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on a smooth oak panel, faint wood grain through the thin passages; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of deep viridian green, rose madder and warm ivory, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. One surreal substitution: a figure unravels into drifting smoke from the shoulders up. A tiny squid hidden in the pattern of a fabric, nearly invisible. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "look": "an antique boxy tin robot with two round glass eyes in a dark velvet coat with a lace collar",
+      "pose": "looking back over the shoulder",
+      "hide": "a tiny squid hidden in the pattern of a fabric, nearly invisible",
+      "traits": {
+        "format": "Bust",
+        "scene": "Robot",
+        "manner": "Tenebrist",
+        "medium": "Oil on oak panel",
+        "metal": "Silver leaf",
+        "palette": "Viridian & Rose",
+        "light": "Moonlight",
+        "surface": "Fresh varnish",
+        "impossible": "Smoke"
+      },
+      "painted": 1797126544154.5513,
+      "rarity": 61.647849462365585,
+      "rank": 14
     }
   ],
   "traits": {
     "format": {
       "Bust": {
         "designed": 0.4,
-        "count": 5,
-        "actual": 0.35714285714285715
+        "count": 6,
+        "actual": 0.3157894736842105
       },
       "Figure": {
         "designed": 0.22,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       },
       "Scene": {
         "designed": 0.28,
-        "count": 3,
-        "actual": 0.21428571428571427
+        "count": 5,
+        "actual": 0.2631578947368421
       },
       "Homage": {
         "designed": 0.1,
-        "count": 5,
-        "actual": 0.35714285714285715
+        "count": 6,
+        "actual": 0.3157894736842105
       }
     },
     "scene": {
       "Squid": {
         "designed": 0.1612,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "Robot": {
         "designed": 0.12400000000000003,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       },
       "Pirate": {
         "designed": 0.09920000000000001,
         "count": 3,
-        "actual": 0.21428571428571427
+        "actual": 0.15789473684210525
       },
       "Scholar": {
         "designed": 0.06200000000000001,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "Muse": {
         "designed": 0.049600000000000005,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "Philosopher": {
         "designed": 0.049600000000000005,
@@ -392,18 +506,18 @@
       },
       "The Harbour": {
         "designed": 0.0504,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "The Banquet": {
         "designed": 0.042,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "The Symposium": {
         "designed": 0.039200000000000006,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "The Hunt": {
         "designed": 0.0364,
@@ -413,7 +527,7 @@
       "The Wreck": {
         "designed": 0.033600000000000005,
         "count": 2,
-        "actual": 0.14285714285714285
+        "actual": 0.10526315789473684
       },
       "The Atelier": {
         "designed": 0.030800000000000004,
@@ -433,12 +547,12 @@
       "The Last Supper": {
         "designed": 0.034999999999999996,
         "count": 4,
-        "actual": 0.2857142857142857
+        "actual": 0.21052631578947367
       },
       "La Gioconda": {
         "designed": 0.03,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "The Birth of Venus": {
         "designed": 0.015,
@@ -447,8 +561,8 @@
       },
       "Girl with a Pearl Earring": {
         "designed": 0.012,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "The Creation of Adam": {
         "designed": 0.008,
@@ -459,45 +573,45 @@
     "manner": {
       "Spontaneous Realism": {
         "designed": 0.4,
-        "count": 11,
-        "actual": 0.7857142857142857
+        "count": 13,
+        "actual": 0.6842105263157895
       },
       "Gestural Neo-Baroque": {
         "designed": 0.3,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       },
       "Figurative Surreal": {
         "designed": 0.2,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       },
       "Tenebrist": {
         "designed": 0.1,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       }
     },
     "medium": {
       "Oil on linen": {
         "designed": 0.45,
-        "count": 8,
-        "actual": 0.5714285714285714
+        "count": 10,
+        "actual": 0.5263157894736842
       },
       "Oil on oak panel": {
         "designed": 0.25,
-        "count": 2,
-        "actual": 0.14285714285714285
+        "count": 3,
+        "actual": 0.15789473684210525
       },
       "Egg tempera on gesso": {
         "designed": 0.12,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       },
       "Encaustic": {
         "designed": 0.08,
-        "count": 2,
-        "actual": 0.14285714285714285
+        "count": 3,
+        "actual": 0.15789473684210525
       },
       "Oil on copper": {
         "designed": 0.06,
@@ -507,34 +621,34 @@
       "Fresco secco": {
         "designed": 0.04,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       }
     },
     "metal": {
       "None": {
         "designed": 0.5154639175257731,
         "count": 7,
-        "actual": 0.5
+        "actual": 0.3684210526315789
       },
       "Gold leaf accents": {
         "designed": 0.20618556701030927,
-        "count": 4,
-        "actual": 0.2857142857142857
+        "count": 5,
+        "actual": 0.2631578947368421
       },
       "Silver leaf": {
         "designed": 0.12371134020618557,
-        "count": 0,
-        "actual": 0
+        "count": 3,
+        "actual": 0.15789473684210525
       },
       "Bronze powder": {
         "designed": 0.07216494845360824,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       },
       "Burnished gold ground": {
         "designed": 0.05154639175257732,
         "count": 2,
-        "actual": 0.14285714285714285
+        "actual": 0.10526315789473684
       },
       "Palladium leaf": {
         "designed": 0.020618556701030927,
@@ -551,37 +665,37 @@
       "Earth & Bone": {
         "designed": 0.12,
         "count": 3,
-        "actual": 0.21428571428571427
+        "actual": 0.15789473684210525
       },
       "Crimson & Gold": {
         "designed": 0.1,
         "count": 3,
-        "actual": 0.21428571428571427
+        "actual": 0.15789473684210525
       },
       "Viridian & Rose": {
         "designed": 0.1,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "Violet & Saffron": {
         "designed": 0.1,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "Peacock": {
         "designed": 0.09,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "Venetian": {
         "designed": 0.09,
-        "count": 2,
-        "actual": 0.14285714285714285
+        "count": 3,
+        "actual": 0.15789473684210525
       },
       "Sea Glass": {
         "designed": 0.08,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "Fever": {
         "designed": 0.07,
@@ -590,8 +704,8 @@
       },
       "Prussian & Copper": {
         "designed": 0.07,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "Olive & Plum": {
         "designed": 0.06,
@@ -601,17 +715,17 @@
       "Cobalt & Ash": {
         "designed": 0.05,
         "count": 2,
-        "actual": 0.14285714285714285
+        "actual": 0.10526315789473684
       },
       "Zorn": {
         "designed": 0.03,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "Grisaille": {
         "designed": 0.02,
         "count": 2,
-        "actual": 0.14285714285714285
+        "actual": 0.10526315789473684
       },
       "Verdigris": {
         "designed": 0.02,
@@ -623,54 +737,54 @@
       "Single candle": {
         "designed": 0.4,
         "count": 8,
-        "actual": 0.5714285714285714
+        "actual": 0.42105263157894735
       },
       "Moonlight": {
         "designed": 0.25,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 4,
+        "actual": 0.21052631578947367
       },
       "Storm light": {
         "designed": 0.2,
         "count": 4,
-        "actual": 0.2857142857142857
+        "actual": 0.21052631578947367
       },
       "Golden hour": {
         "designed": 0.1,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       },
       "Divine shaft": {
         "designed": 0.05,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       }
     },
     "surface": {
       "Fresh varnish": {
         "designed": 0.4,
-        "count": 4,
-        "actual": 0.2857142857142857
+        "count": 6,
+        "actual": 0.3157894736842105
       },
       "Matte, unvarnished": {
         "designed": 0.25,
-        "count": 4,
-        "actual": 0.2857142857142857
+        "count": 5,
+        "actual": 0.2631578947368421
       },
       "Craquelure": {
         "designed": 0.2,
-        "count": 4,
-        "actual": 0.2857142857142857
+        "count": 5,
+        "actual": 0.2631578947368421
       },
       "Yellowed varnish": {
         "designed": 0.1,
-        "count": 1,
-        "actual": 0.07142857142857142
+        "count": 2,
+        "actual": 0.10526315789473684
       },
       "Relined after fire": {
         "designed": 0.04,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "Water-stained": {
         "designed": 0.01,
@@ -681,33 +795,33 @@
     "impossible": {
       "None": {
         "designed": 0.5,
-        "count": 10,
-        "actual": 0.7142857142857143
+        "count": 12,
+        "actual": 0.631578947368421
       },
       "Star field": {
         "designed": 0.18,
-        "count": 2,
-        "actual": 0.14285714285714285
+        "count": 3,
+        "actual": 0.15789473684210525
       },
       "Squid": {
         "designed": 0.15,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "Smoke": {
         "designed": 0.08,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.05263157894736842
       },
       "Gold-leaf blot": {
         "designed": 0.05,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "Hidden second face": {
         "designed": 0.03,
         "count": 1,
-        "actual": 0.07142857142857142
+        "actual": 0.05263157894736842
       },
       "Melting": {
         "designed": 0.01,
@@ -716,6 +830,6 @@
       }
     }
   },
-  "count": 14,
-  "updated": 1797126204214
+  "count": 19,
+  "updated": 1797126621266
 }

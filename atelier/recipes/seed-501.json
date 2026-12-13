@@ -1,0 +1,23 @@
+{
+  "seed": 501,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Scene",
+      "scene": "The Symposium",
+      "manner": "Gestural Neo-Baroque",
+      "medium": "Encaustic",
+      "metal": "Silver leaf",
+      "palette": "Venetian",
+      "light": "Divine shaft",
+      "surface": "Yellowed varnish",
+      "impossible": "Star field",
+      "hide": "a squid-shaped stain on the canvas edge",
+      "name": "The Symposium in Silver",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in gestural neo-baroque in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, figures half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter. A Greek symposium in a marble hall at night: philosophers reclining on couches with wine cups, each one different: a shaven-headed philosopher calm with a cup, a wild-haired one holding a lantern, a young one drawing geometry on the floor, a grey-bearded one mid-argument; a Greek muse in a laurel wreath playing a lyre; a delicate silver robot in a chiton pouring from an amphora; a skeleton pirate in a tricorn asleep on a couch; fluted columns, a brazier, grapes and bread on low tables; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Encaustic, pigmented hot wax built up in translucent ridged layers; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of Venetian red, Naples yellow, ultramarine and warm white, Titian-rich, used boldly and saturated where the light hits; a single shaft of light from high above and out of frame, everything else in darkness; under a yellowed old varnish, warm and dim. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. A squid-shaped stain on the canvas edge. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T01-47-24-481-atelier-s501-1-the-symposium-1.jpg",
+      "drawId": "DDI-YLpNWQ"
+    }
+  ]
+}

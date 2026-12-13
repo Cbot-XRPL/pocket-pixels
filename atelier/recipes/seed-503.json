@@ -1,0 +1,23 @@
+{
+  "seed": 503,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Homage",
+      "scene": "Girl with a Pearl Earring",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on linen",
+      "metal": "Silver leaf",
+      "palette": "Sea Glass",
+      "light": "Moonlight",
+      "surface": "Fresh varnish",
+      "impossible": "None",
+      "hide": "a squid-shaped stain on the canvas edge",
+      "name": "Girl with a Pearl Earring, after Vermeer, in Silver",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Vermeer's Girl with a Pearl Earring staged exactly: head turned over the left shoulder toward the viewer, blue and gold turban, ochre jacket, a black ground, the pearl catching one point of light; the sitter is a skeleton pirate, bone jaw slightly open, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of pale sea-glass green, turquoise, sand and coral pink, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. A squid-shaped stain on the canvas edge. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T01-48-09-604-atelier-s503-1-girl-with-a-pearl-earring-1.jpg",
+      "drawId": "1qUwZ7xexj"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "seed": 504,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Scene",
+      "scene": "The Harbour",
+      "manner": "Spontaneous Realism",
+      "medium": "Oil on linen",
+      "metal": "Bronze powder",
+      "palette": "Prussian & Copper",
+      "light": "Moonlight",
+      "surface": "Matte, unvarnished",
+      "impossible": "None",
+      "hide": "the shadow on the wall quietly forms the shape of a squid",
+      "name": "The Harbour in Bronze",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A night harbour of tall ships and lanterns: a crowd unloading crates on a wet quay, each figure different: a skeleton boatswain in a striped shirt hauling rope, a drowned skeleton pirate with seaweed in his ribs sitting on a bollard, a squat rusted iron robot in a sailor's cap carrying a barrel, a young scholar with a ledger counting cargo, a one-eyed sailor with a lantern, a hound barking at the black water; masts and rigging against a bruised sky; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Oil on linen, fine canvas weave visible at the corners; bronze powder dusted into the wet paint, a rough warm sparkle. A palette of Prussian blue, oxidised copper green and burnished copper orange, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; unvarnished, matte, the raw paint surface. The shadow on the wall quietly forms the shape of a squid. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T01-48-39-571-atelier-s504-1-the-harbour-1.jpg",
+      "drawId": "bLyciIiGcy"
+    }
+  ]
+}
