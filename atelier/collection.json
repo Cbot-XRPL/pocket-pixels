@@ -606,7 +606,7 @@
       "image": "gallery/027.jpg",
       "prompt": "An oil painting in pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork over a dark ground, thick lights and thin glazed shadows. A young scholar with ink-stained fingers surrounded by toppling stacks of books, seated very still, hands folded, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on a smooth oak panel, faint wood grain through the thin passages; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. A palette of olive, dark plum, dusty mauve and chalk, used boldly and saturated where the light hits; storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen; unvarnished, matte, the raw paint surface. A faint squid shape in the clouds or smoke, easy to miss; the squid is a tiny detail, not a subject. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
       "look": "a young scholar with ink-stained fingers surrounded by toppling stacks of books",
-      "pose": "seated very still, hands folded",
+      "pose": "seated very still, one hand resting over the other",
       "hide": "a faint squid shape in the clouds or smoke, easy to miss",
       "traits": {
         "format": "Bust",
@@ -619,7 +619,7 @@
         "surface": "Matte, unvarnished",
         "impossible": "None"
       },
-      "painted": 1797132957882.2495,
+      "painted": 1797133045893.563,
       "rarity": 65.14569892473118,
       "rank": 20
     },
@@ -1088,5 +1088,5 @@
     }
   },
   "count": 30,
-  "updated": 1797132975451
+  "updated": 1797133059659
 }
