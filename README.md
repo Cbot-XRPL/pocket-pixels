@@ -46,7 +46,7 @@ npm run dev          # Atelier gallery, piece pages and rarity on http://127.0.0
 `atelier/site/` serves the painted collection from `atelier/collection.json`
 (built by `npm run atelier:collect`, which copies painted recipes into
 `atelier/gallery/` and computes rarity). The older pixel-art builder is parked
-at `/pixels/` on the same server, or on its own with `npm run dev:pixels`.
+at `/pixels/` on the same server, or on its own with `npm run dev:pixels` (port 4611).
 
 ## Pixel builder page (parked)
 

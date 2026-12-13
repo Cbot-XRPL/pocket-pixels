@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "node atelier/site/server.mjs",
-    "dev:pixels": "node site/server.mjs",
+    "dev:pixels": "PORT=4611 node site/server.mjs",
     "compose": "node scripts/compose.mjs",
     "compose:all": "node scripts/compose.mjs --all",
     "generate": "node scripts/generate.mjs",
