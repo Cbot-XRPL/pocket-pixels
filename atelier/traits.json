@@ -1,0 +1,341 @@
+{
+  "name": "Pocket Pixels Atelier",
+  "description": "One-of-one paintings from the Pocket Pixels world. Each token's traits are the recipe it was painted from.",
+  "order": [
+    "format",
+    "subject",
+    "scene",
+    "manner",
+    "medium",
+    "metal",
+    "palette",
+    "light",
+    "surface",
+    "impossible",
+    "cameo",
+    "frame",
+    "mark"
+  ],
+  "traits": {
+    "format": {
+      "Bust": {
+        "weight": 45,
+        "prompt": "a close bust portrait, head and shoulders filling a square frame, one figure only",
+        "ar": "1:1"
+      },
+      "Figure": {
+        "weight": 25,
+        "prompt": "one seated full figure in classical drapery, no other figures",
+        "ar": "2:3"
+      },
+      "Scene": {
+        "weight": 30,
+        "prompt": "a wide scene with several figures and a place, no single hero",
+        "ar": "3:2"
+      }
+    },
+    "subject": {
+      "_when": {
+        "format": [
+          "Bust",
+          "Figure"
+        ]
+      },
+      "Squid": {
+        "weight": 30,
+        "prompt": "a great pale squid, its eye and the curl of its mantle"
+      },
+      "Robot": {
+        "weight": 22,
+        "prompt": "an antique boxy tin robot with two round glass eyes, in a dark velvet coat with a lace collar"
+      },
+      "Pirate": {
+        "weight": 18,
+        "prompt": "a skeleton pirate in a tricorn hat and red brocade coat"
+      },
+      "Scholar": {
+        "weight": 12,
+        "prompt": "a scholar in heavy drapery at a dark table with an open book and a brass instrument"
+      },
+      "Hound": {
+        "weight": 8,
+        "prompt": "a lean hunting hound, alert, in a collar of worn leather"
+      },
+      "Stag": {
+        "weight": 6,
+        "prompt": "a stag with great antlers, turned toward the viewer"
+      },
+      "Sailor": {
+        "weight": 4,
+        "prompt": "a weathered sailor in a torn shirt holding a coil of rope"
+      }
+    },
+    "scene": {
+      "_when": {
+        "format": [
+          "Scene"
+        ]
+      },
+      "The Harbour": {
+        "weight": 22,
+        "prompt": "a night harbour of tall ships and lanterns, a crowd of sailors unloading crates, black water"
+      },
+      "The Banquet": {
+        "weight": 18,
+        "prompt": "a baroque banquet table crowded with skeletons, scholars and a tin robot, goblets, gold cloth, curtains"
+      },
+      "The Hunt": {
+        "weight": 16,
+        "prompt": "a crowded stag hunt after Rubens, riders, hounds and horses tangled in motion"
+      },
+      "The Wreck": {
+        "weight": 14,
+        "prompt": "sailors and a giant squid tangled on the deck of a ship in a storm"
+      },
+      "The Atelier": {
+        "weight": 12,
+        "prompt": "a painter's studio by candlelight, canvases stacked against the walls, a robot sitting for its portrait"
+      },
+      "The Teahouse": {
+        "weight": 10,
+        "prompt": "a tatami room open to a pond and a distant mountain, figures at a low table, a paper lantern"
+      },
+      "The Hearth": {
+        "weight": 8,
+        "prompt": "a dark winter room, a fire, a window onto snow over mountains, figures in heavy coats"
+      }
+    },
+    "manner": {
+      "Spontaneous Realism": {
+        "weight": 40,
+        "prompt": "expressive oil, spontaneous realism, alla prima: the focal point rendered tightly and dissolving into loose abstraction at the edges, heavy impasto and palette-knife strokes left visible, paint splatter, flicks and thin drips, scraped and dragged passages, raw unfinished energy"
+      },
+      "Gestural Neo-Baroque": {
+        "weight": 30,
+        "prompt": "gestural neo-baroque oil in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter"
+      },
+      "Figurative Surreal": {
+        "weight": 20,
+        "prompt": "contemporary figurative oil in an old-master manner: anatomically precise, classical pose, visible glazing and soft canvas texture, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka"
+      },
+      "Tenebrist": {
+        "weight": 10,
+        "prompt": "pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork, oil glazes"
+      }
+    },
+    "medium": {
+      "Oil on linen": {
+        "weight": 45,
+        "prompt": "oil on linen, fine canvas weave visible at the corners"
+      },
+      "Oil on oak panel": {
+        "weight": 25,
+        "prompt": "oil on a smooth oak panel, faint wood grain through the thin passages"
+      },
+      "Egg tempera on gesso": {
+        "weight": 12,
+        "prompt": "egg tempera on a white gesso panel, fine hatched strokes, matte and luminous"
+      },
+      "Encaustic": {
+        "weight": 8,
+        "prompt": "encaustic, pigmented hot wax built up in translucent ridged layers"
+      },
+      "Oil on copper": {
+        "weight": 6,
+        "prompt": "oil on a copper plate, enamel-smooth and jewel-bright, the metal glowing through thin glazes"
+      },
+      "Fresco secco": {
+        "weight": 4,
+        "prompt": "fresco secco on old plaster, chalky matte colour, hairline cracks and a flaked edge"
+      }
+    },
+    "metal": {
+      "None": {
+        "weight": 60,
+        "prompt": ""
+      },
+      "Gold leaf accents": {
+        "weight": 15,
+        "prompt": "real gold leaf laid into the brightest highlights and edges, small bright flakes catching the light"
+      },
+      "Silver leaf": {
+        "weight": 10,
+        "prompt": "passages of silver leaf, cool and mirror-bright, slightly tarnished at the edges"
+      },
+      "Bronze powder": {
+        "weight": 7,
+        "prompt": "bronze powder dusted into the wet paint, a rough warm sparkle"
+      },
+      "Burnished gold ground": {
+        "weight": 5,
+        "prompt": "the entire background is a flat burnished gold-leaf ground like a Sienese icon panel, bright mirror gold with faint tooling, the figure painted directly on the gold"
+      },
+      "Palladium leaf": {
+        "weight": 2,
+        "prompt": "palladium leaf, a white-silver that does not tarnish, laid in flat planes"
+      },
+      "Shell gold": {
+        "weight": 1,
+        "prompt": "shell gold brushed on in fine lines, powdered gold in gum, delicate and precise"
+      }
+    },
+    "palette": {
+      "Earth & Bone": {
+        "weight": 35,
+        "prompt": "muted earth palette of umber, ochre, bone and slate violet"
+      },
+      "Crimson & Gold": {
+        "weight": 25,
+        "prompt": "dark umber and black ground with crimson, gold and a touch of cobalt"
+      },
+      "Cobalt & Ash": {
+        "weight": 20,
+        "prompt": "cobalt blue, ash grey, bone white and black"
+      },
+      "Zorn": {
+        "weight": 12,
+        "prompt": "Zorn limited palette: yellow ochre, vermilion, ivory black and white only"
+      },
+      "Grisaille": {
+        "weight": 6,
+        "prompt": "grisaille, a monochrome of greys from bone white to black"
+      },
+      "Verdigris": {
+        "weight": 2,
+        "prompt": "verdigris green and oxidised copper tones against black"
+      }
+    },
+    "light": {
+      "Single candle": {
+        "weight": 40,
+        "prompt": "lit by a single candle, chiaroscuro from one side"
+      },
+      "Moonlight": {
+        "weight": 25,
+        "prompt": "cold moonlight from above, long soft shadows"
+      },
+      "Storm light": {
+        "weight": 20,
+        "prompt": "storm light, a bruised sky breaking open behind"
+      },
+      "Golden hour": {
+        "weight": 10,
+        "prompt": "low golden-hour light raking across from the side"
+      },
+      "Divine shaft": {
+        "weight": 5,
+        "prompt": "a single divine shaft of light from high above, everything else in darkness"
+      }
+    },
+    "surface": {
+      "Fresh varnish": {
+        "weight": 40,
+        "prompt": "freshly varnished, deep glossy darks"
+      },
+      "Matte, unvarnished": {
+        "weight": 25,
+        "prompt": "unvarnished, matte, the raw paint surface"
+      },
+      "Craquelure": {
+        "weight": 20,
+        "prompt": "an old craquelure network of fine age cracks across the paint"
+      },
+      "Yellowed varnish": {
+        "weight": 10,
+        "prompt": "under a yellowed old varnish, warm and dim"
+      },
+      "Relined after fire": {
+        "weight": 4,
+        "prompt": "scorched at one edge and relined, smoke-darkened, a survivor"
+      },
+      "Water-stained": {
+        "weight": 1,
+        "prompt": "a pale water tide-line across one corner"
+      }
+    },
+    "impossible": {
+      "None": {
+        "weight": 50,
+        "prompt": ""
+      },
+      "Star field": {
+        "weight": 18,
+        "prompt": "one surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils"
+      },
+      "Squid": {
+        "weight": 15,
+        "prompt": "one surreal substitution: in place of a head, a pale luminous squid, tentacles falling like hair"
+      },
+      "Smoke": {
+        "weight": 8,
+        "prompt": "one surreal substitution: a figure unravels into drifting smoke from the shoulders up"
+      },
+      "Gold-leaf blot": {
+        "weight": 5,
+        "prompt": "one surreal substitution: a flat blot of gold leaf where a face should be"
+      },
+      "Hidden second face": {
+        "weight": 3,
+        "prompt": "one surreal detail: within the shadow of the main face a faint second face is emerging, no additional figure"
+      },
+      "Melting": {
+        "weight": 1,
+        "prompt": "one surreal substitution: the forms softly melting downward like wax"
+      }
+    },
+    "frame": {
+      "_metadataOnly": true,
+      "Raw canvas": {
+        "weight": 45
+      },
+      "Gilded baroque": {
+        "weight": 25
+      },
+      "Black Dutch ripple": {
+        "weight": 15
+      },
+      "Tabernacle": {
+        "weight": 10
+      },
+      "Museum floater": {
+        "weight": 5
+      }
+    },
+    "mark": {
+      "_metadataOnly": true,
+      "Unsigned": {
+        "weight": 50
+      },
+      "Monogram": {
+        "weight": 30
+      },
+      "Red chop seal": {
+        "weight": 15
+      },
+      "Wax seal": {
+        "weight": 5
+      }
+    },
+    "cameo": {
+      "_when": {
+        "format": [
+          "Scene"
+        ]
+      },
+      "None": {
+        "weight": 65,
+        "prompt": ""
+      },
+      "Hidden squid": {
+        "weight": 35,
+        "prompt": "somewhere in the scene a small pale squid is hidden, easy to miss"
+      }
+    }
+  },
+  "rules": [
+    "Figurative Surreal never rolls impossible=None: reroll until it has one.",
+    "A Squid subject never rolls impossible=Squid.",
+    "Frame and Mark are metadata-only for now; composite them later so the painting file stays clean.",
+    "Cameo (hidden squid) is a Scene-only trait, not a rule; most scenes have none."
+  ]
+}

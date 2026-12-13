@@ -172,6 +172,20 @@ Characters are drawn at 72% of the canvas and nudged down 6% to leave headroom.
 ![squid in a beanie](examples/squid-beanie-on-ink-blue.png)
 ![robot in a beanie](examples/robot-beanie-on-ink-blue.png)
 
+## Atelier (painted one-of-ones)
+
+A second collection in `atelier/`, separate from the pixel art: each token is
+a single Grok painting whose traits ARE the prompt recipe. `atelier/traits.json`
+holds Format (Bust / Figure / Scene with branded scenes), Subject, Manner,
+Medium & Support, Metal & Sheen, Palette, Light, Surface & Age, Impossible
+Element, Cameo (hidden squid, scenes only), plus metadata-only Frame and Mark.
+
+```sh
+node scripts/atelier.mjs roll --count 8 --seed 7   # roll recipes -> atelier/recipes/seed-7.json
+node scripts/atelier.mjs prompt 7 4                # print recipe #4's prompt
+node scripts/atelier.mjs paint 7 4                 # paint it with Grok, record the image path
+```
+
 ## Other styles
 
 `styles/` holds prompt files for looks that are deliberately NOT the pixel
