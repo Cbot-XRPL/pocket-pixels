@@ -1,0 +1,23 @@
+{
+  "seed": 803,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Scene",
+      "scene": "The Banquet",
+      "manner": "Spontaneous Realism",
+      "medium": "Encaustic",
+      "metal": "Burnished gold ground",
+      "palette": "Viridian & Rose",
+      "light": "Storm light",
+      "surface": "Yellowed varnish",
+      "impossible": "None",
+      "hide": "a tiny squid hidden in the pattern of a fabric, nearly invisible",
+      "name": "The Banquet on Gold Ground",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A baroque banquet table under heavy curtains, goblets and gold cloth, the company each different: a skeleton pirate queen in a plumed hat and black lace raising a goblet, a tall brass automaton with a porcelain face and cracked monocle carving a roast, a fat skeleton cook in an apron bringing a platter, an old blind scholar in a fur-lined gown, a Greek philosopher reclining with a cup, a toy-like wind-up robot in a too-big tricorn standing on the table; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Encaustic, pigmented hot wax built up in translucent ridged layers; the whole background is burnished gold leaf like a Sienese icon, mirror-bright with faint punched tooling, the figures painted directly on the gold. A palette of deep viridian green, rose madder and warm ivory, used boldly and saturated where the light hits; storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen; under a yellowed old varnish, warm and dim. A tiny squid hidden in the pattern of a fabric, nearly invisible; the squid is a tiny detail, not a subject. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-32-29-208-atelier-s803-1-the-banquet-1.jpg",
+      "drawId": "3_WH3SSuWP"
+    }
+  ]
+}

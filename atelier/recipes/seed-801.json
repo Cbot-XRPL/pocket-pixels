@@ -1,0 +1,25 @@
+{
+  "seed": 801,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Figure",
+      "scene": "Squid",
+      "manner": "Gestural Neo-Baroque",
+      "medium": "Oil on oak panel",
+      "metal": "None",
+      "palette": "Prussian & Copper",
+      "light": "Single candle",
+      "surface": "Craquelure",
+      "impossible": "None",
+      "look": "a colossal squid, hooked tentacles, scarred mantle, ancient",
+      "pose": "leaning in toward the viewer",
+      "hide": "a faint squid-shaped stain in the paint texture near an edge",
+      "name": "Seated Squid by Candlelight",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in gestural neo-baroque in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, figures half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter. A colossal squid, hooked tentacles, scarred mantle, ancient, leaning in toward the viewer, one seated full figure in classical drapery composed within a square canvas, no other figures. Oil on a smooth oak panel, faint wood grain through the thin passages. A palette of Prussian blue, oxidised copper green and burnished copper orange, used boldly and saturated where the light hits; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; an old craquelure network of fine age cracks across the paint. A faint squid-shaped stain in the paint texture near an edge; the squid is a tiny detail, not a subject. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-31-38-452-atelier-s801-1-squid-1.jpg",
+      "drawId": "e_ll7617of"
+    }
+  ]
+}

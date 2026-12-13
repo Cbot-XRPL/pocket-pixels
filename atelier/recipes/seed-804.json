@@ -1,0 +1,25 @@
+{
+  "seed": 804,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Figure",
+      "scene": "Pirate",
+      "manner": "Figurative Surreal",
+      "medium": "Oil on oak panel",
+      "metal": "Silver leaf",
+      "palette": "Cobalt & Ash",
+      "light": "Single candle",
+      "surface": "Fresh varnish",
+      "impossible": "Star field",
+      "look": "a one-eyed skeleton boatswain in a striped shirt and bandana, a gold tooth in the jaw",
+      "pose": "head bowed, face half in shadow",
+      "hide": "a squid as a small hat badge, button or ring",
+      "name": "Seated Pirate in Silver",
+      "ar": "1:1",
+      "prompt": "An oil painting in a contemporary figurative old-master manner: anatomically precise, classical pose, layered glazes over a textured ground, soft canvas weave, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. A one-eyed skeleton boatswain in a striped shirt and bandana, a gold tooth in the jaw, head bowed, face half in shadow, one seated full figure in classical drapery composed within a square canvas, no other figures. Oil on a smooth oak panel, faint wood grain through the thin passages; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of cobalt blue, ash grey, bone white and black, used boldly and saturated where the light hits; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; freshly varnished, deep glossy darks. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. A squid as a small hat badge, button or ring; the squid is a tiny detail, not a subject. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-32-52-864-atelier-s804-1-pirate-1.jpg",
+      "drawId": "46-u7fxWNc"
+    }
+  ]
+}
