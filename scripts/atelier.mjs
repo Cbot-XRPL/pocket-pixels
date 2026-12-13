@@ -61,7 +61,9 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 if (cmd === "roll") {
   const seed = Number(args.seed ?? 1), count = Number(args.count ?? 6);
   const rand = mulberry32(seed);
-  const recipes = Array.from({ length: count }, (_, i) => ({ id: i + 1, ...roll(rand) }));
+  // Freeze the prompt and aspect into the recipe: later manifest edits must
+  // never silently change what an already-rolled token gets painted from.
+  const recipes = Array.from({ length: count }, (_, i) => { const r = { id: i + 1, ...roll(rand) }; return { ...r, ar: ar(r), prompt: prompt(r) }; });
   await mkdir(path.dirname(file(seed)), { recursive: true });
   await writeFile(file(seed), JSON.stringify({ seed, recipes }, null, 2) + "\n");
   for (const r of recipes) console.log(`#${r.id}  ${r.format.padEnd(6)} ${(r.scene ?? r.subject).padEnd(12)} ${r.manner.padEnd(20)} ${r.medium.padEnd(20)} ${r.metal.padEnd(21)} ${r.palette.padEnd(14)} ${r.light.padEnd(13)} ${r.surface.padEnd(18)} ${r.impossible}`);
@@ -69,13 +71,13 @@ if (cmd === "roll") {
 } else if (cmd === "prompt") {
   const [seed, id] = pos.map(Number);
   const { recipes } = JSON.parse(await readFile(file(seed), "utf8"));
-  const r = recipes.find((x) => x.id === id); console.log(prompt(r)); console.log("\n--ar", ar(r));
+  const r = recipes.find((x) => x.id === id); console.log(r.prompt ?? prompt(r)); console.log("\n--ar", r.ar ?? ar(r));
 } else if (cmd === "paint") {
   const [seed, id] = pos.map(Number);
   const data = JSON.parse(await readFile(file(seed), "utf8"));
   const r = data.recipes.find((x) => x.id === id);
   const label = `atelier-s${seed}-${id}-${slug(r.scene ?? r.subject)}`;
-  const { stdout } = await run("cclu", ["draw", "--engine", "grok", "--n", "1", "--ar", ar(r), "--label", label, "--json", prompt(r)], { maxBuffer: 1 << 24 });
+  const { stdout } = await run("cclu", ["draw", "--engine", "grok", "--n", "1", "--ar", r.ar ?? ar(r), "--label", label, "--json", r.prompt ?? prompt(r)], { maxBuffer: 1 << 24 });
   const line = stdout.trim().split("\n").pop();
   const out = JSON.parse(line);
   r.image = out.paths?.[0] ?? null; r.drawId = out.id; r.errors = out.errors?.length ? out.errors : undefined;

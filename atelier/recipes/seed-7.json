@@ -13,7 +13,9 @@
       "surface": "Fresh varnish",
       "impossible": "Star field",
       "frame": "Black Dutch ripple",
-      "mark": "Unsigned"
+      "mark": "Unsigned",
+      "ar": "1:1",
+      "prompt": "Pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork, oil glazes. A great pale squid, its eye and the curl of its mantle, a close bust portrait, head and shoulders filling a square frame, one figure only. Oil on a smooth oak panel, faint wood grain through the thin passages. Dark umber and black ground with crimson, gold and a touch of cobalt; cold moonlight from above, long soft shadows; freshly varnished, deep glossy darks. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. No text, no border, no visible frame."
     },
     {
       "id": 2,
@@ -27,7 +29,9 @@
       "surface": "Fresh varnish",
       "impossible": "Hidden second face",
       "frame": "Raw canvas",
-      "mark": "Red chop seal"
+      "mark": "Red chop seal",
+      "ar": "1:1",
+      "prompt": "Gestural neo-baroque oil in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter. A scholar in heavy drapery at a dark table with an open book and a brass instrument, a close bust portrait, head and shoulders filling a square frame, one figure only. Oil on linen, fine canvas weave visible at the corners. Muted earth palette of umber, ochre, bone and slate violet; cold moonlight from above, long soft shadows; freshly varnished, deep glossy darks. One surreal detail: within the shadow of the main face a faint second face is emerging, no additional figure. No text, no border, no visible frame."
     },
     {
       "id": 3,
@@ -41,7 +45,9 @@
       "surface": "Yellowed varnish",
       "impossible": "Star field",
       "frame": "Gilded baroque",
-      "mark": "Monogram"
+      "mark": "Monogram",
+      "ar": "1:1",
+      "prompt": "Expressive oil, spontaneous realism, alla prima: the focal point rendered tightly and dissolving into loose abstraction at the edges, heavy impasto and palette-knife strokes left visible, paint splatter, flicks and thin drips, scraped and dragged passages, raw unfinished energy. A great pale squid, its eye and the curl of its mantle, a close bust portrait, head and shoulders filling a square frame, one figure only. Oil on linen, fine canvas weave visible at the corners. Cobalt blue, ash grey, bone white and black; lit by a single candle, chiaroscuro from one side; under a yellowed old varnish, warm and dim. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. No text, no border, no visible frame."
     },
     {
       "id": 4,
@@ -54,38 +60,43 @@
       "light": "Single candle",
       "surface": "Matte, unvarnished",
       "impossible": "None",
-      "frame": "Raw canvas",
-      "mark": "Monogram",
-      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T00-24-27-176-atelier-s7-4-the-wreck-1.jpg",
-      "drawId": "MZRZMP-A3g"
+      "cameo": "None",
+      "frame": "Black Dutch ripple",
+      "mark": "Unsigned",
+      "ar": "3:2",
+      "prompt": "Pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork, oil glazes. Sailors and a giant squid tangled on the deck of a ship in a storm, a wide scene with several figures and a place, no single hero. Encaustic, pigmented hot wax built up in translucent ridged layers. Muted earth palette of umber, ochre, bone and slate violet; lit by a single candle, chiaroscuro from one side; unvarnished, matte, the raw paint surface. No text, no border, no visible frame."
     },
     {
       "id": 5,
       "format": "Bust",
       "subject": "Robot",
-      "manner": "Gestural Neo-Baroque",
-      "medium": "Oil on copper",
+      "manner": "Tenebrist",
+      "medium": "Egg tempera on gesso",
       "metal": "Gold leaf accents",
-      "palette": "Cobalt & Ash",
+      "palette": "Earth & Bone",
       "light": "Single candle",
       "surface": "Fresh varnish",
       "impossible": "None",
-      "frame": "Raw canvas",
-      "mark": "Red chop seal"
+      "frame": "Tabernacle",
+      "mark": "Unsigned",
+      "ar": "1:1",
+      "prompt": "Pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork, oil glazes. An antique boxy tin robot with two round glass eyes, in a dark velvet coat with a lace collar, a close bust portrait, head and shoulders filling a square frame, one figure only. Egg tempera on a white gesso panel, fine hatched strokes, matte and luminous; real gold leaf laid into the brightest highlights and edges, small bright flakes catching the light. Muted earth palette of umber, ochre, bone and slate violet; lit by a single candle, chiaroscuro from one side; freshly varnished, deep glossy darks. No text, no border, no visible frame."
     },
     {
       "id": 6,
       "format": "Bust",
-      "subject": "Squid",
-      "manner": "Gestural Neo-Baroque",
+      "subject": "Pirate",
+      "manner": "Spontaneous Realism",
       "medium": "Oil on linen",
-      "metal": "None",
-      "palette": "Cobalt & Ash",
-      "light": "Golden hour",
-      "surface": "Matte, unvarnished",
+      "metal": "Gold leaf accents",
+      "palette": "Grisaille",
+      "light": "Moonlight",
+      "surface": "Craquelure",
       "impossible": "Star field",
       "frame": "Tabernacle",
-      "mark": "Unsigned"
+      "mark": "Unsigned",
+      "ar": "1:1",
+      "prompt": "Expressive oil, spontaneous realism, alla prima: the focal point rendered tightly and dissolving into loose abstraction at the edges, heavy impasto and palette-knife strokes left visible, paint splatter, flicks and thin drips, scraped and dragged passages, raw unfinished energy. A skeleton pirate in a tricorn hat and red brocade coat, a close bust portrait, head and shoulders filling a square frame, one figure only. Oil on linen, fine canvas weave visible at the corners; real gold leaf laid into the brightest highlights and edges, small bright flakes catching the light. Grisaille, a monochrome of greys from bone white to black; cold moonlight from above, long soft shadows; an old craquelure network of fine age cracks across the paint. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. No text, no border, no visible frame."
     },
     {
       "id": 7,
@@ -100,8 +111,8 @@
       "impossible": "Star field",
       "frame": "Black Dutch ripple",
       "mark": "Unsigned",
-      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T00-26-42-291-atelier-s7-7-pirate-1.jpg",
-      "drawId": "JsChA9OjRZ"
+      "ar": "2:3",
+      "prompt": "Contemporary figurative oil in an old-master manner: anatomically precise, classical pose, visible glazing and soft canvas texture, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. A skeleton pirate in a tricorn hat and red brocade coat, one seated full figure in classical drapery, no other figures. Fresco secco on old plaster, chalky matte colour, hairline cracks and a flaked edge; passages of silver leaf, cool and mirror-bright, slightly tarnished at the edges. Dark umber and black ground with crimson, gold and a touch of cobalt; a single divine shaft of light from high above, everything else in darkness; scorched at one edge and relined, smoke-darkened, a survivor. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. No text, no border, no visible frame."
     },
     {
       "id": 8,
@@ -115,7 +126,9 @@
       "surface": "Craquelure",
       "impossible": "Star field",
       "frame": "Black Dutch ripple",
-      "mark": "Monogram"
+      "mark": "Monogram",
+      "ar": "2:3",
+      "prompt": "Contemporary figurative oil in an old-master manner: anatomically precise, classical pose, visible glazing and soft canvas texture, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. An antique boxy tin robot with two round glass eyes, in a dark velvet coat with a lace collar, one seated full figure in classical drapery, no other figures. Oil on a smooth oak panel, faint wood grain through the thin passages; passages of silver leaf, cool and mirror-bright, slightly tarnished at the edges. Grisaille, a monochrome of greys from bone white to black; cold moonlight from above, long soft shadows; an old craquelure network of fine age cracks across the paint. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. No text, no border, no visible frame."
     }
   ]
 }
