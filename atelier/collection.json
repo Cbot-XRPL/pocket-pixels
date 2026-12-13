@@ -21,7 +21,7 @@
       },
       "painted": 1797122930737.191,
       "rarity": 118.73333333333335,
-      "rank": 3
+      "rank": 4
     },
     {
       "token": 2,
@@ -43,7 +43,7 @@
       },
       "painted": 1797123669255.2078,
       "rarity": 79.03253968253968,
-      "rank": 12
+      "rank": 14
     },
     {
       "token": 3,
@@ -65,7 +65,7 @@
       },
       "painted": 1797123853854.8567,
       "rarity": 78.03253968253968,
-      "rank": 13
+      "rank": 15
     },
     {
       "token": 4,
@@ -89,7 +89,7 @@
       },
       "painted": 1797123400674.0789,
       "rarity": 38.74286738351255,
-      "rank": 24
+      "rank": 29
     },
     {
       "token": 5,
@@ -113,7 +113,7 @@
       },
       "painted": 1797123420936.9185,
       "rarity": 53.53620071684588,
-      "rank": 21
+      "rank": 26
     },
     {
       "token": 6,
@@ -137,7 +137,7 @@
       },
       "painted": 1797123442960.6365,
       "rarity": 76.18731182795699,
-      "rank": 14
+      "rank": 17
     },
     {
       "token": 7,
@@ -161,7 +161,7 @@
       },
       "painted": 1797123693527.2134,
       "rarity": 41.3101406120761,
-      "rank": 23
+      "rank": 28
     },
     {
       "token": 8,
@@ -185,7 +185,7 @@
       },
       "painted": 1797123715271.2534,
       "rarity": 91.64388120839733,
-      "rank": 10
+      "rank": 12
     },
     {
       "token": 9,
@@ -206,7 +206,7 @@
       },
       "painted": 1797122910437.1414,
       "rarity": 112.64365079365079,
-      "rank": 4
+      "rank": 5
     },
     {
       "token": 10,
@@ -228,7 +228,7 @@
       },
       "painted": 1797123470874.6182,
       "rarity": 106.23365079365078,
-      "rank": 5
+      "rank": 6
     },
     {
       "token": 11,
@@ -250,7 +250,7 @@
       },
       "painted": 1797126120745.097,
       "rarity": 70.32888888888888,
-      "rank": 16
+      "rank": 20
     },
     {
       "token": 12,
@@ -274,7 +274,7 @@
       },
       "painted": 1797126142537.6575,
       "rarity": 47.72559791463017,
-      "rank": 22
+      "rank": 27
     },
     {
       "token": 13,
@@ -296,7 +296,7 @@
       },
       "painted": 1797126168542.9988,
       "rarity": 53.9531746031746,
-      "rank": 20
+      "rank": 25
     },
     {
       "token": 14,
@@ -318,7 +318,7 @@
       },
       "painted": 1797126188641.4758,
       "rarity": 74.60666666666665,
-      "rank": 15
+      "rank": 19
     },
     {
       "token": 15,
@@ -340,7 +340,7 @@
       },
       "painted": 1797126444481.985,
       "rarity": 99.66496598639456,
-      "rank": 7
+      "rank": 9
     },
     {
       "token": 16,
@@ -364,7 +364,7 @@
       },
       "painted": 1797126471715.5215,
       "rarity": 97.89007820136852,
-      "rank": 8
+      "rank": 10
     },
     {
       "token": 17,
@@ -386,7 +386,7 @@
       },
       "painted": 1797126489607.2698,
       "rarity": 127.13888888888889,
-      "rank": 1
+      "rank": 2
     },
     {
       "token": 18,
@@ -408,7 +408,7 @@
       },
       "painted": 1797126519572.0115,
       "rarity": 66.27777777777777,
-      "rank": 17
+      "rank": 21
     },
     {
       "token": 19,
@@ -432,7 +432,7 @@
       },
       "painted": 1797126544154.5513,
       "rarity": 61.647849462365585,
-      "rank": 19
+      "rank": 24
     },
     {
       "token": 20,
@@ -454,7 +454,7 @@
       },
       "painted": 1797127184120.2986,
       "rarity": 83.4531746031746,
-      "rank": 11
+      "rank": 13
     },
     {
       "token": 21,
@@ -478,7 +478,7 @@
       },
       "painted": 1797127235442.43,
       "rarity": 65.10922683051714,
-      "rank": 18
+      "rank": 22
     },
     {
       "token": 22,
@@ -500,7 +500,7 @@
       },
       "painted": 1797127266293.5505,
       "rarity": 96.11111111111111,
-      "rank": 9
+      "rank": 11
     },
     {
       "token": 23,
@@ -524,7 +524,7 @@
       },
       "painted": 1797127289335.668,
       "rarity": 101.77597169855235,
-      "rank": 6
+      "rank": 8
     },
     {
       "token": 24,
@@ -546,186 +546,300 @@
       },
       "painted": 1797127321749.1836,
       "rarity": 125.01666666666667,
-      "rank": 2
+      "rank": 3
+    },
+    {
+      "token": 25,
+      "recipe": "s701-1",
+      "name": "The Creation of Adam, after Michelangelo, at Golden Hour",
+      "image": "gallery/025.jpg",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Michelangelo's Creation of Adam staged exactly: a reclining figure on a green slope at the left reaching out, a bearded figure in a swirl of drapery and attendants at the right reaching back, two index fingers nearly touching across the void; the reclining figure is a tin robot, the reaching god an old Greek philosopher, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners. A palette of crimson, gold and black with a touch of cobalt, used boldly and saturated where the light hits; low golden-hour light raking in from one side, warm edges, the sun itself out of frame; freshly varnished, deep glossy darks. A squid-shaped stain on the canvas edge. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "hide": "a squid-shaped stain on the canvas edge",
+      "traits": {
+        "format": "Homage",
+        "scene": "The Creation of Adam",
+        "manner": "Spontaneous Realism",
+        "medium": "Oil on linen",
+        "metal": "None",
+        "palette": "Crimson & Gold",
+        "light": "Golden hour",
+        "surface": "Fresh varnish",
+        "impossible": "None"
+      },
+      "painted": 1797131304082.1096,
+      "rarity": 166.16222222222223,
+      "rank": 1
+    },
+    {
+      "token": 26,
+      "recipe": "s702-1",
+      "name": "The Hunt in Silver",
+      "image": "gallery/026.jpg",
+      "prompt": "A heavy raw oil painting in gestural neo-baroque in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, figures half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter. A crowded stag hunt after Rubens: riders, hounds and horses tangled in motion, the riders each different: a skeleton admiral in a powdered wig, a Greek philosopher clinging to a rearing horse, a brass automaton with a spear, a skeleton pirate queen with a horn; the stag with great antlers breaking through the centre; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Oil on linen, fine canvas weave visible at the corners; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of Venetian red, Naples yellow, ultramarine and warm white, Titian-rich, used boldly and saturated where the light hits; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; unvarnished, matte, the raw paint surface. A squid reflected faintly in a glass or metal surface. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "hide": "a squid reflected faintly in a glass or metal surface",
+      "traits": {
+        "format": "Scene",
+        "scene": "The Hunt",
+        "manner": "Gestural Neo-Baroque",
+        "medium": "Oil on linen",
+        "metal": "Silver leaf",
+        "palette": "Venetian",
+        "light": "Single candle",
+        "surface": "Matte, unvarnished",
+        "impossible": "None"
+      },
+      "painted": 1797131329103.0461,
+      "rarity": 64.29395604395604,
+      "rank": 23
+    },
+    {
+      "token": 27,
+      "recipe": "s703-1",
+      "name": "Seated Oracle Unravelling",
+      "image": "gallery/027.jpg",
+      "prompt": "An oil painting in a contemporary figurative old-master manner: anatomically precise, classical pose, layered glazes over a textured ground, soft canvas weave, neo-symbolist, quiet and melancholic, in the vein of Anna Tomicka. The Oracle with laurel leaves in her mouth, eyes rolled back, hands open, leaning in toward the viewer, one seated full figure in classical drapery composed within a square canvas, no other figures. Egg tempera on a white gesso panel, fine hatched strokes, matte and luminous. A palette of rich violet and aubergine against saffron yellow and burnt orange, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. One surreal substitution: a figure unravels into drifting smoke from the shoulders up. A small squid carved into a piece of furniture or stone. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "look": "the Oracle with laurel leaves in her mouth, eyes rolled back, hands open",
+      "pose": "leaning in toward the viewer",
+      "hide": "a small squid carved into a piece of furniture or stone",
+      "traits": {
+        "format": "Figure",
+        "scene": "Oracle",
+        "manner": "Figurative Surreal",
+        "medium": "Egg tempera on gesso",
+        "metal": "None",
+        "palette": "Violet & Saffron",
+        "light": "Moonlight",
+        "surface": "Fresh varnish",
+        "impossible": "Smoke"
+      },
+      "painted": 1797131357825.2322,
+      "rarity": 102.58222873900293,
+      "rank": 7
+    },
+    {
+      "token": 28,
+      "recipe": "s704-1",
+      "name": "Portrait of a Hound in Gold Leaf",
+      "image": "gallery/028.jpg",
+      "prompt": "An oil painting in pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork over a dark ground, thick lights and thin glazed shadows. A lean hunting hound, alert, in a collar of worn leather, seated very still, hands folded, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on linen, fine canvas weave visible at the corners; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. A palette of deep viridian green, rose madder and warm ivory, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; unvarnished, matte, the raw paint surface. One surreal substitution: in place of a head, a pale luminous squid, tentacles falling like hair. A squid shape in the clouds or smoke, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "look": "a lean hunting hound, alert, in a collar of worn leather",
+      "pose": "seated very still, hands folded",
+      "hide": "a squid shape in the clouds or smoke, easy to miss",
+      "traits": {
+        "format": "Bust",
+        "scene": "Hound",
+        "manner": "Tenebrist",
+        "medium": "Oil on linen",
+        "metal": "Gold leaf accents",
+        "palette": "Viridian & Rose",
+        "light": "Moonlight",
+        "surface": "Matte, unvarnished",
+        "impossible": "Squid"
+      },
+      "painted": 1797131383501.2925,
+      "rarity": 76.49695340501792,
+      "rank": 16
+    },
+    {
+      "token": 29,
+      "recipe": "s705-1",
+      "name": "The Atelier in Gold Leaf",
+      "image": "gallery/029.jpg",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A painter's studio by night: canvases stacked against the walls, an easel, jars of brushes, a clockwork robot with an exposed glass chest of turning gears sitting for its portrait in a Renaissance doublet, the painter a skeleton in a smock with a palette, a Greek muse leaning on the window ledge, a hound asleep under the table; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Egg tempera on a white gesso panel, fine hatched strokes, matte and luminous; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. A palette of peacock teal, emerald, sapphire and a flash of magenta, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. A squid shape in the clouds or smoke, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "hide": "a squid shape in the clouds or smoke, easy to miss",
+      "traits": {
+        "format": "Scene",
+        "scene": "The Atelier",
+        "manner": "Spontaneous Realism",
+        "medium": "Egg tempera on gesso",
+        "metal": "Gold leaf accents",
+        "palette": "Peacock",
+        "light": "Moonlight",
+        "surface": "Fresh varnish",
+        "impossible": "Star field"
+      },
+      "painted": 1797131408528.5276,
+      "rarity": 74.88896103896104,
+      "rank": 18
     }
   ],
   "traits": {
     "format": {
       "Bust": {
         "designed": 0.4,
-        "count": 7,
-        "actual": 0.2916666666666667
+        "count": 8,
+        "actual": 0.27586206896551724
       },
       "Figure": {
         "designed": 0.22,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       },
       "Scene": {
         "designed": 0.28,
-        "count": 7,
-        "actual": 0.2916666666666667
+        "count": 9,
+        "actual": 0.3103448275862069
       },
       "Homage": {
         "designed": 0.1,
-        "count": 7,
-        "actual": 0.2916666666666667
+        "count": 8,
+        "actual": 0.27586206896551724
       }
     },
     "scene": {
       "Squid": {
         "designed": 0.1612,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Robot": {
         "designed": 0.12400000000000003,
         "count": 2,
-        "actual": 0.08333333333333333
+        "actual": 0.06896551724137931
       },
       "Pirate": {
         "designed": 0.09920000000000001,
         "count": 3,
-        "actual": 0.125
+        "actual": 0.10344827586206896
       },
       "Scholar": {
         "designed": 0.06200000000000001,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Muse": {
         "designed": 0.049600000000000005,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Philosopher": {
         "designed": 0.049600000000000005,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Hound": {
         "designed": 0.031000000000000007,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.034482758620689655
       },
       "Stag": {
         "designed": 0.024800000000000003,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Oracle": {
         "designed": 0.0186,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.034482758620689655
       },
       "The Harbour": {
         "designed": 0.0504,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "The Banquet": {
         "designed": 0.042,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "The Symposium": {
         "designed": 0.039200000000000006,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "The Hunt": {
         "designed": 0.0364,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.034482758620689655
       },
       "The Wreck": {
         "designed": 0.033600000000000005,
         "count": 2,
-        "actual": 0.08333333333333333
+        "actual": 0.06896551724137931
       },
       "The Atelier": {
         "designed": 0.030800000000000004,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.034482758620689655
       },
       "The Teahouse": {
         "designed": 0.0252,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "The Hearth": {
         "designed": 0.022400000000000003,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "The Last Supper": {
         "designed": 0.034999999999999996,
         "count": 4,
-        "actual": 0.16666666666666666
+        "actual": 0.13793103448275862
       },
       "La Gioconda": {
         "designed": 0.03,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "The Birth of Venus": {
         "designed": 0.015,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Girl with a Pearl Earring": {
         "designed": 0.012,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "The Creation of Adam": {
         "designed": 0.008,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.034482758620689655
       }
     },
     "manner": {
       "Spontaneous Realism": {
         "designed": 0.4,
-        "count": 15,
-        "actual": 0.625
+        "count": 17,
+        "actual": 0.5862068965517241
       },
       "Gestural Neo-Baroque": {
         "designed": 0.3,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       },
       "Figurative Surreal": {
         "designed": 0.2,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       },
       "Tenebrist": {
         "designed": 0.1,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       }
     },
     "medium": {
       "Oil on linen": {
         "designed": 0.45,
-        "count": 13,
-        "actual": 0.5416666666666666
+        "count": 16,
+        "actual": 0.5517241379310345
       },
       "Oil on oak panel": {
         "designed": 0.25,
         "count": 3,
-        "actual": 0.125
+        "actual": 0.10344827586206896
       },
       "Egg tempera on gesso": {
         "designed": 0.12,
-        "count": 3,
-        "actual": 0.125
+        "count": 5,
+        "actual": 0.1724137931034483
       },
       "Encaustic": {
         "designed": 0.08,
         "count": 4,
-        "actual": 0.16666666666666666
+        "actual": 0.13793103448275862
       },
       "Oil on copper": {
         "designed": 0.06,
@@ -735,34 +849,34 @@
       "Fresco secco": {
         "designed": 0.04,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       }
     },
     "metal": {
       "None": {
         "designed": 0.5154639175257731,
-        "count": 8,
-        "actual": 0.3333333333333333
+        "count": 10,
+        "actual": 0.3448275862068966
       },
       "Gold leaf accents": {
         "designed": 0.20618556701030927,
-        "count": 7,
-        "actual": 0.2916666666666667
+        "count": 9,
+        "actual": 0.3103448275862069
       },
       "Silver leaf": {
         "designed": 0.12371134020618557,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       },
       "Bronze powder": {
         "designed": 0.07216494845360824,
         "count": 3,
-        "actual": 0.125
+        "actual": 0.10344827586206896
       },
       "Burnished gold ground": {
         "designed": 0.05154639175257732,
         "count": 3,
-        "actual": 0.125
+        "actual": 0.10344827586206896
       },
       "Palladium leaf": {
         "designed": 0.020618556701030927,
@@ -779,67 +893,67 @@
       "Earth & Bone": {
         "designed": 0.12,
         "count": 3,
-        "actual": 0.125
+        "actual": 0.10344827586206896
       },
       "Crimson & Gold": {
         "designed": 0.1,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       },
       "Viridian & Rose": {
         "designed": 0.1,
-        "count": 1,
-        "actual": 0.041666666666666664
+        "count": 2,
+        "actual": 0.06896551724137931
       },
       "Violet & Saffron": {
         "designed": 0.1,
-        "count": 1,
-        "actual": 0.041666666666666664
+        "count": 2,
+        "actual": 0.06896551724137931
       },
       "Peacock": {
         "designed": 0.09,
-        "count": 1,
-        "actual": 0.041666666666666664
+        "count": 2,
+        "actual": 0.06896551724137931
       },
       "Venetian": {
         "designed": 0.09,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       },
       "Sea Glass": {
         "designed": 0.08,
         "count": 3,
-        "actual": 0.125
+        "actual": 0.10344827586206896
       },
       "Fever": {
         "designed": 0.07,
         "count": 2,
-        "actual": 0.08333333333333333
+        "actual": 0.06896551724137931
       },
       "Prussian & Copper": {
         "designed": 0.07,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Olive & Plum": {
         "designed": 0.06,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Cobalt & Ash": {
         "designed": 0.05,
         "count": 2,
-        "actual": 0.08333333333333333
+        "actual": 0.06896551724137931
       },
       "Zorn": {
         "designed": 0.03,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Grisaille": {
         "designed": 0.02,
         "count": 2,
-        "actual": 0.08333333333333333
+        "actual": 0.06896551724137931
       },
       "Verdigris": {
         "designed": 0.02,
@@ -850,55 +964,55 @@
     "light": {
       "Single candle": {
         "designed": 0.4,
-        "count": 9,
-        "actual": 0.375
+        "count": 10,
+        "actual": 0.3448275862068966
       },
       "Moonlight": {
         "designed": 0.25,
-        "count": 6,
-        "actual": 0.25
+        "count": 9,
+        "actual": 0.3103448275862069
       },
       "Storm light": {
         "designed": 0.2,
         "count": 6,
-        "actual": 0.25
+        "actual": 0.20689655172413793
       },
       "Golden hour": {
         "designed": 0.1,
-        "count": 2,
-        "actual": 0.08333333333333333
+        "count": 3,
+        "actual": 0.10344827586206896
       },
       "Divine shaft": {
         "designed": 0.05,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       }
     },
     "surface": {
       "Fresh varnish": {
         "designed": 0.4,
-        "count": 7,
-        "actual": 0.2916666666666667
+        "count": 10,
+        "actual": 0.3448275862068966
       },
       "Matte, unvarnished": {
         "designed": 0.25,
-        "count": 8,
-        "actual": 0.3333333333333333
+        "count": 10,
+        "actual": 0.3448275862068966
       },
       "Craquelure": {
         "designed": 0.2,
         "count": 6,
-        "actual": 0.25
+        "actual": 0.20689655172413793
       },
       "Yellowed varnish": {
         "designed": 0.1,
         "count": 2,
-        "actual": 0.08333333333333333
+        "actual": 0.06896551724137931
       },
       "Relined after fire": {
         "designed": 0.04,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Water-stained": {
         "designed": 0.01,
@@ -909,33 +1023,33 @@
     "impossible": {
       "None": {
         "designed": 0.5,
-        "count": 14,
-        "actual": 0.5833333333333334
+        "count": 16,
+        "actual": 0.5517241379310345
       },
       "Star field": {
         "designed": 0.18,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       },
       "Squid": {
         "designed": 0.15,
-        "count": 3,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.13793103448275862
       },
       "Smoke": {
         "designed": 0.08,
-        "count": 2,
-        "actual": 0.08333333333333333
+        "count": 3,
+        "actual": 0.10344827586206896
       },
       "Gold-leaf blot": {
         "designed": 0.05,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Hidden second face": {
         "designed": 0.03,
         "count": 1,
-        "actual": 0.041666666666666664
+        "actual": 0.034482758620689655
       },
       "Melting": {
         "designed": 0.01,
@@ -944,6 +1058,6 @@
       }
     }
   },
-  "count": 24,
-  "updated": 1797127333181
+  "count": 29,
+  "updated": 1797131420019
 }

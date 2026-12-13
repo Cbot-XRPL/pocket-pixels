@@ -1,0 +1,25 @@
+{
+  "seed": 704,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Bust",
+      "scene": "Hound",
+      "manner": "Tenebrist",
+      "medium": "Oil on linen",
+      "metal": "Gold leaf accents",
+      "palette": "Viridian & Rose",
+      "light": "Moonlight",
+      "surface": "Matte, unvarnished",
+      "impossible": "Squid",
+      "look": "a lean hunting hound, alert, in a collar of worn leather",
+      "pose": "seated very still, hands folded",
+      "hide": "a squid shape in the clouds or smoke, easy to miss",
+      "name": "Portrait of a Hound in Gold Leaf",
+      "ar": "1:1",
+      "prompt": "An oil painting in pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork over a dark ground, thick lights and thin glazed shadows. A lean hunting hound, alert, in a collar of worn leather, seated very still, hands folded, a close bust portrait, head and shoulders filling a square canvas, one figure only. Oil on linen, fine canvas weave visible at the corners; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. A palette of deep viridian green, rose madder and warm ivory, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; unvarnished, matte, the raw paint surface. One surreal substitution: in place of a head, a pale luminous squid, tentacles falling like hair. A squid shape in the clouds or smoke, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-09-43-500-atelier-s704-1-hound-1.jpg",
+      "drawId": "6HEFTl09VZ"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "seed": 702,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Scene",
+      "scene": "The Hunt",
+      "manner": "Gestural Neo-Baroque",
+      "medium": "Oil on linen",
+      "metal": "Silver leaf",
+      "palette": "Venetian",
+      "light": "Single candle",
+      "surface": "Matte, unvarnished",
+      "impossible": "None",
+      "hide": "a squid reflected faintly in a glass or metal surface",
+      "name": "The Hunt in Silver",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in gestural neo-baroque in the vein of Cecily Brown and Adrian Ghenie: wide loaded-brush and palette-knife strokes dragging the forms into each other, figures half-dissolving into an all-over field of movement, pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter. A crowded stag hunt after Rubens: riders, hounds and horses tangled in motion, the riders each different: a skeleton admiral in a powdered wig, a Greek philosopher clinging to a rearing horse, a brass automaton with a spear, a skeleton pirate queen with a horn; the stag with great antlers breaking through the centre; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Oil on linen, fine canvas weave visible at the corners; passages of real silver leaf gilded onto the surface, cool and mirror-bright, tarnished dark at the edges. A palette of Venetian red, Naples yellow, ultramarine and warm white, Titian-rich, used boldly and saturated where the light hits; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; unvarnished, matte, the raw paint surface. A squid reflected faintly in a glass or metal surface. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-08-49-102-atelier-s702-1-the-hunt-1.jpg",
+      "drawId": "933Iz3-Y4d"
+    }
+  ]
+}

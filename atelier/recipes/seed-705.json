@@ -1,0 +1,23 @@
+{
+  "seed": 705,
+  "recipes": [
+    {
+      "id": 1,
+      "format": "Scene",
+      "scene": "The Atelier",
+      "manner": "Spontaneous Realism",
+      "medium": "Egg tempera on gesso",
+      "metal": "Gold leaf accents",
+      "palette": "Peacock",
+      "light": "Moonlight",
+      "surface": "Fresh varnish",
+      "impossible": "Star field",
+      "hide": "a squid shape in the clouds or smoke, easy to miss",
+      "name": "The Atelier in Gold Leaf",
+      "ar": "1:1",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. A painter's studio by night: canvases stacked against the walls, an easel, jars of brushes, a clockwork robot with an exposed glass chest of turning gears sitting for its portrait in a Renaissance doublet, the painter a skeleton in a smock with a palette, a Greek muse leaning on the window ledge, a hound asleep under the table; no two figures share a costume, species or pose, a scene with several figures and a place composed within a square canvas, no single hero. Egg tempera on a white gesso panel, fine hatched strokes, matte and luminous; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. A palette of peacock teal, emerald, sapphire and a flash of magenta, used boldly and saturated where the light hits; cold moonlight falling from above and outside the frame, long soft shadows, no moon visible; freshly varnished, deep glossy darks. One surreal substitution: a head dissolves into a deep night sky with faint stars, hair streaming into dark tendrils. A squid shape in the clouds or smoke, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "image": "/home/cbot/.cclu/attachments/0lUKVxGWy8/2026-12-13T03-10-08-527-atelier-s705-1-the-atelier-1.jpg",
+      "drawId": "A7OSIyHcPg"
+    }
+  ]
+}
