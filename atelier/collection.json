@@ -43,7 +43,7 @@
       },
       "painted": 1797123669255.2078,
       "rarity": 79.03253968253968,
-      "rank": 3
+      "rank": 5
     },
     {
       "token": 3,
@@ -65,7 +65,7 @@
       },
       "painted": 1797123853854.8567,
       "rarity": 78.03253968253968,
-      "rank": 4
+      "rank": 6
     },
     {
       "token": 4,
@@ -89,7 +89,7 @@
       },
       "painted": 1797123400674.0789,
       "rarity": 38.74286738351255,
-      "rank": 8
+      "rank": 14
     },
     {
       "token": 5,
@@ -113,7 +113,7 @@
       },
       "painted": 1797123420936.9185,
       "rarity": 53.53620071684588,
-      "rank": 6
+      "rank": 11
     },
     {
       "token": 6,
@@ -137,7 +137,7 @@
       },
       "painted": 1797123442960.6365,
       "rarity": 76.18731182795699,
-      "rank": 5
+      "rank": 7
     },
     {
       "token": 7,
@@ -161,7 +161,7 @@
       },
       "painted": 1797123693527.2134,
       "rarity": 41.3101406120761,
-      "rank": 7
+      "rank": 13
     },
     {
       "token": 8,
@@ -185,7 +185,140 @@
       },
       "painted": 1797123715271.2534,
       "rarity": 91.64388120839733,
+      "rank": 4
+    },
+    {
+      "token": 9,
+      "recipe": "s103-1",
+      "name": "The Last Supper, after Leonardo, in Gold Leaf",
+      "image": "gallery/009.jpg",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Leonardo's Last Supper staged exactly: the refectory in deep one-point perspective with a coffered ceiling and tapestried walls, three windows behind opening onto a pale evening landscape, a long table draped in white cloth facing the viewer with bread, plates and wine, thirteen figures seated along the far side in four agitated groups of three, hands gesturing, leaning, arguing; the calm centre figure apart from the rest is a robed man whose head is a pale squid, the same size as the others; the disciples are skeleton pirates in tricorns, antique tin robots, grey-bearded Greek philosophers and hooded scholars, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners; real gold leaf gilded into the highlights and edges, raised and reflective, the metal catching the light differently from the paint. Grisaille, a monochrome of greys from bone white to black; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; under a yellowed old varnish, warm and dim. Somewhere in the picture a small pale squid is hidden, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "traits": {
+        "format": "Homage",
+        "scene": "The Last Supper",
+        "manner": "Spontaneous Realism",
+        "medium": "Oil on linen",
+        "metal": "Gold leaf accents",
+        "palette": "Grisaille",
+        "light": "Single candle",
+        "surface": "Yellowed varnish",
+        "impossible": "None"
+      },
+      "painted": 1797122910437.1414,
+      "rarity": 112.64365079365079,
       "rank": 2
+    },
+    {
+      "token": 10,
+      "recipe": "s105-1",
+      "name": "The Last Supper, after Leonardo, in Storm Light",
+      "image": "gallery/010.jpg",
+      "prompt": "A heavy raw oil painting in spontaneous realism, painted alla prima in one furious session: thick impasto with every palette-knife ridge visible and casting its own shadow, the focal point rendered tightly then broken apart into loose abstraction, paint flung and flicked across the canvas, thin drips running down, scraped and dragged passages exposing earlier layers, personality in every stroke. Leonardo's Last Supper staged exactly: the refectory in deep one-point perspective with a coffered ceiling and tapestried walls, three windows behind opening onto a pale evening landscape, a long table draped in white cloth facing the viewer with bread, plates and wine, thirteen figures seated along the far side in four agitated groups of three, hands gesturing, leaning, arguing; the calm centre figure apart from the rest is a dark-robed Christ-like figure, arms open on the cloth, his face a deep night sky with faint stars; among the disciples one hooded figure near the end of the table has a pale squid for a head; the rest are skeleton pirates in tricorns, antique tin robots, grey-bearded Greek philosophers and scholars, a reimagining of a famous painting's composition within a square canvas. Oil on linen, fine canvas weave visible at the corners. Grisaille, a monochrome of greys from bone white to black; storm light, a bruised sky breaking open somewhere behind, the glow felt more than seen; unvarnished, matte, the raw paint surface. A squid as a small hat badge, button or ring. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. No text, no border, no visible frame.",
+      "hide": "a squid as a small hat badge, button or ring",
+      "traits": {
+        "format": "Homage",
+        "scene": "The Last Supper",
+        "manner": "Spontaneous Realism",
+        "medium": "Oil on linen",
+        "metal": "None",
+        "palette": "Grisaille",
+        "light": "Storm light",
+        "surface": "Matte, unvarnished",
+        "impossible": "None"
+      },
+      "painted": 1797123470874.6182,
+      "rarity": 106.23365079365078,
+      "rank": 3
+    },
+    {
+      "token": 11,
+      "recipe": "s900-1",
+      "name": "The Wreck in Storm Light",
+      "image": "gallery/011.jpg",
+      "prompt": "Large oil painting, gestural neo-baroque, in the vein of Cecily Brown and Adrian Ghenie: a crowded Rubens-style sea piece, sailors in torn shirts and a giant squid tangled together on the deck of a ship in a storm, repainted with wide loaded-brush and palette-knife strokes that drag the forms into each other, figures half-dissolving into an all-over field of movement, flesh tones, umber and black with cobalt-blue sea and drapery and pale slashing highlights, thick wet-into-wet paint, no tight focal point, no splatter, raw and fast, visible canvas at the corners. Somewhere in the picture a small pale squid is hidden, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. Composed within a square canvas. No text, no border, no visible frame.",
+      "hide": "Somewhere in the picture a small pale squid is hidden, easy to miss.",
+      "traits": {
+        "format": "Scene",
+        "scene": "The Wreck",
+        "manner": "Gestural Neo-Baroque",
+        "medium": "Oil on linen",
+        "metal": "None",
+        "palette": "Cobalt & Ash",
+        "light": "Storm light",
+        "surface": "Fresh varnish",
+        "impossible": "None"
+      },
+      "painted": 1797126120745.097,
+      "rarity": 70.32888888888888,
+      "rank": 9
+    },
+    {
+      "token": 12,
+      "recipe": "s900-2",
+      "name": "Seated Scholar with a Star Field",
+      "image": "gallery/012.jpg",
+      "prompt": "Oil painting blending old-master figurative surrealism with spontaneous realism: a figure in heavy classical drapery seated on worn stone steps, anatomically precise hands, chiaroscuro from one side, with one surreal substitution, the head dissolving into a deep night sky with faint stars and hair streaming into dark tendrils; but painted alla prima with thick impasto and palette-knife strokes, paint splatter and thin drips breaking out of the night sky and across the drapery, muted earth palette of umber, ochre, bone and slate violet with a single dull-gold accent, raw energy against a quiet pose. No extra figures. Somewhere in the picture a small pale squid is hidden, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. Composed within a square canvas. No text, no border, no visible frame.",
+      "look": "a figure in heavy classical drapery seated on worn stone steps, anatomically precise hands",
+      "pose": "head bowed, face half in shadow",
+      "hide": "Somewhere in the picture a small pale squid is hidden, easy to miss.",
+      "traits": {
+        "format": "Figure",
+        "scene": "Scholar",
+        "manner": "Spontaneous Realism",
+        "medium": "Oil on linen",
+        "metal": "None",
+        "palette": "Earth & Bone",
+        "light": "Single candle",
+        "surface": "Matte, unvarnished",
+        "impossible": "Star field"
+      },
+      "painted": 1797126142537.6575,
+      "rarity": 47.72559791463017,
+      "rank": 12
+    },
+    {
+      "token": 13,
+      "recipe": "s900-3",
+      "name": "The Banquet in Gold Leaf",
+      "image": "gallery/013.jpg",
+      "prompt": "Oil painting blending three manners: a skeleton pirate in a tricorn hat and a red brocade coat seated at a baroque banquet table, painted with old-master chiaroscuro and precise bony hands at the focal point; the table, goblets and curtains behind dissolve into gestural neo-baroque motion, wide loaded-brush strokes dragging gold cloth and shadow into each other; flung paint splatter and thin drips of crimson and bone across the whole canvas; real gold leaf gilded into the highlights and edges, raised and reflective; and one surreal touch, a small pale squid perched on his shoulder where a parrot would sit, its tentacles falling like epaulettes. Dark umber and black ground, crimson, gold and cobalt accents, raw and fast. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. Composed within a square canvas. No text, no border, no visible frame.",
+      "hide": "a small pale squid perched on the pirate's shoulder where a parrot would sit, its tentacles falling like epaulettes",
+      "traits": {
+        "format": "Scene",
+        "scene": "The Banquet",
+        "manner": "Spontaneous Realism",
+        "medium": "Oil on linen",
+        "metal": "Gold leaf accents",
+        "palette": "Crimson & Gold",
+        "light": "Single candle",
+        "surface": "Fresh varnish",
+        "impossible": "None"
+      },
+      "painted": 1797126168542.9988,
+      "rarity": 53.9531746031746,
+      "rank": 10
+    },
+    {
+      "token": 14,
+      "recipe": "s900-4",
+      "name": "The Wreck by Candlelight",
+      "image": "gallery/014.jpg",
+      "prompt": "Pure old-master tenebrism after Caravaggio and Ribera: deep darkness, forms emerging from black, tight controlled brushwork, oil glazes. Sailors and a giant squid tangled on the deck of a ship in a storm, a wide scene with several figures and a place, no single hero. Encaustic, pigmented hot wax built up in translucent ridged layers. Muted earth palette of umber, ochre, bone and slate violet; lit as if by a single warm candle just outside the frame, chiaroscuro from one side, the light source itself not visible; unvarnished, matte, the raw paint surface. Somewhere in the picture a small pale squid is hidden, easy to miss. Physical oil paint throughout: thick, textured, imperfect, every stroke visible, the canvas weave showing at the edges. Not a smooth illustration, not airbrushed, not digital. Composed within a square canvas. No text, no border, no visible frame.",
+      "hide": "Somewhere in the picture a small pale squid is hidden, easy to miss.",
+      "traits": {
+        "format": "Scene",
+        "scene": "The Wreck",
+        "manner": "Tenebrist",
+        "medium": "Encaustic",
+        "metal": "None",
+        "palette": "Earth & Bone",
+        "light": "Single candle",
+        "surface": "Matte, unvarnished",
+        "impossible": "None"
+      },
+      "painted": 1797126188641.4758,
+      "rarity": 74.60666666666665,
+      "rank": 8
     }
   ],
   "traits": {
@@ -193,44 +326,44 @@
       "Bust": {
         "designed": 0.4,
         "count": 5,
-        "actual": 0.625
+        "actual": 0.35714285714285715
       },
       "Figure": {
         "designed": 0.22,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.07142857142857142
       },
       "Scene": {
         "designed": 0.28,
-        "count": 0,
-        "actual": 0
+        "count": 3,
+        "actual": 0.21428571428571427
       },
       "Homage": {
         "designed": 0.1,
-        "count": 3,
-        "actual": 0.375
+        "count": 5,
+        "actual": 0.35714285714285715
       }
     },
     "scene": {
       "Squid": {
         "designed": 0.1612,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Robot": {
         "designed": 0.12400000000000003,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Pirate": {
         "designed": 0.09920000000000001,
         "count": 3,
-        "actual": 0.375
+        "actual": 0.21428571428571427
       },
       "Scholar": {
         "designed": 0.06200000000000001,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.07142857142857142
       },
       "Muse": {
         "designed": 0.049600000000000005,
@@ -264,8 +397,8 @@
       },
       "The Banquet": {
         "designed": 0.042,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.07142857142857142
       },
       "The Symposium": {
         "designed": 0.039200000000000006,
@@ -279,8 +412,8 @@
       },
       "The Wreck": {
         "designed": 0.033600000000000005,
-        "count": 0,
-        "actual": 0
+        "count": 2,
+        "actual": 0.14285714285714285
       },
       "The Atelier": {
         "designed": 0.030800000000000004,
@@ -299,13 +432,13 @@
       },
       "The Last Supper": {
         "designed": 0.034999999999999996,
-        "count": 2,
-        "actual": 0.25
+        "count": 4,
+        "actual": 0.2857142857142857
       },
       "La Gioconda": {
         "designed": 0.03,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "The Birth of Venus": {
         "designed": 0.015,
@@ -326,45 +459,45 @@
     "manner": {
       "Spontaneous Realism": {
         "designed": 0.4,
-        "count": 7,
-        "actual": 0.875
+        "count": 11,
+        "actual": 0.7857142857142857
       },
       "Gestural Neo-Baroque": {
         "designed": 0.3,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.07142857142857142
       },
       "Figurative Surreal": {
         "designed": 0.2,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Tenebrist": {
         "designed": 0.1,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.07142857142857142
       }
     },
     "medium": {
       "Oil on linen": {
         "designed": 0.45,
-        "count": 3,
-        "actual": 0.375
+        "count": 8,
+        "actual": 0.5714285714285714
       },
       "Oil on oak panel": {
         "designed": 0.25,
         "count": 2,
-        "actual": 0.25
+        "actual": 0.14285714285714285
       },
       "Egg tempera on gesso": {
         "designed": 0.12,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Encaustic": {
         "designed": 0.08,
-        "count": 1,
-        "actual": 0.125
+        "count": 2,
+        "actual": 0.14285714285714285
       },
       "Oil on copper": {
         "designed": 0.06,
@@ -374,19 +507,19 @@
       "Fresco secco": {
         "designed": 0.04,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       }
     },
     "metal": {
       "None": {
         "designed": 0.5154639175257731,
-        "count": 3,
-        "actual": 0.375
+        "count": 7,
+        "actual": 0.5
       },
       "Gold leaf accents": {
         "designed": 0.20618556701030927,
-        "count": 2,
-        "actual": 0.25
+        "count": 4,
+        "actual": 0.2857142857142857
       },
       "Silver leaf": {
         "designed": 0.12371134020618557,
@@ -396,12 +529,12 @@
       "Bronze powder": {
         "designed": 0.07216494845360824,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Burnished gold ground": {
         "designed": 0.05154639175257732,
         "count": 2,
-        "actual": 0.25
+        "actual": 0.14285714285714285
       },
       "Palladium leaf": {
         "designed": 0.020618556701030927,
@@ -417,13 +550,13 @@
     "palette": {
       "Earth & Bone": {
         "designed": 0.12,
-        "count": 1,
-        "actual": 0.125
+        "count": 3,
+        "actual": 0.21428571428571427
       },
       "Crimson & Gold": {
         "designed": 0.1,
-        "count": 2,
-        "actual": 0.25
+        "count": 3,
+        "actual": 0.21428571428571427
       },
       "Viridian & Rose": {
         "designed": 0.1,
@@ -433,17 +566,17 @@
       "Violet & Saffron": {
         "designed": 0.1,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Peacock": {
         "designed": 0.09,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Venetian": {
         "designed": 0.09,
         "count": 2,
-        "actual": 0.25
+        "actual": 0.14285714285714285
       },
       "Sea Glass": {
         "designed": 0.08,
@@ -467,8 +600,8 @@
       },
       "Cobalt & Ash": {
         "designed": 0.05,
-        "count": 1,
-        "actual": 0.125
+        "count": 2,
+        "actual": 0.14285714285714285
       },
       "Zorn": {
         "designed": 0.03,
@@ -477,8 +610,8 @@
       },
       "Grisaille": {
         "designed": 0.02,
-        "count": 0,
-        "actual": 0
+        "count": 2,
+        "actual": 0.14285714285714285
       },
       "Verdigris": {
         "designed": 0.02,
@@ -489,23 +622,23 @@
     "light": {
       "Single candle": {
         "designed": 0.4,
-        "count": 4,
-        "actual": 0.5
+        "count": 8,
+        "actual": 0.5714285714285714
       },
       "Moonlight": {
         "designed": 0.25,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Storm light": {
         "designed": 0.2,
-        "count": 2,
-        "actual": 0.25
+        "count": 4,
+        "actual": 0.2857142857142857
       },
       "Golden hour": {
         "designed": 0.1,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Divine shaft": {
         "designed": 0.05,
@@ -516,28 +649,28 @@
     "surface": {
       "Fresh varnish": {
         "designed": 0.4,
-        "count": 2,
-        "actual": 0.25
+        "count": 4,
+        "actual": 0.2857142857142857
       },
       "Matte, unvarnished": {
         "designed": 0.25,
-        "count": 1,
-        "actual": 0.125
+        "count": 4,
+        "actual": 0.2857142857142857
       },
       "Craquelure": {
         "designed": 0.2,
         "count": 4,
-        "actual": 0.5
+        "actual": 0.2857142857142857
       },
       "Yellowed varnish": {
         "designed": 0.1,
-        "count": 0,
-        "actual": 0
+        "count": 1,
+        "actual": 0.07142857142857142
       },
       "Relined after fire": {
         "designed": 0.04,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Water-stained": {
         "designed": 0.01,
@@ -548,13 +681,13 @@
     "impossible": {
       "None": {
         "designed": 0.5,
-        "count": 5,
-        "actual": 0.625
+        "count": 10,
+        "actual": 0.7142857142857143
       },
       "Star field": {
         "designed": 0.18,
-        "count": 1,
-        "actual": 0.125
+        "count": 2,
+        "actual": 0.14285714285714285
       },
       "Squid": {
         "designed": 0.15,
@@ -569,12 +702,12 @@
       "Gold-leaf blot": {
         "designed": 0.05,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Hidden second face": {
         "designed": 0.03,
         "count": 1,
-        "actual": 0.125
+        "actual": 0.07142857142857142
       },
       "Melting": {
         "designed": 0.01,
@@ -583,6 +716,6 @@
       }
     }
   },
-  "count": 8,
-  "updated": 1797125345453
+  "count": 14,
+  "updated": 1797126204214
 }
