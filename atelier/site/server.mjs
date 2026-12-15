@@ -1,12 +1,10 @@
-// Pocket Pixels Atelier site: gallery, piece pages, rarity. Mounts the older
-// pixel-art builder under /pixels/ so it stays reachable but out of the way.
+// Atelier: gallery, work pages, rarity. A standalone site.
 //
 //   npm run dev   -> http://127.0.0.1:4610      (PORT overrides)
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { handlePixels } from "../../site/server.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -26,10 +24,8 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
   let p = url.pathname.replace(/^\/+/, "");
   try {
-    if (p === "pixels" ) { res.writeHead(302, { location: "pixels/" }); return res.end(); }
-    if (p.startsWith("pixels/")) return handlePixels(req, res, url, p.slice("pixels/".length));
 
-    if (p === "" || p === "index.html" || p.startsWith("piece/") || p === "rarity") return sendFile(res, path.join(here, "index.html"));
+    if (p === "" || p === "index.html" || p.startsWith("work/") || p.startsWith("piece/") || p === "rarity" || p === "about") return sendFile(res, path.join(here, "index.html"));
     if (p === "app.js" || p === "style.css") return sendFile(res, path.join(here, p));
     if (p === "api/collection") return sendFile(res, path.join(root, "atelier/collection.json"));
     if (p === "api/traits") return sendFile(res, path.join(root, "atelier/traits.json"));
@@ -38,4 +34,4 @@ const server = http.createServer(async (req, res) => {
     send(res, 404, "not found", "text/plain");
   } catch (err) { console.error(err); send(res, 500, String(err?.message ?? err), "text/plain"); }
 });
-server.listen(port, "127.0.0.1", () => console.log(`atelier on http://127.0.0.1:${port}  (pixel builder at /pixels/)`));
+server.listen(port, "127.0.0.1", () => console.log(`atelier on http://127.0.0.1:${port}`));

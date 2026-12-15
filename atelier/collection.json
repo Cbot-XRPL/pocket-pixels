@@ -1,6 +1,6 @@
 {
-  "name": "Pocket Pixels Atelier",
-  "description": "One-of-one paintings from the Pocket Pixels world. Each token's traits are the recipe it was painted from.",
+  "name": "Atelier",
+  "description": "A collection of one-of-one paintings. Each work is unique, and the traits recorded against it are the very recipe it was painted from: its manner, its medium, its metal, its light.",
   "tokens": [
     {
       "token": 1,
@@ -1088,5 +1088,5 @@
     }
   },
   "count": 30,
-  "updated": 1797133199580
+  "updated": 1797304481824
 }

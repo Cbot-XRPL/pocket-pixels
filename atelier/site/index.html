@@ -3,22 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Pixels Atelier</title>
-<link rel="icon" href="/gallery/001.jpg">
-<link rel="stylesheet" href="/style.css?v=3">
+<title>Atelier</title>
+<meta name="description" content="A collection of one-of-one paintings.">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><span class="mark">PP</span><span>Atelier</span></a>
+  <a class="brand" href="/" aria-label="Atelier, home"><img src="/assets/mark.svg" alt="" width="28" height="28"><span>Atelier</span></a>
   <nav class="nav" aria-label="Sections">
-    <a href="/" data-nav="gallery">Gallery</a>
+    <a href="/" data-nav="gallery">Collection</a>
     <a href="/rarity" data-nav="rarity">Rarity</a>
-    <a href="/pixels/" class="muted-link">Pixel builder</a>
+    <a href="/about" data-nav="about">About</a>
   </nav>
 </header>
-<main id="app" class="wrap" aria-live="polite"></main>
+<main id="app" aria-live="polite"></main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="foot-mark">Atelier</span>
+    <span class="foot-note">One-of-one paintings. The traits recorded against each work are the recipe it was painted from.</span>
+    <span class="foot-copy">© MMXXVI</span>
+  </div>
+</footer>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Painting, full size"><button class="lb-close" id="lb-close" type="button" aria-label="Close"></button><button class="lb-prev" id="lb-prev" type="button" aria-label="Previous"></button><img id="lb-img" alt=""><button class="lb-next" id="lb-next" type="button" aria-label="Next"></button><div class="lb-cap" id="lb-cap"></div></div>
-<footer class="foot"><span>Pocket Pixels Atelier</span><span>One-of-one paintings. Every trait is part of the recipe each piece was painted from.</span></footer>
-<script src="/app.js?v=3" type="module"></script>
+<script src="/app.js?v=4" type="module"></script>
 </body>
 </html>

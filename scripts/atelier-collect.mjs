@@ -16,6 +16,7 @@ await mkdir(galleryDir, { recursive: true });
 
 let coll = { name: T.name, description: T.description, tokens: [] };
 try { coll = JSON.parse(await readFile(collFile, "utf8")); } catch {}
+coll.name = T.name; coll.description = T.description; // always follow the manifest
 const byKey = new Map(coll.tokens.map((t) => [t.recipe, t]));
 let next = coll.tokens.reduce((m, t) => Math.max(m, t.token), 0) + 1;
 
