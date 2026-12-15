@@ -66,7 +66,7 @@ function renderGallery() {
             el("div", {}, el("dt", {}, "Works"), el("dd", { class: "num" }, coll.count)),
             el("div", {}, el("dt", {}, "Gilded"), el("dd", { class: "num" }, gilded)),
             el("div", {}, el("dt", {}, "Homages"), el("dd", { class: "num" }, homages)),
-            el("div", {}, el("dt", {}, "Edition"), el("dd", {}, roman(1))))),
+            el("div", {}, el("dt", {}, "Edition"), el("dd", { class: "num" }, "1 of 1")))),
         el("div", { class: "wall", id: "wall" },
           featured.map((t, i) => el("img", { src: src(t), alt: "", class: i === 0 ? "on" : "", "data-token": t.token })),
           el("div", { class: "wall-dots", "aria-hidden": "true" }, featured.map((_, i) => el("i", { class: i === 0 ? "on" : "" }))),
@@ -95,7 +95,7 @@ function card(t) {
   return el("a", { class: "work", href: `/work/${t.token}` },
     el("div", { class: "frame" },
       el("img", { src: src(t), alt: t.name, width: 1024, height: 1024, loading: "lazy" }),
-      el("span", { class: `rank${t.rank <= 3 ? " top" : ""}` }, `${roman(t.rank)}`)),
+      el("span", { class: `rank${t.rank <= 3 ? " top" : ""}` }, `Rank ${t.rank}`)),
     el("div", { class: "cap" },
       el("div", { class: "no" }, no(t.token)),
       el("div", { class: "title" }, t.name),
@@ -120,7 +120,7 @@ function renderWork(n) {
         el("h1", {}, tt.title + (tt.rest ? `, ${tt.rest}` : "")),
         tt.after ? el("p", { class: "after" }, tt.after) : "",
         el("div", { class: "meta" },
-          el("span", {}, "Rarity ", el("strong", {}, `${roman(t.rank)} of ${coll.count}`)),
+          el("span", {}, "Rarity ", el("strong", { class: "num" }, `${t.rank} of ${coll.count}`)),
           el("span", {}, "Score ", el("strong", { class: "num" }, Math.round(t.rarity))),
           el("span", {}, el("strong", {}, t.traits.medium))),
         el("div", { class: "traits" }, ORDER.filter((k) => t.traits[k]).map((k) => {
@@ -173,7 +173,7 @@ function renderRarity() {
         el("thead", {}, el("tr", {}, el("th", {}, "Rank"), el("th", {}, "Work"), el("th", {}, "Rarest trait"), el("th", { class: "r" }, "Score"))),
         el("tbody", {}, [...tokens].sort((a, b) => a.rank - b.rank).map((t) => {
           const rarest = ORDER.filter((k) => t.traits[k]).map((k) => [k, coll.traits[k][t.traits[k]].designed]).sort((a, b) => a[1] - b[1])[0];
-          return el("tr", {}, el("td", {}, roman(t.rank)), el("td", { class: "wrap" }, el("a", { href: `/work/${t.token}` }, `${no(t.token)} · ${t.name}`)), el("td", {}, `${t.traits[rarest[0]]} (${pct(rarest[1])})`), el("td", { class: "r num" }, Math.round(t.rarity)));
+          return el("tr", {}, el("td", { class: "num" }, t.rank), el("td", { class: "wrap" }, el("a", { href: `/work/${t.token}` }, `${no(t.token)} · ${t.name}`)), el("td", {}, `${t.traits[rarest[0]]} (${pct(rarest[1])})`), el("td", { class: "r num" }, Math.round(t.rarity)));
         }))))),
     el("section", { class: "section" }, el("h2", {}, "Every trait"),
       ORDER.map((k) => [el("div", { class: "trait-head" }, el("h3", {}, LABEL[k]), el("span", {}, `${Object.keys(coll.traits[k]).length} values`)),

@@ -67,7 +67,7 @@ p { margin: 0; }
 .work:hover .frame, .work:focus-visible .frame { border-color: var(--line-2); transform: translateY(-2px); }
 .work:focus-visible { outline: none; }
 .work .frame img { width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
-.work .rank { position: absolute; top: 8px; left: 10px; font-size: 0.75rem; letter-spacing: 0.16em; color: var(--muted); }
+.work .rank { position: absolute; top: 8px; left: 10px; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .work .rank.top { color: var(--gold); }
 .work .cap { padding: 14px 2px 0; }
 .work .cap .no { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; }
