@@ -24,8 +24,8 @@ function layer(rows) {
 
 // ---- the template: anchor rows every trait is drawn against ----
 export const ANCHORS = {
-  crown: [0, 3], scalp: [3, 6], brow: [9, 9], eyes: [10, 11], ears: [10, 13], nose: [12, 12],
-  mouth: [13, 15], jaw: [15, 19], neck: [19, 21], chest: [21, 23],
+  crown: [0, 3], scalp: [3, 6], brow: [9, 9], eyes: [10, 11], ears: [10, 13], cheeks: [11, 13], nose: [12, 12],
+  mouth: [13, 15], jaw: [15, 19], neck: [19, 21], chest: [21, 23], shoulder: [16, 21],
 };
 const BASE = layer({
   "4": ".8 o8 .8",
@@ -57,7 +57,16 @@ const SKIN = {
 };
 const EYE = { w: "#f3efe8", p: "#1b1b1b" };
 export const HAIR = { Black: "#1c1a1a", Brown: "#5a3a22", Blonde: "#d9b45a", Ginger: "#b4532a", White: "#e8e4dc", Pink: "#ff5fa2", Lime: "#9be15d" };
-export const BACKGROUND = { "Ledger Blue": "#4a6a8a", "Hook Teal": "#2f7d78", Slate: "#5c6573", Plum: "#644a72", Sand: "#b9a47e", Coral: "#c9705a", Gold: "#c9a227", Void: "#121317" };
+export const BACKGROUND = { "Ledger Blue": "#4a6a8a", "Hook Teal": "#2f7d78", Slate: "#5c6573", Plum: "#644a72", Sand: "#b9a47e", Coral: "#c9705a", Gold: "#c9a227", Void: "#121317",
+  Starfield: "#0f1024", Sunset: "#2b1f4a", "Ledger Grid": "#0e2a2f", "Sakura Drift": "#f3cbd5", Snowfall: "#2b3a52" };
+const BG_PATTERN = {
+  Starfield: { pal: { "*": "#f4f1d8", "+": "#8f93c8" }, rows: { "1": ".3 *1 .12 +1 .7", "3": ".19 *1 .4", "5": ".1 +1 .22", "7": ".21 *1 .2", "9": ".2 *1 .21", "12": ".22 +1 .1", "15": ".1 +1 .22", "18": ".2 *1 .21", "20": ".21 *1 .2" } },
+  Sunset: { pal: { a: "#5a2f63", b: "#a8435a", c: "#e0704a", d: "#f2b45a" }, rows: { "6-10": "a24", "11-15": "b24", "16-19": "c24", "20-23": "d24" } },
+  "Ledger Grid": { pal: { g: "#1d4d53" }, rows: { "0-2,4-6,8-10,12-14,16-18,20-22": "g1 .3 g1 .3 g1 .3 g1 .3 g1 .3 g1 .3", "3,7,11,15,19,23": "g24" } },
+  "Sakura Drift": { pal: { p: "#e07a96", P: "#fbe3e9" }, rows: { "1": ".2 p1 .14 P1 .6", "4": ".20 p1 .3", "6": ".1 P1 .22", "9": ".21 P1 .2", "11": ".2 p1 .21", "14": ".21 p1 .2", "17": ".1 P1 .22", "19": ".22 p1 .1" } },
+  Snowfall: { pal: { o: "#eef3fa", O: "#9fb2cc" }, rows: { "0": ".5 o1 .11 O1 .6", "2": ".1 O1 .20 o1 .1", "4": ".20 o1 .3", "6": ".2 o1 .21", "8": ".22 O1 .1", "10": ".1 o1 .22", "13": ".21 o1 .2", "16": ".2 O1 .21", "18": ".21 o1 .2", "21": ".1 o1 .22" } },
+};
+for (const b of Object.values(BG_PATTERN)) b.art = layer(b.rows);
 
 const TYPE_ART = {
   Human: { pal: (p) => ({ ...EYE, ...SKIN[p.skin ?? "Honey"] }) },
@@ -73,6 +82,18 @@ const TYPE_ART = {
     pal: () => ({ s: "#a9b0b8", S: "#7f878f", o: "#23272c", w: "#7ff0ff", p: "#1a7f9a", m: "#23272c", r: "#e0483d", a: "#6b737c", v: "#e8edf2" }),
     overlay: layer({ "1": ".11 r2 .11", "2-3": ".11 a2 .11", "6": ".7 v1 .8 v1 .7", "9": ".7 s10 .7", "10": ".9 w2 .2 w2 .9", "11": ".9 p2 .2 p2 .9", "14": ".10 m1 v1 m1 v1 .10", "17": ".8 v1 .6 v1 .8" }),
   },
+  Oni: {
+    pal: () => ({ s: "#c8473a", S: "#9e3329", o: "#2a0d0a", w: "#f6e27a", p: "#1a0a08", m: "#5e1410", H: "#efe6cf", k: "#2a0d0a", t: "#f7f2e4" }),
+    overlay: layer({ "2": ".8 H1 .6 H1 .8", "3": ".8 H2 .4 H2 .8", "4": ".8 H2 o4 H2 .8", "9": ".8 k3 .2 k3 .8", "15": ".10 t1 .2 t1 .10" }),
+  },
+  Ghost: {
+    pal: () => ({ s: "#e4ecf8c8", S: "#bccbe0c0", o: "#9aaecbd0", w: "#26304a", p: "#26304a", m: "#26304a", k: "#26304a" }),
+    overlay: layer({ "9": ".7 s10 .7", "10-11": ".9 k2 .2 k2 .9", "14": ".10 s4 .10", "14,15": ".11 k2 .11" }),
+  },
+  Gilded: {
+    pal: () => ({ s: "#e0b23a", S: "#b8892a", o: "#5a3f10", w: "#fff3c4", p: "#5a3f10", m: "#8a6418", L: "#fff6d0" }),
+    overlay: layer({ "6": ".9 L2 .13", "7": ".9 L1 .14", "16": ".14 L1 .9" }),
+  },
   Squid: {
     pal: () => ({ s: "#2ee6d6", S: "#18b3a6", o: "#0c3e3a", w: "#f7f2de", p: "#0b1f1e", m: "#18b3a6", q: "#f7f2de" }),
     overlay: layer({
@@ -84,7 +105,7 @@ const TYPE_ART = {
 };
 
 // ---- traits: art + weight ----
-const HAIR_HEADS = new Set(["Buzz Cut", "Short Hair", "Messy Hair", "Mohawk", "Long Hair"]);
+const HAIR_HEADS = new Set(["Buzz Cut", "Short Hair", "Messy Hair", "Mohawk", "Long Hair", "Topknot", "Space Buns", "Big Curls"]);
 const HEAD = {
   None: { w: 8 },
   "Buzz Cut": { w: 10, rows: { "4": ".8 h8 .8", "5": ".7 o1 h8 o1 .7" } },
@@ -100,6 +121,19 @@ const HEAD = {
   Hood: { w: 4, pal: { d: "#3a3d44" }, rows: { "3": ".7 d10 .7", "4": ".6 d12 .6", "5": ".5 d14 .5", "6-19": ".5 d2 .10 d2 .5", "20-21": ".4 d4 .8 d4 .4" } },
   Crown: { w: 0.8, pal: { g: "#e0b23a", r: "#c0392b", b: "#2f6bd8" }, rows: { "1": ".8 g1 .2 g2 .2 g1 .8", "2": ".8 g1 .1 g4 .1 g1 .8", "3": ".8 g8 .8", "4": ".8 g2 r1 g2 b1 g2 .8" } },
   Halo: { w: 0.6, pal: { y: "#f6d860" }, rows: { "0": ".9 y6 .9", "1": ".8 y1 .6 y1 .8", "2": ".9 y6 .9" } },
+  Topknot: { w: 3, pal: { W: "#f1efe9" }, rows: { "1": ".11 h2 .11", "2": ".10 h4 .10", "3": ".11 W2 .11", "5": ".7 h1 .8 h1 .7", "6-8": ".6 h2 .8 h2 .6" } },
+  "Space Buns": { w: 4, rows: { "1": ".7 h3 .4 h3 .7", "2": ".6 h5 .2 h5 .6", "3": ".7 h10 .7", "4": ".7 h10 .7", "5": ".6 h12 .6", "6": ".6 h2 .8 h2 .6" } },
+  "Big Curls": { w: 6, rows: { "1": ".8 h8 .8", "2": ".6 h1 J1 h2 J1 h2 J1 h2 J1 h1 .6", "3": ".5 h14 .5", "4": ".4 h2 J1 h3 J1 h3 J1 h3 J1 h1 .4", "5": ".4 h16 .4", "6-8": ".4 h3 .10 h3 .4", "9-12": ".4 h2 .12 h2 .4", "13": ".5 h1 .12 h1 .5" } },
+  "Party Hat": { w: 3, pal: { a: "#ff5fa2", b: "#3df2ff", y: "#ffd84a" }, rows: { "0": ".11 y2 .11", "1": ".11 a2 .11", "2": ".10 b4 .10", "3": ".10 a4 .10", "4": ".9 b6 .9" } },
+  "Viking Helmet": { w: 2, pal: { m: "#9aa3ab", M: "#6c757d", H: "#efe6cf", v: "#e8edf2" }, rows: { "0": ".3 H1 .16 H1 .3", "1": ".3 H2 .14 H2 .3", "2": ".4 H2 .12 H2 .4", "3": ".5 H2 .1 m8 .1 H2 .5", "4": ".6 H1 m10 H1 .6", "5": ".6 m12 .6", "6": ".6 M1 v1 M2 v1 M2 v1 M2 v1 M1 .6", "7-9": ".11 M2 .11" } },
+  "Wizard Hat": { w: 2, pal: { w: "#4b2c7a", W: "#33205a", y: "#ffd84a" }, rows: { "0": ".15 w2 .7", "1": ".13 w2 y1 w1 .7", "2": ".11 w6 .7", "3": ".10 w3 y1 w4 .6", "4": ".9 w9 .6", "5": ".5 W14 .5" } },
+  "Chef Hat": { w: 2, pal: { w: "#f6f6f2", W: "#d9d9d3" }, rows: { "0": ".9 w6 .9", "1": ".8 w2 W1 w2 W1 w2 .8", "2": ".8 w8 .8", "3": ".9 w6 .9", "4": ".8 W8 .8" } },
+  "Node Headset": { w: 3, pal: { k: "#1c1f26", g: "#3df2ff" }, rows: { "3": ".7 k10 .7", "4-8": ".6 k1 .10 k1 .6", "9-10,12-13": ".4 k3 .10 k3 .4", "11": ".4 k1 g1 k1 .10 k1 g1 k1 .4", "14": ".6 k3 g1 .14" } },
+  "Squid Buddy": { w: 0.5, pal: { q: "#2ee6d6", e: "#0b1f1e" }, rows: { "0": ".11 q2 .11", "1": ".10 q4 .10", "2": ".10 e1 q2 e1 .10", "3": ".9 q1 .1 q2 .1 q1 .9", "4": ".9 q1 .4 q1 .9" } },
+  "Kitsune Mask": { w: 1.5, pal: { w: "#f7f4ec", r: "#d63a3a" }, rows: { "1": ".4 w1 .3 w1 .15", "2": ".4 w5 .15", "3": ".3 w7 .14", "4": ".3 w1 r2 w1 r2 w1 .14", "5": ".4 w5 .15", "6": ".5 w1 r1 w1 .16" } },
+  "Flower Crown": { w: 2, pal: { p: "#ff8fb1", P: "#ffd1e0", g: "#5a9e4a" }, rows: { "3": ".8 P1 .1 p1 .2 P1 .1 p1 .8", "4": ".7 p1 g1 P1 p1 g1 p1 P1 g1 p1 g1 .7" } },
+  "Bucket Hat": { w: 4, pal: { b: "#c9b48a", B: "#a8925f" }, rows: { "3": ".8 b8 .8", "4": ".7 b10 .7", "5": ".5 B14 .5" } },
+  "Space Helmet": { w: 0.8, pal: { k: "#d8e2ee", g: "#bfe8ff33", L: "#ffffffaa", R: "#9aa7b6" }, rows: { "2": ".8 k8 .8", "3": ".6 k2 g8 k2 .6", "4": ".5 k1 g12 k1 .5", "5": ".4 k1 L2 g12 k1 .4", "6-17": ".4 k1 g14 k1 .4", "18": ".5 k1 g12 k1 .5", "19": ".6 k2 g8 k2 .6", "20": ".7 R10 .7" } },
 };
 const EYES = {
   None: { w: 50 },
@@ -110,6 +144,22 @@ const EYES = {
   "Eye Patch": { w: 5, pal: { k: "#111111" }, rows: { "9": ".6 k12 .6", "10-11": ".13 k3 .8" } },
   Monocle: { w: 3, pal: { g: "#d4a62a" }, rows: { "9": ".12 g4 .8", "10": ".12 g1 .2 g1 .8", "11": ".12 g4 .8", "12": ".15 g1 .8", "13-14": ".16 g1 .7" } },
   "VR Visor": { w: 2, pal: { k: "#16181d", v: "#3df2ff", V: "#c9fbff" }, rows: { "9": ".6 k12 .6", "10": ".6 k1 v3 V1 v6 k1 .6", "11": ".6 k12 .6" } },
+  "Laser Eyes": { w: 1.5, pal: { L: "#fff0f0", R: "#ff3030", r: "#ff303066" }, rows: { "10": ".9 L2 R2 L2 R9", "11": ".13 r11" } },
+  "Deal Shades": { w: 4, pal: { k: "#0d0d10", w: "#f4f4f4" }, rows: { "10": ".6 k12 .6", "11": ".7 k1 w1 k2 .2 k1 w1 k2 .7", "12": ".8 k2 .4 k2 .8" } },
+  "Heart Eyes": { w: 2, pal: { z: "#ff4f7b" }, rows: { "9": ".8 z1 .1 z1 .2 z1 .1 z1 .8", "10": ".8 z3 .2 z3 .8", "11": ".9 z1 .4 z1 .9" } },
+  "Steampunk Goggles": { w: 2, pal: { b: "#b08a3e", B: "#5a4022", g: "#7fd6a5" }, rows: { "9,11": ".7 b4 .2 b4 .7", "10": ".6 B1 b1 g2 b1 B2 b1 g2 b1 B1 .6" } },
+  "Ski Goggles": { w: 2, pal: { k: "#16181d", p: "#ff7a45", q: "#b94fd6" }, rows: { "9,11": ".6 k12 .6", "10": ".6 k1 p3 q4 p3 k1 .6" } },
+  "Cyber Monocle": { w: 1.5, pal: { k: "#22262d", r: "#ff2f45" }, rows: { "9,11": ".12 k5 .7", "10": ".12 k1 r2 k2 .7", "12-13": ".16 k1 .7" } },
+};
+const FACE = {
+  None: { w: 60 },
+  Freckles: { w: 10, pal: { f: "#7a3b1f55" }, rows: { "12": ".8 f1 .1 f1 .3 f1 .1 f1 .7", "13": ".9 f1 .5 f1 .8" } },
+  Blush: { w: 8, pal: { b: "#ff6b8a66" }, rows: { "12": ".7 b2 .6 b2 .7" } },
+  "War Paint": { w: 4, pal: { r: "#c8332e" }, rows: { "12-13": ".7 r3 .4 r3 .7" } },
+  Scar: { w: 5, pal: { x: "#9b3a3acc" }, rows: { "8": ".10 x1 .13", "9": ".9 x1 .14", "11": ".9 x1 .14", "12": ".8 x1 .15" } },
+  Teardrop: { w: 3, pal: { t: "#1f2a44" }, rows: { "12": ".14 t1 .9", "13": ".13 t3 .8" } },
+  "Hook Tattoo": { w: 2, pal: { k: "#1c5a8a" }, rows: { "11-12": ".16 k1 .7", "13": ".14 k1 .1 k1 .7", "14": ".14 k3 .7" } },
+  Plaster: { w: 4, pal: { w: "#f6f1e8", W: "#cfc5b6", x: "#c9564b" }, rows: { "12": ".14 W1 x1 W1 .7", "13": ".14 w1 x1 w1 .7" } },
 };
 const MOUTH = {
   None: { w: 60 },
@@ -118,6 +168,10 @@ const MOUTH = {
   Pipe: { w: 7, pal: { p: "#6b3f22", P: "#4a2a16", g: "#c8c8c8" }, rows: { "9": ".18 g1 .5", "10": ".17 g1 .6", "12-13": ".16 P2 .6", "14": ".13 p5 .6" } },
   "Bubble Gum": { w: 5, pal: { b: "#ff7ab8", B: "#ffd1e6" }, rows: { "13": ".10 b1 B1 b2 .10", "14": ".9 b6 .9", "15": ".10 b4 .10" } },
   "Gold Tooth": { w: 3, pal: { y: "#f2c230" }, rows: { "14": ".11 y1 .12" } },
+  Fangs: { w: 3, pal: { t: "#f7f2e4" }, rows: { "15": ".10 t1 .2 t1 .10" } },
+  "Tongue Out": { w: 4, pal: { p: "#e0607a", P: "#b8455c" }, rows: { "15": ".11 p2 .11", "16": ".11 P2 .11" } },
+  Rose: { w: 1.5, pal: { r: "#d42a3c", g: "#3f8a3a" }, rows: { "13": ".5 r2 .17", "14": ".5 r2 g4 .13", "15": ".8 g1 .15" } },
+  Lollipop: { w: 2, pal: { p: "#ff4f9a", y: "#ffd84a", w: "#f4f1ea" }, rows: { "12": ".17 p3 .4", "13": ".17 p1 y1 p1 .4", "14": ".13 w4 p3 .4", "15": ".17 p3 .4" } },
 };
 const BEARD = {
   None: { w: 55 },
@@ -131,12 +185,19 @@ const EAR = {
   "Gold Stud": { w: 14, pal: { y: "#f2c230" }, rows: { "13": ".5 y1 .18" } },
   "Gold Hoop": { w: 10, pal: { y: "#f2c230" }, rows: { "13": ".4 y1 .1 y1 .17", "14": ".5 y1 .18" } },
   Pearl: { w: 6, pal: { w: "#f4f1ea", W: "#c9c4b8" }, rows: { "13": ".5 w1 .18", "14": ".5 W1 .18" } },
+  "XAH Coin": { w: 3, pal: { y: "#f2c230", Y: "#a8790f" }, rows: { "13": ".4 y1 .19", "14": ".3 y1 Y1 y1 .18", "15": ".4 y1 .19" } },
+  Feather: { w: 3, pal: { y: "#f2c230", f: "#e0704a", F: "#a84a2c" }, rows: { "13": ".5 y1 .18", "14": ".4 f1 .19", "15-16": ".3 F1 f1 .19", "17": ".4 f1 .19" } },
+  "Ear Cuff": { w: 4, pal: { z: "#d7dde3" }, rows: { "10-11": ".4 z1 .19" } },
 };
 const NECK = {
   None: { w: 75 },
   "Gold Chain": { w: 12, pal: { y: "#f2c230" }, rows: { "21": ".9 y1 .4 y1 .9", "22": ".10 y4 .10" } },
   "Silver Chain": { w: 9, pal: { y: "#d7dde3" }, rows: { "21": ".9 y1 .4 y1 .9", "22": ".10 y4 .10" } },
   Bowtie: { w: 4, pal: { r: "#b0242f", R: "#7a1820" }, rows: { "21": ".9 r2 R2 r2 .9" } },
+  Scarf: { w: 6, pal: { r: "#c0392b", R: "#f1e6d0" }, rows: { "19": ".8 r1 R1 r1 R1 r1 R1 r1 R1 .8", "20": ".8 R1 r1 R1 r1 R1 r1 R1 r1 .8", "21,23": ".13 r2 .9", "22": ".13 R2 .9" } },
+  Lei: { w: 3, pal: { p: "#ff5f8f", y: "#ffd84a" }, rows: { "21": ".7 p1 y1 p1 .4 p1 y1 p1 .7", "22": ".9 p1 y1 p1 y1 p1 y1 .9" } },
+  "Hook Pendant": { w: 2, pal: { k: "#2a2420", g: "#d7dde3" }, rows: { "21": ".9 k1 .4 k1 .9", "22": ".10 k1 .1 g1 k1 .10", "23": ".11 g2 .11" } },
+  "Jingle Bell": { w: 2, pal: { r: "#c0392b", y: "#f2c230", Y: "#a8790f" }, rows: { "21": ".10 r4 .10", "22": ".11 y2 .11", "23": ".11 Y2 .11" } },
 };
 const CLOTHES = {
   "Red Tee": { w: 9, c: "#b8432f" }, "Blue Tee": { w: 9, c: "#2f5f9e" }, "Green Tee": { w: 7, c: "#3d7a4a" }, "White Tee": { w: 7, c: "#e9e6de" }, "Black Tee": { w: 8, c: "#1f2024" },
@@ -144,34 +205,52 @@ const CLOTHES = {
   "Striped Shirt": { w: 15, c: "#f1efe9", pal: { n: "#1f2f57" }, rows: { "22": ".5 n14 .5" } },
   Suit: { w: 12, c: "#24252b", pal: { w: "#efeeea", r: "#a3242f" }, rows: { "21": ".9 w1 .4 w1 .9", "22": ".9 w2 r2 w2 .9", "23": ".10 w1 r2 w1 .10" } },
   "Leather Jacket": { w: 10, c: "#2a2423", pal: { L: "#4a3c37", z: "#a8aeb4" }, rows: { "21": ".7 L3 .4 L3 .7", "22-23": ".11 z1 .12" } },
+  Kimono: { w: 5, c: "#2b3a67", pal: { w: "#f1efe9", W: "#d9d4c7", p: "#c9a227" }, rows: { "21": ".9 w1 .4 W1 .9", "22": ".10 w1 .2 W1 .10", "23": ".5 p1 .5 w1 W1 .4 p1 .6" } },
+  "Ugly Sweater": { w: 4, c: "#b0283a", pal: { w: "#f4f1ea", g: "#2f7a46" }, rows: { "21": ".7 g3 .4 g3 .7", "22": ".5 w1 .1 w1 .1 w1 .1 w1 .1 w1 .1 w1 .1 w1 .6", "23": ".4 g16 .4" } },
+  "Captain's Coat": { w: 3, c: "#8e1f24", pal: { y: "#e0b23a", Y: "#f6d860", w: "#f4f1ea" }, rows: { "21": ".9 w1 .4 w1 .9", "22": ".5 y2 .1 Y1 .6 Y1 .1 y2 .5", "23": ".4 y3 .1 Y1 .6 Y1 .1 y3 .4" } },
+  "Lab Coat": { w: 4, c: "#ecefef", pal: { G: "#b8bec2", b: "#2f6bd8" }, rows: { "21": ".9 G1 .4 G1 .9", "22": ".10 G1 .2 G1 .4 b1 .5", "23": ".11 G2 .11" } },
+  Turtleneck: { w: 5, c: "#18181b", pal: { C: "#2a2a30" }, rows: { "20": ".9 C6 .9", "21": ".7 c10 .7" } },
+  "Hawaiian Shirt": { w: 4, c: "#2a9d8f", pal: { p: "#ff6f91", y: "#ffd84a", w: "#f4f1ea" }, rows: { "21": ".9 w1 .4 w1 .9", "22": ".6 p1 .3 y1 .4 p1 .3 y1 .4", "23": ".8 y1 .3 p1 .4 y1 .3 p1 .2" } },
+  Tracksuit: { w: 5, c: "#1f3b8a", pal: { w: "#f4f1ea", z: "#c9ced6" }, rows: { "21": ".9 w1 .4 w1 .9", "22": ".6 w1 .4 z1 .4 w1 .7", "23": ".5 w1 .5 z1 .5 w1 .6" } },
 };
-for (const set of [HEAD, EYES, MOUTH, BEARD, EAR, NECK, CLOTHES]) for (const t of Object.values(set)) if (t.rows) t.art = layer(t.rows);
+const COMPANION = {
+  None: { w: 90 },
+  Parrot: { w: 3, pal: { g: "#3fae4a", r: "#d6402e", y: "#f2c230", k: "#111111" }, rows: { "16": ".19 g2 .3", "17": ".18 g1 k1 g1 y1 .2", "18": ".18 g3 .3", "19-20": ".18 r1 g2 .3", "21": ".19 y2 .3" } },
+  "Shoulder Squid": { w: 1.5, pal: { q: "#2ee6d6", k: "#0b1f1e" }, rows: { "16": ".20 q1 .3", "17": ".19 q3 .2", "18": ".19 q1 k1 q1 .2", "19": ".19 q3 .2", "20-21": ".18 q1 .1 q1 .1 q1 .1" } },
+  Crab: { w: 2.5, pal: { c: "#e0483d", C: "#b0342c", k: "#111111" }, rows: { "18": ".17 C1 .3 C1 .2", "19": ".17 C1 k1 .1 k1 C1 .2", "20": ".17 c5 .2", "21": ".17 c1 .1 c1 .1 c1 .2" } },
+  Drone: { w: 2, pal: { w: "#d7dde3cc", k: "#2a2e35", r: "#ff3b3b" }, rows: { "2": ".17 w2 .2 w2 .1", "3": ".18 k4 .2", "4": ".19 k1 r1 .3" } },
+  "Ghost Wisp": { w: 1, pal: { g: "#eef3ffd9", k: "#26304a" }, rows: { "3": ".20 g2 .2", "4": ".19 g4 .1", "5": ".19 k1 g2 k1 .1", "6": ".19 g4 .1", "7": ".19 g1 .1 g2 .1" } },
+};
+for (const set of [HEAD, EYES, FACE, MOUTH, BEARD, EAR, NECK, CLOTHES, COMPANION]) for (const t of Object.values(set)) if (t.rows) t.art = layer(t.rows);
 
 export const TRAITS = {
-  type: { Human: 8300, Drowned: 900, Skull: 500, Robot: 250, Squid: 50 },
+  type: { Human: 7900, Drowned: 800, Skull: 450, Robot: 300, Oni: 220, Ghost: 150, Gilded: 80, Squid: 50 },
   skin: { Porcelain: 20, Honey: 22, Tan: 22, Umber: 19, Ebony: 17 },
-  background: { "Ledger Blue": 30, "Hook Teal": 20, Slate: 20, Plum: 12, Sand: 10, Coral: 6, Gold: 1.5, Void: 0.5 },
+  background: { "Ledger Blue": 30, "Hook Teal": 20, Slate: 20, Plum: 12, Sand: 10, Coral: 6, Gold: 1.5, Void: 0.5, Starfield: 2, Sunset: 2, "Ledger Grid": 1.5, "Sakura Drift": 1.5, Snowfall: 1.5 },
   head: Object.fromEntries(Object.entries(HEAD).map(([k, v]) => [k, v.w])),
   hair: { Black: 30, Brown: 28, Blonde: 16, Ginger: 10, White: 6, Pink: 5, Lime: 5 },
   eyes: Object.fromEntries(Object.entries(EYES).map(([k, v]) => [k, v.w])),
+  face: Object.fromEntries(Object.entries(FACE).map(([k, v]) => [k, v.w])),
   mouth: Object.fromEntries(Object.entries(MOUTH).map(([k, v]) => [k, v.w])),
   beard: Object.fromEntries(Object.entries(BEARD).map(([k, v]) => [k, v.w])),
   ear: Object.fromEntries(Object.entries(EAR).map(([k, v]) => [k, v.w])),
   neck: Object.fromEntries(Object.entries(NECK).map(([k, v]) => [k, v.w])),
   clothes: Object.fromEntries(Object.entries(CLOTHES).map(([k, v]) => [k, v.w])),
+  companion: Object.fromEntries(Object.entries(COMPANION).map(([k, v]) => [k, v.w])),
 };
-export const KEYS = ["type", "skin", "background", "head", "hair", "eyes", "mouth", "beard", "ear", "neck", "clothes"];
-export const LABELS = { type: "Type", skin: "Skin", background: "Background", head: "Head", hair: "Hair Colour", eyes: "Eyes", mouth: "Mouth", beard: "Facial Hair", ear: "Ear", neck: "Neck", clothes: "Clothes" };
-export const LAYER_ORDER = ["background", "type (base + overlay)", "clothes", "neck", "facial hair", "mouth", "ear", "eyes", "head"];
-export const accessories = (p) => ["head", "eyes", "mouth", "beard", "ear", "neck"].filter((k) => p[k] && p[k] !== "None").length;
+export const KEYS = ["type", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
+export const LABELS = { type: "Type", skin: "Skin", background: "Background", head: "Head", hair: "Hair Colour", eyes: "Eyes", face: "Face", mouth: "Mouth", beard: "Facial Hair", ear: "Ear", neck: "Neck", clothes: "Clothes", companion: "Companion" };
+export const LAYER_ORDER = ["background + pattern", "type (base + overlay)", "clothes", "neck", "face", "facial hair", "mouth", "ear", "eyes", "head", "companion"];
+export const accessories = (p) => ["head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion"].filter((k) => p[k] && p[k] !== "None").length;
 
 // ---- rules: which values a punk may roll ----
 export function allowed(p, key) {
   const all = Object.keys(TRAITS[key]);
   if (key === "skin") return p.type === "Human" ? all : [];
-  if (key === "head") return ["Robot", "Squid"].includes(p.type) ? all.filter((v) => !HAIR_HEADS.has(v)) : all;
-  if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : all;
-  if (key === "beard") return ["Human", "Drowned"].includes(p.type) ? all : ["None"];
+  if (key === "head") return ["Robot", "Squid", "Gilded"].includes(p.type) ? all.filter((v) => !HAIR_HEADS.has(v)) : all;
+  if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None", "Tongue Out"] : all;
+  if (key === "beard") return ["Human", "Drowned", "Oni"].includes(p.type) ? all : ["None"];
+  if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(p.type) ? all : ["None"];
   if (key === "ear") return p.type === "Squid" ? ["None"] : all;
   if (key === "hair") return HAIR_HEADS.has(p.head) || (p.beard && p.beard !== "None" && p.beard !== "Stubble") ? all : [];
   return all;
@@ -184,7 +263,7 @@ function pick(rand, weights, keys) {
 }
 export function roll(rand) {
   const p = {};
-  for (const key of ["type", "skin", "background", "clothes", "head", "eyes", "mouth", "beard", "ear", "neck", "hair"]) {
+  for (const key of ["type", "skin", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) {
     const ok = allowed(p, key);
     if (ok.length) p[key] = pick(rand, TRAITS[key], ok);
   }
@@ -196,13 +275,15 @@ export function mulberry32(seed) {
 }
 
 // ---- render: 24x24 RGBA ----
+const shade = (hex, f) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
 const rgba = (hex) => { const h = hex.slice(1); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length > 6 ? parseInt(h.slice(6, 8), 16) : 255]; };
 export function render(p, { transparent = false } = {}) {
   const out = new Uint8ClampedArray(SIZE * SIZE * 4);
   const bg = BACKGROUND[p.background] ?? BACKGROUND.Slate;
   if (!transparent) { const [r, g, b] = rgba(bg); for (let i = 0; i < SIZE * SIZE; i++) out.set([r, g, b, 255], i * 4); }
   const T = TYPE_ART[p.type] ?? TYPE_ART.Human;
-  const typePal = { ...T.pal(p), X: transparent ? "#00000000" : bg, h: HAIR[p.hair] ?? HAIR.Black };
+  const hair = HAIR[p.hair] ?? HAIR.Black;
+  const typePal = { ...T.pal(p), X: transparent ? "#00000000" : bg, h: hair, J: shade(hair, 0.62) };
   const draw = (art, pal) => {
     if (!art) return;
     for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
@@ -213,11 +294,13 @@ export function render(p, { transparent = false } = {}) {
       const a = A / 255; out[i] = R * a + out[i] * (1 - a); out[i + 1] = G * a + out[i + 1] * (1 - a); out[i + 2] = B * a + out[i + 2] * (1 - a); out[i + 3] = Math.max(out[i + 3], A);
     }
   };
+  const pat = BG_PATTERN[p.background];
+  if (pat && !transparent) draw(pat.art, pat.pal);
   const cl = CLOTHES[p.clothes] ?? CLOTHES["Black Tee"];
   draw(BASE, { ...typePal, c: cl.c });
   draw(T.overlay, typePal);
   draw(cl.art, { ...typePal, c: cl.c, ...cl.pal });
-  for (const [set, key] of [[NECK, "neck"], [BEARD, "beard"], [MOUTH, "mouth"], [EAR, "ear"], [EYES, "eyes"], [HEAD, "head"]]) {
+  for (const [set, key] of [[NECK, "neck"], [FACE, "face"], [BEARD, "beard"], [MOUTH, "mouth"], [EAR, "ear"], [EYES, "eyes"], [HEAD, "head"], [COMPANION, "companion"]]) {
     const t = set[p[key]]; if (t?.art) draw(t.art, { ...typePal, ...t.pal });
   }
   return out;

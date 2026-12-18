@@ -22,28 +22,66 @@ files, which keeps every trait pixel-exact and diffable.
 | Brow   | 9     | Brows, eyewear frames                  |
 | Eyes   | 10-11 | Eyes, every eyewear lens               |
 | Ears   | 10-13 | Ears, earrings                         |
+| Cheeks | 11-13 | Face markings: freckles, scars, tattoos |
 | Nose   | 12    | Nose shadow                            |
 | Mouth  | 13-15 | Mouth, pipe, gum, mustache             |
 | Jaw    | 15-19 | Beards, squid tentacles                |
 | Neck   | 19-21 | Neck, chains, bowtie                   |
 | Chest  | 21-23 | Clothes                                |
+| Shoulder | 16-21 (cols 17-22) | Companions; drone and wisp float at the head |
 
 ## Layer order (bottom to top)
 
-background, type (base + type overlay), clothes, neck, facial hair, mouth,
-ear, eyes, head.
+background and its pattern, type (base + type overlay), clothes, neck,
+face, facial hair, mouth, ear, eyes, head, companion.
 
 ## Types and rules
 
-| Type    | Weight | Rules                                                      |
-| ------- | ------ | ---------------------------------------------------------- |
-| Human   | 83%    | Five skin tones; everything allowed                        |
-| Drowned | 9%     | Sea-green skin, barnacles; beards allowed                  |
-| Skull   | 5%     | Sockets, teeth; no beards                                  |
-| Robot   | 2.5%   | Lens eyes, grille mouth, antenna; hats only, mouth None/Pipe |
-| Squid   | 0.5%   | Mantle and tentacles; hats only, no mouth, no ears         |
+| Type    | Share | Look and rules                                              |
+| ------- | ----- | ----------------------------------------------------------- |
+| Human   | 79%   | Five skin tones; everything allowed                         |
+| Drowned | 8%    | Sea-green skin, barnacles; beards allowed                   |
+| Skull   | 4.5%  | Sockets and teeth; no beards, no face markings              |
+| Robot   | 3%    | Lens eyes, grille mouth, antenna; hats only, mouth None/Pipe |
+| Oni     | 2.2%  | Red skin, ivory horns, gold eyes, fangs; beards allowed     |
+| Ghost   | 1.5%  | Translucent, hollow eyes; mouth None or Tongue Out          |
+| Gilded  | 0.8%  | Solid gold statue with highlights; hats only                |
+| Squid   | 0.5%  | Mantle and tentacles; hats only, no mouth, no ears          |
 
 One item per slot. Hair colour is shared by hair and beard.
+
+## Trait catalogue (134 values)
+
+- **Background (13):** eight flats plus five patterned rares: Starfield,
+  Sunset, Ledger Grid, Sakura Drift, Snowfall.
+- **Head (27):** hair (Buzz Cut, Short, Messy, Mohawk, Long, Topknot, Space
+  Buns, Big Curls) and hats (Bandana, Beanie, Tricorn, Cap, Top Hat, Hood,
+  Crown, Halo, Party Hat, Viking Helmet, Wizard Hat, Chef Hat, Node Headset,
+  Squid Buddy, Kitsune Mask, Flower Crown, Bucket Hat, Space Helmet).
+- **Eyes (14):** Specs, Shades, Gold Aviators, 3D Glasses, Eye Patch, Monocle,
+  VR Visor, Laser Eyes, Deal Shades, Heart Eyes, Steampunk Goggles, Ski
+  Goggles, Cyber Monocle.
+- **Face (8):** Freckles, Blush, War Paint, Scar, Teardrop, Hook Tattoo,
+  Plaster.
+- **Mouth (10):** Smile, Grin, Pipe, Bubble Gum, Gold Tooth, Fangs, Tongue Out,
+  Rose, Lollipop.
+- **Facial hair (5), Ear (7):** Gold Stud, Gold Hoop, Pearl, XAH Coin,
+  Feather, Ear Cuff.
+- **Neck (8):** Gold and Silver Chain, Bowtie, Scarf, Lei, Hook Pendant,
+  Jingle Bell.
+- **Clothes (16):** five tees, Hoodie, Striped Shirt, Suit, Leather Jacket,
+  Kimono, Ugly Sweater, Captain's Coat, Lab Coat, Turtleneck, Hawaiian Shirt,
+  Tracksuit.
+- **Companion (6):** Parrot, Shoulder Squid, Crab, Drone, Ghost Wisp.
+
+Xahau nods: Hook Teal and Ledger Grid backgrounds, the Hook Tattoo and Hook
+Pendant (Xahau Hooks), the XAH Coin earring and the Node Headset.
+
+## Review board
+
+```sh
+node scripts/punks-board.mjs     # every trait on a plain punk -> out/punks-board/*.png
+```
 
 ## Commands
 

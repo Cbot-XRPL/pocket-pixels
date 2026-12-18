@@ -17,7 +17,9 @@ const punks = data.rows.map((row) => { const p = {}; data.cols.forEach((k, i) =>
 const N = punks.length, counts = data.counts;
 const id4 = (n) => `#${String(n).padStart(4, "0")}`;
 const pct = (n) => `${((n / N) * 100).toFixed(n / N < 0.01 ? 2 : 1)}%`;
-const SHOWN = ["type", "skin", "background", "head", "hair", "eyes", "mouth", "beard", "ear", "neck", "clothes"];
+const SHOWN = ["type", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
+const SPEC_BASE = { type: "Human", skin: "Honey", background: "Slate", head: "None", eyes: "None", face: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee", companion: "None" };
+function specimen(k, v) { const p = { ...SPEC_BASE, [k]: v }; if (k === "hair") p.head = "Short Hair"; if (k === "head" || k === "beard") p.hair = "Brown"; if (k === "type" && v !== "Human") delete p.skin; return p; }
 
 function canvas(p, cls = "px") { const c = document.createElement("canvas"); c.width = c.height = SIZE; c.className = cls; c.getContext("2d").putImageData(new ImageData(render(p), SIZE, SIZE), 0, 0); return c; }
 function pngURL(p, scale = 40) { const c = document.createElement("canvas"); c.width = c.height = SIZE * scale; const x = c.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(canvas(p), 0, 0, c.width, c.height); return c.toDataURL("image/png"); }
@@ -63,7 +65,7 @@ function pageHome() {
       el("div", {},
         el("p", { class: "eyebrow" }, "Pixel punks · native to Xahau"),
         el("h1", {}, "Xahau", el("br"), el("span", {}, "Punks")),
-        el("p", { class: "lede" }, `${N.toLocaleString()} punks drawn on one 24×24 template. Every hat, beard and pair of shades sits on the same anchor rows, so the whole set reads as one family. A few are not quite human.`),
+        el("p", { class: "lede" }, `${N.toLocaleString()} punks drawn on one 24×24 template. Every hat, beard and pair of shades sits on the same anchor rows, so the whole set reads as one family. A few are not quite human: drowned sailors, oni, ghosts, robots, gilded statues and the odd squid.`),
         el("div", { class: "cta" },
           el("button", { class: "btn lime", type: "button", onclick: () => $("#punks").scrollIntoView({ behavior: "smooth" }) }, "Browse punks"),
           el("a", { class: "btn", href: "builder" }, "Build one"),
@@ -144,14 +146,16 @@ function pagePunk(n) {
 // ---- attributes ----
 function pageAttributes() {
   setNav("attributes"); document.title = "Attributes · Xahau Punks";
-  const sample = (k, v) => punks.find((p) => String(p[k]) === v) ?? punks[0];
+  const go2 = (k, v) => () => Object.assign(state, { q: "", type: k === "type" ? v : "", attr: k === "type" ? "" : `${k}::${v}`, shown: 120 });
+  const row = (k, v, c, art) => el("a", { class: "attr", href: "./", onclick: go2(k, v) },
+    art, el("div", {}, el("div", { class: "name" }, k === "accessories" ? `${v} attributes` : v), el("div", { class: "bar" }, el("i", { style: `width:${Math.max(1, (c / N) * 100)}%` }))),
+    el("div", { class: "n" }, el("strong", {}, c.toLocaleString()), pct(c)));
   app.replaceChildren(wrap(
-    el("section", { class: "section" }, el("div", { class: "section-head" }, el("h2", {}, "Attributes"), el("p", {}, "Every value across the draft collection, with a punk that wears it."))),
-    [...SHOWN, "accessories"].map((k) => el("div", { class: "attr-block" },
-      el("h3", {}, k === "accessories" ? "Attribute count" : LABELS[k]),
-      el("div", { class: "attr-list" }, Object.entries(counts[k] ?? {}).sort((a, b) => b[1] - a[1]).map(([v, c]) => el("a", { class: "attr", href: "./", onclick: () => Object.assign(state, { q: "", type: k === "type" ? v : "", attr: k === "type" ? "" : `${k}::${v}`, shown: 120 }) },
-        canvas(sample(k, v)), el("div", {}, el("div", { class: "name" }, k === "accessories" ? `${v} attributes` : v), el("div", { class: "bar" }, el("i", { style: `width:${Math.max(1, (c / N) * 100)}%` }))),
-        el("div", { class: "n" }, el("strong", {}, c.toLocaleString()), pct(c)))))))));
+    el("section", { class: "section" }, el("div", { class: "section-head" }, el("h2", {}, "Attributes"), el("p", {}, "Every trait value, shown on a plain punk, with how many of the draft wear it."))),
+    SHOWN.map((k) => el("div", { class: "attr-block" }, el("h3", {}, LABELS[k]),
+      el("div", { class: "attr-list" }, Object.keys(TRAITS[k]).map((v) => [v, counts[k]?.[v] ?? 0]).sort((a, b) => b[1] - a[1]).map(([v, c]) => row(k, v, c, canvas(specimen(k, v))))))),
+    el("div", { class: "attr-block" }, el("h3", {}, "Attribute count"),
+      el("div", { class: "attr-list" }, Object.entries(counts.accessories ?? {}).sort((a, b) => Number(a[0]) - Number(b[0])).map(([v, c]) => row("accessories", v, c, canvas(punks.find((p) => String(p.accessories) === v) ?? punks[0])))))));
 }
 
 // ---- builder ----
@@ -161,12 +165,12 @@ function pageBuilder() {
   if (!p) p = roll(Math.random);
   const big = el("div", { class: "stage" }), fields = el("div", { class: "fields" }), match = el("div", { class: "match" });
   let grid = false;
-  function sanitize() { for (const k of ["type", "skin", "background", "clothes", "head", "eyes", "mouth", "beard", "ear", "neck", "hair"]) { const ok = allowed(p, k); if (!ok.length) delete p[k]; else if (!ok.includes(p[k])) p[k] = ok.includes("None") ? "None" : ok[0]; } }
+  function sanitize() { for (const k of ["type", "skin", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, k); if (!ok.length) delete p[k]; else if (!ok.includes(p[k])) p[k] = ok.includes("None") ? "None" : ok[0]; } }
   function draw() {
     sanitize(); sessionStorage.setItem("punkDraft", JSON.stringify(p));
     const c = canvas(p); big.replaceChildren(c);
     if (grid) { const o = document.createElement("canvas"); o.className = "over"; o.width = o.height = SIZE * 20; const x = o.getContext("2d"); x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 1; for (let i = 0; i <= SIZE; i++) { x.beginPath(); x.moveTo(i * 20 + .5, 0); x.lineTo(i * 20 + .5, SIZE * 20); x.stroke(); x.beginPath(); x.moveTo(0, i * 20 + .5); x.lineTo(SIZE * 20, i * 20 + .5); x.stroke(); } big.append(o); }
-    fields.replaceChildren(...["type", "skin", "background", "head", "hair", "eyes", "mouth", "beard", "ear", "neck", "clothes"].map((k) => {
+    fields.replaceChildren(...SHOWN.map((k) => {
       const ok = allowed(p, k);
       return el("label", {}, LABELS[k], el("select", { disabled: ok.length ? null : "", onchange: (e) => { p[k] = e.target.value; draw(); } },
         ok.length ? ok.map((v) => el("option", { value: v, selected: p[k] === v }, v)) : el("option", {}, "Not used")));
@@ -185,7 +189,7 @@ function pageBuilder() {
 }
 
 // ---- spec ----
-const ZONES = [["crown", "Hats, mohawk tips, halo, antenna", "#c8ff2e"], ["scalp", "Hair, hat bodies, bandana", "#3df2ff"], ["brow", "Brows, eyewear frames", "#ff9f43"], ["eyes", "Eyes, every eyewear lens", "#ff5fa2"], ["ears", "Ears, earrings", "#a78bfa"], ["nose", "Nose shadow", "#f6d860"], ["mouth", "Mouth, pipe, gum, mustache", "#ff6b5b"], ["jaw", "Beards, tentacles", "#7bd88f"], ["neck", "Neck, chains, bowtie", "#5aa9ff"], ["chest", "Clothes", "#e9ecef"]];
+const ZONES = [["crown", "Hats, horns, mohawk tips, halo, antenna", "#c8ff2e"], ["scalp", "Hair, hat bodies, bandana", "#3df2ff"], ["brow", "Brows, eyewear frames", "#ff9f43"], ["eyes", "Eyes, every eyewear lens", "#ff5fa2"], ["ears", "Ears, earrings", "#a78bfa"], ["cheeks", "Face: freckles, scars, tattoos", "#ffb86b"], ["nose", "Nose shadow", "#f6d860"], ["mouth", "Mouth, pipe, rose, lollipop", "#ff6b5b"], ["jaw", "Beards, tentacles", "#7bd88f"], ["shoulder", "Companions, right shoulder", "#c792ea"], ["neck", "Neck, chains, scarf, lei", "#5aa9ff"], ["chest", "Clothes", "#e9ecef"]];
 function pageSpec() {
   setNav("spec"); document.title = "Spec · Xahau Punks";
   const base = { type: "Human", skin: "Honey", background: "Slate", head: "None", eyes: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee" };
@@ -203,8 +207,9 @@ function pageSpec() {
       el("div", {}, el("h2", { class: "sub" }, "Layer order"), el("ol", { class: "layers" }, LAYER_ORDER.map((l) => el("li", {}, l)))),
       el("div", { class: "prose" }, el("h2", { class: "sub" }, "Rules"),
         el("p", {}, el("strong", {}, "Canvas. "), "24×24 pixels, flat background, one outline colour per type, no anti-aliasing. Exported by nearest-neighbour scaling only."),
-        el("p", {}, el("strong", {}, "Types. "), "Human 83%, Drowned 9%, Skull 5%, Robot 2.5%, Squid 0.5%. Robots and squids wear hats but never hair; squids have no mouth or ears; only humans and the drowned grow beards."),
-        el("p", {}, el("strong", {}, "One per slot. "), "A punk has at most one head, eyewear, mouth item, beard, earring and neck item. Hair colour is shared by hair and beard.")),
+        el("p", {}, el("strong", {}, "Types. "), "Human 79%, Drowned 8%, Skull 4.5%, Robot 3%, Oni 2.2%, Ghost 1.5%, Gilded 0.8%, Squid 0.5%. Robots, squids and gilded statues wear hats but never hair; squids have no mouth or ears; ghosts only stick their tongue out; only humans, the drowned and oni grow beards; face markings are for living skin and ghosts."),
+        el("p", {}, el("strong", {}, "One per slot. "), "A punk has at most one head, eyewear, face marking, mouth item, beard, earring, neck item and companion. Hair colour is shared by hair and beard."),
+        el("p", {}, el("strong", {}, "Companions. "), "About one punk in ten carries a companion on the right shoulder or floating at the head: a parrot, a crab, a drone, a ghost wisp or a tiny squid.")),
       el("div", {}, el("h2", { class: "sub" }, "Backgrounds"), sw(BACKGROUND)),
       el("div", {}, el("h2", { class: "sub" }, "Hair colours"), sw(HAIR)),
       el("div", { class: "prose" }, el("h2", { class: "sub" }, "Lineage"),
