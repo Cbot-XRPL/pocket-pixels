@@ -173,13 +173,17 @@ function gem(cy, cx, ry, rx, o = ICE.o) {
 }
 const sparkle = (r, c, big = false) => sprite(big ? ["..w..", "..w..", "wwWww", "..w..", "..w.."] : [".w.", "wWw", ".w."], r - (big ? 2 : 1), c - (big ? 2 : 1), { w: "#cfefff", W: "#ffffff" });
 
+// alien eyes: almond, slanting up and out, sized to sit inside the template's eye area so eyewear covers them
+const ALIEN_EYE_L = poly([[15, 21.5], [16.5, 20], [19.5, 19.8], [22, 21], [22.5, 23], [20.5, 24.5], [17.5, 24.2], [15.5, 23]]);
+const ALIEN_EYES = U(ALIEN_EYE_L, flipX(ALIEN_EYE_L));
+
 const TYPES = {
   Human: { skin: (p) => skinRamp(SKIN_MAIN[p.skin ?? "Honey"]) },
   Drowned: { skin: () => skinRamp("#93b5a6"), pupil: "#3a1414" },
   Oni: { skin: () => skinRamp("#d4553f"), white: "#f6d860", pupil: "#3a0d08" },
   Ghost: { skin: () => skinRamp("#dfe8f6").map((c) => al(c, 0.8)), out: "#7c8fb0", white: "#26304a", pupil: "#26304a", glint: "#26304a" },
   Gilded: { skin: () => ["#5a3f10", "#7a5716", "#9a6f1c", "#b8892a", "#cf9f30", "#dfb23a", "#e8be45", "#fff1b8"], white: "#fff1b8", pupil: "#5a3f10" },
-  Alien: { skin: () => skinRamp("#b6a8ee"), out: "#1a1430" },
+  Alien: { skin: () => skinRamp("#b6a8ee"), out: "#1a1430", eyes: ALIEN_EYES },
   Diamond: { skin: () => ["#1f4f86", "#3a78b8", "#5e9bd6", "#7fb8ea", "#9fd0f5", "#b5ddf9", "#c6e6fc", "#ffffff"], out: "#0e1d36", white: "#ffffff", pupil: "#1b4f8a", glint: "#ffffff" },
   Skull: { skin: () => ["#6d665a", "#8c8574", "#a89f8b", "#c4bba5", "#d6cdb6", "#e3dbc6", "#e8e1cd", "#f7f2e4"] },
   Robot: { skin: () => ["#3f454c", "#555c64", "#6b737c", "#808892", "#959ea8", "#a7b0ba", "#b4bdc6", "#e1e7ec"] },
@@ -206,9 +210,8 @@ function typeExtras(p, sk, bgAt) {
     // no ears, a taller smooth dome, big glossy almond eyes slanting up and out, slit nostrils,
     // a thin mouth and one glowing spot on the forehead
     L.push(solid(EARS, "BG"), solid(MK((r, c) => r >= 20 && r <= 26 && (c === 14 || c === 33)), "#1a1430"));
-    const eye = poly([[14.5, 19.5], [16.5, 18], [20, 18.5], [22.5, 21], [22.5, 23.5], [20, 25], [17, 24], [15, 22]]);
-    L.push(paint(U(eye, flipX(eye)), { o: "#07060d", d: "#0d0b18", m: "#151229", l: "#2b2552", h: "#3d3670" }));
-    L.push(sprite(["ww", "w."], 19, 17, { w: "#ffffff" }), sprite(["ww", "w."], 19, 26, { w: "#ffffff" }), sprite(["w"], 23, 21, { w: "#8f86c8" }), sprite(["w"], 23, 30, { w: "#8f86c8" }));
+    L.push(paint(ALIEN_EYES, { o: "#07060d", d: "#0d0b18", m: "#151229", l: "#2b2552", h: "#3d3670" }));
+    L.push(sprite(["ww", "w."], 20, 17, { w: "#ffffff" }), sprite(["ww", "w."], 20, 26, { w: "#ffffff" }), sprite(["w"], 23, 21, { w: "#8f86c8" }), sprite(["w"], 23, 30, { w: "#8f86c8" }));
     L.push(solid(I(SKULL, box(25, 21, 32, 26)), sk[6]), solid(U(box(27, 22, 27, 22), box(27, 25, 27, 25)), sk[1]), solid(box(30, 21, 30, 26), sk[1]), solid(U(box(30, 21, 30, 21), box(30, 26, 30, 26)), sk[3]));
     L.push(sprite([".g.", "gGg", ".g."], 12, 22, { g: "#8ff7c8aa", G: "#e6fff4" }));
   }
@@ -319,9 +322,9 @@ const EYEWEAR = {
   "VR Visor": { w: 2, draw: () => merge(paint(box(19, 13, 25, 34), { o: "#16181d", d: "#1f8ea0", m: "#3df2ff", l: "#a8fbff", h: "#ffffff" }), solid(box(20, 15, 20, 26), "#e8ffff")) },
   "Laser Eyes": { w: 1.5, draw: () => merge(solid(U(box(21, 20, 24, 47), box(21, 28, 24, 47)), "#ff303055"), solid(U(box(22, 20, 23, 47)), "#ff3a3a"), solid(U(box(22, 19, 23, 21), box(22, 27, 23, 29)), "#fff0f0")) },
   "Gold Lasers": { w: 1, draw: () => merge(solid(U(box(20, 21, 25, 47), box(20, 29, 25, 47)), "#ffd84a55"), solid(U(box(21, 20, 24, 47), box(21, 28, 24, 47)), "#ffc233"), solid(U(box(22, 20, 23, 47)), "#fffbe6"), solid(U(ell(22.5, 19.5, 3, 3), ell(22.5, 27.5, 3, 3)), "#fff3a6"), solid(U(box(21, 18, 24, 21), box(21, 26, 24, 29)), "#ffffff"), sparkle(22, 19, true), sparkle(22, 27, true)) },
-  "Diamond Eyes": { w: 0.25, draw: () => merge(gem(22, 19.5, 4, 3.5), gem(22, 27.5, 4, 3.5), sparkle(18, 32, true)) },
+  "Diamond Eyes": { w: 0.25, replaces: true, draw: (sk) => merge(solid(U(MK((r, c) => "pgw".includes(BASE[r][c])), sk.eyes ?? MK(() => false)), sk[5]), gem(22, 19.5, 4, 3.5), gem(22, 27.5, 4, 3.5), sparkle(18, 32, true)) },
   "Deal Shades": { w: 4, draw: () => merge(solid(U(box(20, 14, 21, 33), box(22, 15, 24, 22), box(22, 25, 24, 32), box(25, 16, 25, 21), box(25, 26, 25, 31)), "#0d0d10"), solid(U(box(22, 16, 22, 17), box(23, 18, 23, 18), box(22, 26, 22, 27), box(23, 28, 23, 28)), "#f4f4f4")) },
-  "Heart Eyes": { w: 2, draw: (sk) => { const H = [".oo.oo.", "oHLoMMo", "oLMMMDo", ".oMMDo.", "..oDo..", "...o..."]; const pal = { o: "#4a3208", L: "#ffe27a", H: "#fff8d8", M: "#f2c230", D: "#b8861a" }; return merge(solid(MK((r, c) => "pgw".includes(BASE[r][c])), sk[5]), sprite(H, 21, 16, pal), sprite(H, 21, 25, pal)); } },
+  "Heart Eyes": { w: 2, replaces: true, draw: (sk) => { const H = [".oo.oo.", "oHLoMMo", "oLMMMDo", ".oMMDo.", "..oDo..", "...o..."]; const pal = { o: "#4a3208", L: "#ffe27a", H: "#fff8d8", M: "#f2c230", D: "#b8861a" }; return merge(solid(U(MK((r, c) => "pgw".includes(BASE[r][c])), sk.eyes ?? MK(() => false)), sk[5]), sprite(H, 21, 16, pal), sprite(H, 21, 25, pal)); } },
   "Steampunk Goggles": { w: 2, draw: () => merge(paint(box(21, 12, 23, 35), ramp("#5a4022")), paint(U(ell(22.5, 19.5, 3.6, 3.6), ell(22.5, 27.5, 3.6, 3.6)), ramp("#b08a3e", "#4a3410")), paint(U(ell(22.5, 19.5, 2.2, 2.2), ell(22.5, 27.5, 2.2, 2.2)), { o: "#2d6b4f", d: "#3d8f6a", m: "#7fd6a5", l: "#c8f5dc", h: "#ffffff" }, { outline: false })) },
   "Ski Goggles": { w: 2, draw: () => merge(paint(box(19, 12, 25, 35), ramp("#16181d")), paint(box(20, 14, 24, 33), { o: "#16181d", d: "#b94fd6", m: "#ff7a45", l: "#ffb36b", h: "#fff0c0" }, { outline: false, tex: (r, c, col) => (r >= 23 ? "#b94fd6" : r === 22 ? "#e2607a" : col) })) },
   "Cyber Monocle": { w: 1.5, draw: () => merge(paint(ell(22.5, 27.5, 3.4, 3.8), ramp("#2a2e35")), paint(ell(22.5, 27.5, 1.8, 2), { o: "#5a0a14", d: "#a01224", m: "#ff2f45", l: "#ff8a96", h: "#ffffff" }, { outline: false }), solid(line([[31, 23], [34, 22]], 1), "#2a2e35")) },
@@ -349,7 +352,7 @@ const MOUTHS = {
   Fangs: { w: 3, draw: (sk) => merge(solid(box(30, 21, 30, 26), sk[0]), solid(U(box(31, 22, 32, 22), box(31, 25, 32, 25)), "#f7f2e4")) },
   "Tongue Out": { w: 4, draw: (sk) => merge(solid(box(30, 21, 30, 26), sk[0]), paint(U(box(31, 22, 33, 25), ell(33.5, 23.5, 1.2, 1.8)), ramp("#e0607a", "#8a2a3c"))) },
   Rose: { w: 1.5, draw: () => merge(solid(line([[24, 30.5], [11, 30.5]], 1), "#3f8a3a"), paint(ell(31, 23, 1, 1.6), ramp("#3f8a3a"), { outline: false }), paint(ell(30, 9.5, 2.4, 2.6), ramp("#d42a3c", "#5a0a14"))) },
-  Lollipop: { w: 2, draw: () => merge(solid(line([[25, 30.5], [33, 30.5]], 1), "#f4f1ea"), paint(ell(30.5, 36, 3, 3), ramp("#ff4f9a", "#8a1550"), { tex: (r, c, col, rp, e) => (!e && (r + c) % 3 === 0 ? "#ffd84a" : col) })) },
+  Cigar: { w: 2, draw: () => merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })) },
 };
 const JAW = MK((r, c) => has(SKULL, r, c) && r >= 26);
 const BEARDS = {
@@ -361,6 +364,13 @@ const BEARDS = {
 };
 // fish hook hanging from the left lobe: eye at the top, shank, J-curve, barbed point
 const HOOK = ["...SS.", "..S..s", "...Ss.", "....S.", "SS..S.", "S...S.", "Ss..s.", ".sSSs."];
+// the loop pierces the lobe and sits on top of it; below the lobe the shank passes behind the jaw,
+// so only the curve and barb show beside the head
+function hookOnLobe(pal, r0 = 25, c0 = 10) {
+  const L = sprite(HOOK, r0, c0, pal);
+  for (const i of [...L.keys()]) { const r = Math.floor(i / N), c = i % N; if (r > r0 + 1 && has(BODY, r, c)) L.delete(i); }
+  return L;
+}
 const EARRINGS = {
   None: { w: 70 },
   "Gold Stud": { w: 14, draw: () => sprite(["yY", "Yy"], 26, 12, { y: "#f2c230", Y: "#a8790f" }) },
@@ -368,8 +378,8 @@ const EARRINGS = {
   "Gold Hoop": { w: 10, draw: () => solid(D(ell(28.5, 12.5, 2.4, 2), ell(28.5, 12.5, 1.2, 0.9)), "#f2c230") },
   Pearl: { w: 6, draw: () => sprite([".y", "ww", "wW"], 26, 12, { y: "#d4a62a", w: "#f6f2ea", W: "#c9c4b8" }) },
   Feather: { w: 3, draw: () => merge(sprite(["y"], 27, 13, { y: "#d4a62a" }), paint(poly([[12.5, 28], [14.5, 31], [13.5, 37], [11.5, 34]]), ramp("#e0704a", "#7a3a20")), solid(line([[13, 28.5], [12.5, 36]], 1), "#7a3a20")) },
-  "Hook Earring": { w: 5, draw: () => sprite(HOOK, 26, 9, { S: "#e8edf2", s: "#9aa3ad" }) },
-  "Diamond Hook": { w: 0.3, draw: () => merge(sprite(HOOK, 26, 9, { S: "#ffffff", s: "#7fc8ff" }), gem(30, 13, 1.5, 1.5), sparkle(29, 8)) },
+  "Hook Earring": { w: 5, draw: () => hookOnLobe({ S: "#e8edf2", s: "#9aa3ad" }) },
+  "Diamond Hook": { w: 0.3, draw: () => { const h = hookOnLobe({ S: "#ffffff", s: "#7fc8ff" }); return merge(h, sprite([".w.", "wBw", ".b."], 24, 12, { w: "#ffffff", B: "#8fd8ff", b: "#3a78b8" }), sparkle(22, 10)); } },
   "Ear Cuff": { w: 4, draw: () => solid(U(box(20, 12, 20, 13), box(21, 12, 22, 12)), "#d7dde3") },
 };
 const chain = (col, dk) => solid(MK((r, c) => { const t = (c - CX) / 7.5; const y = 37 + 3 * (1 - t * t); return Math.abs(t) <= 1.05 && Math.abs(r - y) < 0.7; }), col);
@@ -423,13 +433,27 @@ export const LABELS = { type: "Type", skin: "Skin", background: "Background", he
 export const LAYER_ORDER = ["background + pattern", "template + type", "clothes", "neck", "face", "facial hair", "mouth", "ear", "eyes", "head", "companion"];
 export const ANCHORS = { crown: [0, 8], scalp: [8, 15], brow: [19, 21], eyes: [21, 24], ears: [20, 27], cheeks: [24, 28], nose: [25, 27], mouth: [28, 32], jaw: [30, 37], shoulder: [29, 41], neck: [34, 39], chest: [38, 47] };
 export const accessories = (p) => ["head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion"].filter((k) => p[k] && p[k] !== "None").length;
+let ALIEN_OK = null;
+function alienEyewearOK() {
+  if (ALIEN_OK) return ALIEN_OK;
+  const sk = Object.assign(TYPES.Alien.skin(), { eyes: ALIEN_EYES });
+  ALIEN_OK = new Set(["None", "Laser Eyes", "Gold Lasers"]);
+  for (const [name, t] of Object.entries(EYEWEAR)) {
+    if (!t.draw) continue;
+    if (t.replaces) { ALIEN_OK.add(name); continue; }
+    const L = t.draw(sk);
+    let ok = true; for (let i = 0; i < N * N && ok; i++) if (ALIEN_EYES[i] && !L.has(i)) ok = false;
+    if (ok) ALIEN_OK.add(name);
+  }
+  return ALIEN_OK;
+}
 export function allowed(p, key) {
   const all = Object.keys(TRAITS[key]);
   if (key === "skin") return p.type === "Human" ? all : [];
   if (key === "head") return ["Robot", "Squid", "Gilded", "Diamond", "Alien"].includes(p.type) ? all.filter((v) => !HAIR_HEADS.has(v)) : all;
-  if (key === "mouth" && p.type === "Alien") return ["None", "Bubble Gum", "Pipe", "Lollipop", "Diamond Grill"].filter((v) => all.includes(v));
+  if (key === "mouth" && p.type === "Alien") return ["None", "Bubble Gum", "Pipe", "Cigar", "Diamond Grill"].filter((v) => all.includes(v));
   if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None", "Tongue Out"] : p.type === "Skull" ? ["None", "Pipe", "Rose"] : all;
-  if (key === "eyes" && p.type === "Alien") return ["None", "Laser Eyes", "Gold Lasers"].filter((v) => all.includes(v));
+  if (key === "eyes" && p.type === "Alien") return all.filter((v) => alienEyewearOK().has(v));
   if (key === "beard") return ["Human", "Drowned", "Oni"].includes(p.type) ? all : ["None"];
   if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(p.type) ? all : ["None"];
   if (key === "ear") return ["Squid", "Skull", "Alien"].includes(p.type) ? ["None"] : all;
@@ -463,7 +487,7 @@ export function render(p, { transparent = false } = {}) {
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const ch = BASE[r][c]; if (ch !== ".") put(r * N + c, basePal[ch]); }
   const extras = typeExtras(p, sk), layers = [...extras];
   const hr = ramp(HAIR[p.hair] ?? HAIR.Brown, mul(HAIR[p.hair] ?? HAIR.Brown, 0.32));
-  for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", sk], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
+  for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", Object.assign([...sk], { eyes: T.eyes })], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]]; if (t?.draw) layers.push(t.draw(arg ?? hr));
     if (key === "neck" && extras.front) layers.push(...extras.front);
   }

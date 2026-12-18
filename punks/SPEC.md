@@ -60,7 +60,7 @@ face, facial hair, mouth, ear, eyes, head, companion.
 | Ghost   | 1.5%  | Translucent, hollow eyes; mouth None or Tongue Out          |
 | Gilded  | 0.8%  | Solid gold statue with highlights; hats only                |
 | Squid   | 0.5%  | Mantle and tentacles; hats only, no mouth, no ears          |
-| Alien   | 0.25% | Lavender, earless, big almond eyes, forehead glow; hats only, lasers only |
+| Alien   | 0.25% | Lavender, earless, dark almond eyes, forehead glow; hats only; eyewear only if it fully covers the eyes |
 | Diamond | 0.12% | Cut-crystal skin with facets and sparkles; hats only        |
 
 One item per slot. Hair colour is shared by hair and beard.
@@ -79,7 +79,7 @@ One item per slot. Hair colour is shared by hair and beard.
 - **Face (8):** Freckles, Blush, War Paint, Scar, Teardrop, Hook Tattoo,
   Plaster.
 - **Mouth (11):** Smile, Grin, Pipe, Bubble Gum, Gold Tooth, Fangs, Tongue Out,
-  Rose, Lollipop, Diamond Grill.
+  Rose, Cigar, Diamond Grill.
 - **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Pearl,
   Feather, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
 - **Neck (9):** Gold and Silver Chain, Bowtie, Scarf, Lei, Hook Pendant,
