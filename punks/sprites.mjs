@@ -320,8 +320,8 @@ const EYEWEAR = {
   "Eye Patch": { w: 5, draw: () => merge(solid(line([[14, 18], [24, 21], [34, 24]], 1.3), "#111111"), paint(ell(22.5, 27.5, 3, 3.4), ramp("#1a1a1a", "#000000"))) },
   Monocle: { w: 3, draw: () => merge(solid(ell(22.5, 27.5, 2.6, 2.6), "#ffffff22"), paint(D(ell(22.5, 27.5, 3.6, 3.6), ell(22.5, 27.5, 2.5, 2.5)), ramp("#d4a62a", "#7a5716"), { outline: false }), solid(line([[30.5, 25], [32, 30], [31, 34]], 1), "#c99a1d")) },
   "VR Visor": { w: 2, draw: () => merge(paint(box(19, 13, 25, 34), { o: "#16181d", d: "#1f8ea0", m: "#3df2ff", l: "#a8fbff", h: "#ffffff" }), solid(box(20, 15, 20, 26), "#e8ffff")) },
-  "Laser Eyes": { w: 1.5, draw: () => merge(solid(U(box(21, 20, 24, 47), box(21, 28, 24, 47)), "#ff303055"), solid(U(box(22, 20, 23, 47)), "#ff3a3a"), solid(U(box(22, 19, 23, 21), box(22, 27, 23, 29)), "#fff0f0")) },
-  "Gold Lasers": { w: 1, draw: () => merge(solid(U(box(20, 21, 25, 47), box(20, 29, 25, 47)), "#ffd84a55"), solid(U(box(21, 20, 24, 47), box(21, 28, 24, 47)), "#ffc233"), solid(U(box(22, 20, 23, 47)), "#fffbe6"), solid(U(ell(22.5, 19.5, 3, 3), ell(22.5, 27.5, 3, 3)), "#fff3a6"), solid(U(box(21, 18, 24, 21), box(21, 26, 24, 29)), "#ffffff"), sparkle(22, 19, true), sparkle(22, 27, true)) },
+  "Laser Eyes": { w: 1.5, over: true, draw: () => merge(solid(U(box(21, 20, 24, 47), box(21, 28, 24, 47)), "#ff303055"), solid(U(box(22, 20, 23, 47)), "#ff3a3a"), solid(U(box(22, 19, 23, 21), box(22, 27, 23, 29)), "#fff0f0")) },
+  "Gold Lasers": { w: 1, over: true, draw: () => merge(solid(U(box(20, 21, 25, 47), box(20, 29, 25, 47)), "#ffd84a55"), solid(U(box(21, 20, 24, 47), box(21, 28, 24, 47)), "#ffc233"), solid(U(box(22, 20, 23, 47)), "#fffbe6"), solid(U(ell(22.5, 19.5, 3, 3), ell(22.5, 27.5, 3, 3)), "#fff3a6"), solid(U(box(21, 18, 24, 21), box(21, 26, 24, 29)), "#ffffff"), sparkle(22, 19, true), sparkle(22, 27, true)) },
   "Diamond Eyes": { w: 0.25, replaces: true, draw: (sk) => merge(solid(U(MK((r, c) => "pgw".includes(BASE[r][c])), sk.eyes ?? MK(() => false)), sk[5]), gem(22, 19.5, 4, 3.5), gem(22, 27.5, 4, 3.5), sparkle(18, 32, true)) },
   "Deal Shades": { w: 4, draw: () => merge(solid(U(box(20, 14, 21, 33), box(22, 15, 24, 22), box(22, 25, 24, 32), box(25, 16, 25, 21), box(25, 26, 25, 31)), "#0d0d10"), solid(U(box(22, 16, 22, 17), box(23, 18, 23, 18), box(22, 26, 22, 27), box(23, 28, 23, 28)), "#f4f4f4")) },
   "Heart Eyes": { w: 2, replaces: true, draw: (sk) => { const H = [".oo.oo.", "oHLoMMo", "oLMMMDo", ".oMMDo.", "..oDo..", "...o..."]; const pal = { o: "#4a3208", L: "#ffe27a", H: "#fff8d8", M: "#f2c230", D: "#b8861a" }; return merge(solid(U(MK((r, c) => "pgw".includes(BASE[r][c])), sk.eyes ?? MK(() => false)), sk[5]), sprite(H, 21, 16, pal), sprite(H, 21, 25, pal)); } },
@@ -485,10 +485,13 @@ export function render(p, { transparent = false } = {}) {
   const basePal = { o: T.out ?? OUT, p: T.pupil ?? "#1a120c", w: T.white ?? "#f4efe6", g: T.glint ?? "#ffffff", C: shirt(SHIRT_REF.C), c: shirt(SHIRT_REF.c), k: shirt(SHIRT_REF.k), K: shirt(SHIRT_REF.K) };
   for (let i = 0; i < 8; i++) basePal[String(i + 1)] = sk[i];
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const ch = BASE[r][c]; if (ch !== ".") put(r * N + c, basePal[ch]); }
-  const extras = typeExtras(p, sk), layers = [...extras];
+  const extras = typeExtras(p, sk), layers = [...extras], later = [];
   const hr = ramp(HAIR[p.hair] ?? HAIR.Brown, mul(HAIR[p.hair] ?? HAIR.Brown, 0.32));
   for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", Object.assign([...sk], { eyes: T.eyes })], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
-    const t = set[p[key]]; if (t?.draw) layers.push(t.draw(arg ?? hr));
+    const t = set[p[key]];
+    // beams (over: true) shine through hair, hoods and helmets, so they draw after the head layer
+    if (t?.draw && t.over) later.push(t.draw(arg ?? hr)); else if (t?.draw) layers.push(t.draw(arg ?? hr));
+    if (key === "head") layers.push(...later);
     if (key === "neck" && extras.front) layers.push(...extras.front);
   }
   for (const L of layers) for (const [i, col] of L) put(i, col);
