@@ -11,7 +11,8 @@
     "compose:all": "node scripts/compose.mjs --all",
     "generate": "node scripts/generate.mjs",
     "atelier:collect": "node scripts/atelier-collect.mjs",
-    "punks:generate": "node scripts/punks-generate.mjs"
+    "punks:generate": "node scripts/punks-generate.mjs",
+    "punks:edges": "node scripts/punks-edges.mjs"
   },
   "dependencies": {
     "sharp": "^0.33.5"
