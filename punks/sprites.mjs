@@ -364,11 +364,12 @@ const BEARDS = {
 };
 // fish hook hanging from the left lobe: eye at the top, shank, J-curve, barbed point
 const HOOK = ["...SS.", "..S..s", "...Ss.", "....S.", "SS..S.", "S...S.", "Ss..s.", ".sSSs."];
-// the loop pierces the lobe and sits on top of it; below the lobe the shank passes behind the jaw,
-// so only the curve and barb show beside the head
+// the loop goes through the lobe: the part in front of the ear is clipped so it reads as pierced,
+// and below the lobe the shank passes behind the jaw, so only the curve and barb show beside the head
 function hookOnLobe(pal, r0 = 25, c0 = 10) {
   const L = sprite(HOOK, r0, c0, pal);
-  for (const i of [...L.keys()]) { const r = Math.floor(i / N), c = i % N; if (r > r0 + 1 && has(BODY, r, c)) L.delete(i); }
+  // only the piercing pixel on the lobe's edge stays on top; everything else over the head hides behind it
+  for (const i of [...L.keys()]) { const r = Math.floor(i / N), c = i % N; if (has(BODY, r, c) && !(r === r0 + 1 && BASE[r][c] === "o")) L.delete(i); }
   return L;
 }
 const EARRINGS = {
