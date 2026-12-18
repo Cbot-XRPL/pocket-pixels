@@ -65,6 +65,19 @@ canvas.px { display: block; width: 100%; height: auto; aspect-ratio: 1; image-re
 .punk-page { display: grid; gap: 28px; padding: 32px 0 0; grid-template-columns: minmax(0, 1fr); }
 .punk-page > div { min-width: 0; }
 .big { border-radius: 12px; overflow: hidden; outline: 1px solid var(--line); }
+.meter { margin-top: 16px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.meter-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.meter .tier { font: 400 0.8125rem var(--px); letter-spacing: 0.06em; text-transform: uppercase; background: var(--tier); color: #0b0c0f; padding: 4px 10px; border-radius: 6px; }
+.meter-top { font: 400 1.25rem var(--px); color: var(--tier); }
+.bar { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 4px; }
+.bar i { height: 16px; border-radius: 2px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); }
+.bar i.on { background: var(--tier); box-shadow: none; }
+.bar i.tip { box-shadow: 0 0 12px var(--tier); }
+.meter .scale { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
+.meter-stats { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 24px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.meter-stats dt { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.meter-stats dd { margin: 4px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.meter-stats dd small { display: block; font: 400 0.8125rem var(--px); color: var(--tier); margin-top: 2px; }
 .punk-head h1 { font-size: clamp(2rem, 5vw, 3rem); }
 .punk-head .sub { color: var(--muted); margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
 .punk-head .sub strong { color: var(--text); font-weight: 600; }

@@ -117,13 +117,33 @@ function fill() {
 }
 
 // ---- punk ----
+// ---- rarity meter: tier by rank percentile, a 24-cell bar lit toward the rare end ----
+const TIERS = [[0.001, "Grail", "#ff6ad5"], [0.01, "Legendary", "#ffb020"], [0.05, "Epic", "#b77bff"], [0.15, "Rare", "#3df2ff"], [0.4, "Uncommon", "#7bd88f"], [1, "Common", "#a3a9b5"]];
+function rarityMeter(p) {
+  const top = p.rank / N, [, tier, col] = TIERS.find(([t]) => top <= t);
+  const SEG = 24, lit = Math.max(1, Math.round((1 - (p.rank - 1) / Math.max(1, N - 1)) * SEG));
+  const topPct = Math.max(0.01, top * 100), topLabel = `${topPct < 1 ? topPct.toFixed(2) : topPct.toFixed(1)}%`;
+  let rare = null;
+  for (const k of SHOWN) { const v = p[k]; if (v === undefined || v === "None" || k === "skin") continue; const c = counts[k]?.[v] ?? N; if (!rare || c < rare.c) rare = { k, v, c }; }
+  const stat = (k, v) => el("div", {}, el("dt", {}, k), el("dd", { class: "num" }, v));
+  return el("section", { class: "meter", style: `--tier:${col}`, "aria-label": `Rarity: ${tier}, top ${topLabel}` },
+    el("div", { class: "meter-head" }, el("span", { class: "tier" }, el("span", {}, tier)), el("span", { class: "meter-top num" }, `Top ${topLabel}`)),
+    el("div", { class: "bar", role: "meter", "aria-valuemin": "1", "aria-valuemax": String(SEG), "aria-valuenow": String(lit), "aria-label": "Rarity" },
+      Array.from({ length: SEG }, (_, i) => el("i", i < lit ? { class: i === lit - 1 ? "on tip" : "on", style: `opacity:${(0.35 + (0.65 * (i + 1)) / lit).toFixed(2)}` } : {}))),
+    el("div", { class: "scale" }, el("span", {}, "Common"), el("span", {}, "Grail")),
+    el("dl", { class: "meter-stats" },
+      stat("Rank", `${p.rank.toLocaleString()} / ${N.toLocaleString()}`),
+      stat("Score", p.score.toLocaleString()),
+      rare ? el("div", {}, el("dt", {}, "Rarest"), el("dd", {}, rare.v, el("small", { class: "num" }, pct(rare.c)))) : ""));
+}
+
 function pagePunk(n) {
   const p = punks[n];
   if (!p) { app.replaceChildren(wrap(el("p", { class: "empty" }, "No such punk."))); return; }
   setNav("home"); document.title = `Punk ${id4(n)} · Xahau Punks`;
   const similar = punks.filter((x) => x.id !== n && x.type === p.type && x.head === p.head).slice(0, 8);
   app.replaceChildren(wrap(el("article", { class: "punk-page" },
-    el("div", {}, el("div", { class: "big" }, canvas(p))),
+    el("div", {}, el("div", { class: "big" }, canvas(p)), rarityMeter(p)),
     el("div", {},
       el("header", { class: "punk-head" },
         el("p", { class: "eyebrow" }, p.type === "Human" ? `${p.skin} human` : p.type),
