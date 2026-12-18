@@ -87,6 +87,10 @@ const box = (r0, c0, r1, c1) => MK((r, c) => r >= r0 && r <= r1 && c >= c0 && c 
 const poly = (pts) => MK((r, c) => { let ins = false; const x = c + 0.5, y = r + 0.5; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ins = !ins; } return ins; });
 const dil = (m, n = 1) => { let a = m; for (let k = 0; k < n; k++) { const b = a; a = MK((r, c) => has(b, r, c) || has(b, r - 1, c) || has(b, r + 1, c) || has(b, r, c - 1) || has(b, r, c + 1)); } return a; };
 const flipX = (m) => MK((r, c) => has(m, r, N - 1 - c));
+const taper = (pts, w0, w1) => {
+  const seg = pts.slice(1).map(([x1, y1], i) => Math.hypot(x1 - pts[i][0], y1 - pts[i][1])), total = seg.reduce((a, b) => a + b, 0) || 1;
+  return MK((r, c) => { let acc = 0; for (let i = 0; i < seg.length; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((c - x0) * dx + (r - y0) * dy) / L2)); const w = w0 + ((w1 - w0) * (acc + t * seg[i])) / total; if (Math.hypot(c - (x0 + t * dx), r - (y0 + t * dy)) <= w / 2) return true; acc += seg[i]; } return false; });
+};
 const line = (pts, w = 1) => MK((r, c) => { for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; const dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((c - x0) * dx + (r - y0) * dy) / L2)); if (Math.hypot(c - (x0 + t * dx), r - (y0 + t * dy)) <= w / 2) return true; } return false; });
 
 // ---------------- template geometry ----------------
@@ -232,21 +236,23 @@ function typeExtras(p, sk, bgAt) {
     L.push(paint(mantle, sr, { tex: (r, c, col, rp, e) => (!e && (r * 3 + c * 5) % 13 === 0 && r > 3 ? sk[4] : col) }));
     L.push(solid(EARS, "BG"), solid(MK((r, c) => r >= 20 && r <= 26 && (c === 14 || c === 33)), OUT));
     L.push(solid(I(SKULL, box(28, 19, 32, 28)), sk[6]));
-    // five tentacles hanging from the jaw: one outlined mass, dark seams between arms, lit left edges
-    const arms = [17.5, 20.5, 23.5, 26.5, 29.5].map((x, i) => { const s2 = i % 2 ? 1 : -1; return line([[x, 29], [x + s2 * 0.4, 34], [x - s2 * 0.3, 39], [x + s2 * 0.6, 43.5]], 3.4); });
-    const mass = U(...arms), own = (r, c) => arms.findIndex((m) => has(m, r, c));
-    const TL = new Map();
-    // close the slivers between the wavy arms so nothing underneath peeks through
-    for (let r = 29; r < N; r++) { const [a, b] = span(mass, r); if (a >= 0) for (let c = a; c <= b; c++) if (!has(mass, r, c)) TL.set(r * N + c, sk[1]); }
-    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-      if (!has(mass, r, c)) continue;
-      const e = !has(mass, r - 1, c) || !has(mass, r + 1, c) || !has(mass, r, c - 1) || !has(mass, r, c + 1);
-      const o = own(r, c), seam = has(mass, r, c + 1) && own(r, c + 1) !== o;
-      TL.set(r * N + c, e || seam ? OUT : own(r, c - 1) !== o ? sk[7] : own(r, c + 1) !== o || !has(mass, r, c + 2) ? sk[3] : r % 4 === 0 && c % 3 === 0 ? "#f7f2de" : sk[6]);
-    }
-    // tentacles hang over the chest, so they draw above clothes and neck items (see render)
-    L.front = [TL];
-    L.front.push(paint(ell(30.5, CX, 1.2, 1.6), { o: OUT, d: "#0b1f1e", m: "#0b1f1e", l: "#0b1f1e", h: "#0b1f1e" }, { outline: false }));
+    // a hand-drawn skirt of tentacles hanging from the jaw: four 3px arms split by seams, a shadowed
+    // back arm in the middle, outer tips flaring out and inner tips hooking in. It hangs over the chest,
+    // so it renders above clothes and neck items (see render).
+    const SKIRT = [
+      "...mmmdmmmddmmmdmmm...",
+      "...lmdolmdbblmdolmd...",
+      "..olmdolmdbblmdolmdo..",
+      "..olmdolmdbblmdolmdo..",
+      "..olsdolmdbblmdolsdo..",
+      "..olmdolmdoolmdolmdo..",
+      ".olmdoolsdoolsdoolmdo.",
+      "olmo..olmdoolmdo..olmo",
+      ".oo...olmdoolmdo...oo.",
+      ".......olmoolmo.......",
+      "........oo..oo........"
+    ];
+    L.front = [sprite(SKIRT, 31, 13, { o: OUT, l: sk[7], m: sk[6], d: sk[3], b: sk[2], s: "#f7f2de" })];
   }
   return L;
 }
