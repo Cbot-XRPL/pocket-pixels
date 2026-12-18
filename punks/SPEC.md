@@ -1,42 +1,47 @@
 # Xahau Punks: template spec
 
-A draft PFP collection. Every punk is authored on one 24×24 grid with fixed
-anchor rows, so any combination of traits lines up, and rendered at 48×48. The art lives in code in
-`punks/sprites.mjs` (shared by the generator and the website), not in image
-files, which keeps every trait pixel-exact and diffable.
+A draft PFP collection on one 48×48 template. Every punk is the same
+hand-finished pixel-art bust (`punks/art/base.json`) with its colours swapped
+for the type and traits painted against its measured geometry, so any
+combination of traits lines up. The engine lives in `punks/sprites.mjs`
+(shared by the generator and the website), which keeps every pixel exact and
+diffable.
 
 ## Canvas
 
-- Authored on a 24×24 grid, rendered at 48×48 in three steps:
-  1. **Scale2x** doubles the composite and rounds diagonals the way a pixel
-     artist would, so hats, skulls and tentacles lose their stair-steps.
-  2. **Face detail** at 48: eye glints, brows lifted off the eyes, shaped lips,
-     inner ears. Applied only where those base features are still visible.
-  3. **Light from the top-left:** edges against the background or an outline
-     catch light or fall into shade, pixels tucked under a hat or hair get
-     occlusion. Regions thinner than 4 px stay flat so small details stay clean.
-- Backgrounds are never rounded or lit; they are nearest-doubled.
-- No anti-aliasing. Export only by nearest-neighbour scaling (the site
-  downloads at 20×, 960 px). `render(p, { flat: true })` skips the lighting.
-- Rows are authored as run-length segments: `.8 o8 .8` is 8 transparent,
-  8 outline, 8 transparent. The loader rejects any row that is not 24 wide.
+- 48×48, native. No upscaling step.
+- **Template:** an eight-tone skin ramp, a near-black outline (`#0e0e10`),
+  eyes with whites, pupils and glints, and a four-tone shirt. Types and skins
+  are ramp swaps of that template (every tone keeps its ratio to the main
+  tone), plus painted features: horns, sockets, panels, mantle, tentacles.
+- **Traits are painted, not stamped:** each one is a mask built from the
+  template's own shapes (skull, ears, jaw, neck, shirt) or placed on its
+  measured points (pupils at cols 19.5 and 27.5, row 22.5; mouth row 30; left
+  lobe at row 26, col 12). The painter outlines the mask and shades it with a
+  three-tone ramp lit from the top-left. Hair and hats grow out of the real
+  skull outline, so nothing floats and nothing gaps.
+- Small items (companions, squid buddy, kitsune mask, studs) are hand-drawn
+  mini sprites.
+- Backgrounds are never shaded; patterns are nearest-doubled from a 24-cell
+  design. Export only by nearest-neighbour scaling (the site downloads at 20×,
+  960 px).
 
-## Anchor zones
+## Anchor zones (rows on the 48 grid)
 
-| Zone   | Rows  | What may draw there                    |
-| ------ | ----- | -------------------------------------- |
-| Crown  | 0-3   | Hats, mohawk tips, halo, robot antenna |
-| Scalp  | 3-6   | Hair, hat bodies, bandana              |
-| Brow   | 9     | Brows, eyewear frames                  |
-| Eyes   | 10-11 | Eyes, every eyewear lens               |
-| Ears   | 10-13 | Ears, earrings                         |
-| Cheeks | 11-13 | Face markings: freckles, scars, tattoos |
-| Nose   | 12    | Nose shadow                            |
-| Mouth  | 13-15 | Mouth, pipe, gum, mustache             |
-| Jaw    | 15-19 | Beards, squid tentacles                |
-| Neck   | 19-21 | Neck, chains, bowtie                   |
-| Chest  | 21-23 | Clothes                                |
-| Shoulder | 16-21 (cols 17-22) | Companions; drone and wisp float at the head |
+| Zone     | Rows  | What may draw there                         |
+| -------- | ----- | ------------------------------------------- |
+| Crown    | 0-8   | Hat tops, horns, mohawk, halo, antenna      |
+| Scalp    | 8-15  | Hair, hat bodies, bandana                   |
+| Brow     | 19-21 | Brows, eyewear frames                       |
+| Eyes     | 21-24 | Eyes, every eyewear lens                    |
+| Ears     | 20-27 | Ears, earrings                              |
+| Cheeks   | 24-28 | Face markings: freckles, scars, tattoos     |
+| Nose     | 25-27 | Nose shadow                                 |
+| Mouth    | 28-32 | Mouth, pipe, gum, mustache                  |
+| Jaw      | 30-37 | Beards, squid tentacles                     |
+| Neck     | 34-39 | Chains, bowtie, scarf, lei                  |
+| Chest    | 38-47 | Clothes                                     |
+| Shoulder | 29-41 | Companions (cols 34-46); drone and wisp float at the head |
 
 ## Layer order (bottom to top)
 
@@ -100,6 +105,8 @@ node scripts/punks-generate.mjs --supply 5000 --seed 7
 
 ## Adding a trait
 
-Add an entry to the right table in `punks/sprites.mjs` with a weight, an
-optional palette and rows drawn only inside that trait's zone. Regenerate, then
-check it on the Builder page with the 24×24 grid on.
+Add an entry to the right table in `punks/sprites.mjs` with a weight and a
+`draw` that builds a mask from the template shapes (`SKULL`, `HEAD`, `EARS`,
+`JAW`, `NECK`, `SHIRT`) or the measured points, then `paint`s it with a ramp.
+Regenerate, render the boards (`node scripts/punks-board.mjs`) and check it on
+the Builder page with the pixel grid on.

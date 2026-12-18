@@ -7,7 +7,7 @@ with a switcher bar to flip between them:
 
 | Path        | Site                                         |
 | ----------- | -------------------------------------------- |
-| `/punks/`   | Xahau Punks, 24×24 PFP collection (draft)    |
+| `/punks/`   | Xahau Punks, 48×48 PFP collection (draft)    |
 | `/atelier/` | Atelier, one-of-one paintings                |
 | `/pixels/`  | Pocket Pixels builder (parked)               |
 

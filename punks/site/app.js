@@ -201,13 +201,13 @@ function pageSpec() {
   stage.append(o);
   const sw = (obj) => el("div", { class: "swatches" }, Object.entries(obj).map(([k, v]) => el("span", {}, el("i", { style: `background:${v}` }), k)));
   app.replaceChildren(wrap(el("section", { class: "spec" },
-    el("div", {}, stage, el("p", { class: "prose", style: "margin-top:12px" }, "The base template with its anchor zones. Traits are authored on a 24-cell grid and drawn only inside their zone, which is what keeps 10,000 combinations consistent.")),
+    el("div", {}, stage, el("p", { class: "prose", style: "margin-top:12px" }, "The base template with its anchor zones. Every trait is painted against this template's measured skull, eyes, lobe and neck, and drawn only inside its zone, which is what keeps 10,000 combinations consistent.")),
     el("div", { style: "display:grid;gap:28px" },
       el("div", {}, el("p", { class: "eyebrow" }, "Spec"), el("h2", { style: "font-size:2rem;margin-top:6px" }, "One template")),
       el("div", {}, el("h2", { class: "sub" }, "Anchor zones"), el("ul", { class: "legend" }, ZONES.map(([k, d, col]) => { const [a, b] = ANCHORS[k]; return el("li", {}, el("i", { style: `background:${col}` }), el("span", {}, el("strong", {}, k[0].toUpperCase() + k.slice(1)), ` · ${d}`), el("span", { class: "rows" }, a === b ? `row ${a}` : `rows ${a}-${b}`)); }))),
       el("div", {}, el("h2", { class: "sub" }, "Layer order"), el("ol", { class: "layers" }, LAYER_ORDER.map((l) => el("li", {}, l)))),
       el("div", { class: "prose" }, el("h2", { class: "sub" }, "Rules"),
-        el("p", {}, el("strong", {}, "Canvas. "), "Authored on a 24×24 grid, rendered at 48×48. The composite is doubled with Scale2x, which rounds diagonals the way a pixel artist would, then given face detail at the new resolution (eye glints, lifted brows, shaped lips, inner ears) and lit from the top-left. Backgrounds stay crisp and are never rounded. Exports use nearest-neighbour scaling only."),
+        el("p", {}, el("strong", {}, "Canvas. "), "48×48, native. One hand-finished template with an eight-tone skin ramp; types are colour-ramp swaps of it plus painted features. Traits are masks cut from the template's own shapes, outlined and shaded with three-tone ramps lit from the top-left, so hats and hair grow out of the real skull and nothing floats. Exports use nearest-neighbour scaling only."),
         el("p", {}, el("strong", {}, "Types. "), "Human 79%, Drowned 8%, Skull 4.5%, Robot 3%, Oni 2.2%, Ghost 1.5%, Gilded 0.8%, Squid 0.5%. Robots, squids and gilded statues wear hats but never hair; squids have no mouth or ears; ghosts only stick their tongue out; only humans, the drowned and oni grow beards; face markings are for living skin and ghosts."),
         el("p", {}, el("strong", {}, "One per slot. "), "A punk has at most one head, eyewear, face marking, mouth item, beard, earring, neck item and companion. Hair colour is shared by hair and beard."),
         el("p", {}, el("strong", {}, "Companions. "), "About one punk in ten carries a companion on the right shoulder or floating at the head: a parrot, a crab, a drone, a ghost wisp or a tiny squid.")),
