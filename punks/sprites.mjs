@@ -356,7 +356,6 @@ const EARRINGS = {
   "Diamond Stud": { w: 0.4, draw: () => merge(gem(27, 12.5, 2.5, 2.5), sparkle(24, 11)) },
   "Gold Hoop": { w: 10, draw: () => solid(D(ell(28.5, 12.5, 2.4, 2), ell(28.5, 12.5, 1.2, 0.9)), "#f2c230") },
   Pearl: { w: 6, draw: () => sprite([".y", "ww", "wW"], 26, 12, { y: "#d4a62a", w: "#f6f2ea", W: "#c9c4b8" }) },
-  "XAH Coin": { w: 3, draw: () => merge(sprite([".y"], 26, 12, { y: "#d4a62a" }), paint(ell(29, 12.5, 2, 2), ramp("#f2c230", "#7a5716")), solid(box(29, 12, 29, 13), "#7a5716")) },
   Feather: { w: 3, draw: () => merge(sprite(["y"], 27, 13, { y: "#d4a62a" }), paint(poly([[12.5, 28], [14.5, 31], [13.5, 37], [11.5, 34]]), ramp("#e0704a", "#7a3a20")), solid(line([[13, 28.5], [12.5, 36]], 1), "#7a3a20")) },
   "Hook Earring": { w: 5, draw: () => sprite(HOOK, 26, 9, { S: "#e8edf2", s: "#9aa3ad" }) },
   "Diamond Hook": { w: 0.3, draw: () => merge(sprite(HOOK, 26, 9, { S: "#ffffff", s: "#7fc8ff" }), gem(30, 13, 1.5, 1.5), sparkle(29, 8)) },
