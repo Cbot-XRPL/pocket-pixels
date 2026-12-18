@@ -60,11 +60,12 @@ face, facial hair, mouth, ear, eyes, head, companion.
 | Ghost   | 1.5%  | Translucent, hollow eyes; mouth None or Tongue Out          |
 | Gilded  | 0.8%  | Solid gold statue with highlights; hats only                |
 | Squid   | 0.5%  | Mantle and tentacles; hats only, no mouth, no ears          |
+| Alien   | 0.25% | Lavender, earless, big almond eyes, forehead glow; hats only, lasers only |
 | Diamond | 0.12% | Cut-crystal skin with facets and sparkles; hats only        |
 
 One item per slot. Hair colour is shared by hair and beard.
 
-## Trait catalogue (144 values)
+## Trait catalogue (145 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Sakura Drift, Snowfall, Diamond Dust.

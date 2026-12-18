@@ -179,6 +179,7 @@ const TYPES = {
   Oni: { skin: () => skinRamp("#d4553f"), white: "#f6d860", pupil: "#3a0d08" },
   Ghost: { skin: () => skinRamp("#dfe8f6").map((c) => al(c, 0.8)), out: "#7c8fb0", white: "#26304a", pupil: "#26304a", glint: "#26304a" },
   Gilded: { skin: () => ["#5a3f10", "#7a5716", "#9a6f1c", "#b8892a", "#cf9f30", "#dfb23a", "#e8be45", "#fff1b8"], white: "#fff1b8", pupil: "#5a3f10" },
+  Alien: { skin: () => skinRamp("#b6a8ee"), out: "#1a1430" },
   Diamond: { skin: () => ["#1f4f86", "#3a78b8", "#5e9bd6", "#7fb8ea", "#9fd0f5", "#b5ddf9", "#c6e6fc", "#ffffff"], out: "#0e1d36", white: "#ffffff", pupil: "#1b4f8a", glint: "#ffffff" },
   Skull: { skin: () => ["#6d665a", "#8c8574", "#a89f8b", "#c4bba5", "#d6cdb6", "#e3dbc6", "#e8e1cd", "#f7f2e4"] },
   Robot: { skin: () => ["#3f454c", "#555c64", "#6b737c", "#808892", "#959ea8", "#a7b0ba", "#b4bdc6", "#e1e7ec"] },
@@ -201,6 +202,16 @@ function typeExtras(p, sk, bgAt) {
     L.push(paint(D(ell(30.5, 23.5, 1.6, 1.6), BODY.length ? MK(() => false) : null), ramp("#26304a", "#26304a"), { outline: false, flat: true }));
   }
   if (t === "Gilded") L.push(sprite([".w.", "wWw", ".w."], 11, 18, { w: "#fff7d6", W: "#ffffff" }), sprite(["w"], 15, 29, { w: "#fff7d6" }));
+  if (t === "Alien") {
+    // no ears, a taller smooth dome, big glossy almond eyes slanting up and out, slit nostrils,
+    // a thin mouth and one glowing spot on the forehead
+    L.push(solid(EARS, "BG"), solid(MK((r, c) => r >= 20 && r <= 26 && (c === 14 || c === 33)), "#1a1430"));
+    const eye = poly([[14.5, 19.5], [16.5, 18], [20, 18.5], [22.5, 21], [22.5, 23.5], [20, 25], [17, 24], [15, 22]]);
+    L.push(paint(U(eye, flipX(eye)), { o: "#07060d", d: "#0d0b18", m: "#151229", l: "#2b2552", h: "#3d3670" }));
+    L.push(sprite(["ww", "w."], 19, 17, { w: "#ffffff" }), sprite(["ww", "w."], 19, 26, { w: "#ffffff" }), sprite(["w"], 23, 21, { w: "#8f86c8" }), sprite(["w"], 23, 30, { w: "#8f86c8" }));
+    L.push(solid(I(SKULL, box(25, 21, 32, 26)), sk[6]), solid(U(box(27, 22, 27, 22), box(27, 25, 27, 25)), sk[1]), solid(box(30, 21, 30, 26), sk[1]), solid(U(box(30, 21, 30, 21), box(30, 26, 30, 26)), sk[3]));
+    L.push(sprite([".g.", "gGg", ".g."], 12, 22, { g: "#8ff7c8aa", G: "#e6fff4" }));
+  }
   if (t === "Diamond") {
     // cut facets across the skin: a diamond lattice of lighter and darker planes with bright seams
     const F = new Map();
@@ -401,7 +412,7 @@ const COMPANIONS = {
 // ---------------- weights, labels, rules ----------------
 const W = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.w]));
 export const TRAITS = {
-  type: { Human: 7900, Drowned: 800, Skull: 450, Robot: 300, Oni: 220, Ghost: 150, Gilded: 80, Squid: 50, Diamond: 12 },
+  type: { Human: 7900, Drowned: 800, Skull: 450, Robot: 300, Oni: 220, Ghost: 150, Gilded: 80, Squid: 50, Alien: 25, Diamond: 12 },
   skin: { Porcelain: 20, Honey: 22, Tan: 22, Umber: 19, Ebony: 17 },
   background: { "Ledger Blue": 30, "Hook Teal": 20, Slate: 20, Plum: 12, Sand: 10, Coral: 6, Gold: 1.5, Void: 0.5, Starfield: 2, Sunset: 2, "Ledger Grid": 1.5, "Sakura Drift": 1.5, Snowfall: 1.5, "Diamond Dust": 0.15 },
   head: W(HEADS), hair: { Black: 30, Brown: 28, Blonde: 16, Ginger: 10, White: 6, Pink: 5, Lime: 5 },
@@ -415,11 +426,13 @@ export const accessories = (p) => ["head", "eyes", "face", "mouth", "beard", "ea
 export function allowed(p, key) {
   const all = Object.keys(TRAITS[key]);
   if (key === "skin") return p.type === "Human" ? all : [];
-  if (key === "head") return ["Robot", "Squid", "Gilded", "Diamond"].includes(p.type) ? all.filter((v) => !HAIR_HEADS.has(v)) : all;
+  if (key === "head") return ["Robot", "Squid", "Gilded", "Diamond", "Alien"].includes(p.type) ? all.filter((v) => !HAIR_HEADS.has(v)) : all;
+  if (key === "mouth" && p.type === "Alien") return ["None", "Bubble Gum", "Pipe", "Lollipop", "Diamond Grill"].filter((v) => all.includes(v));
   if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None", "Tongue Out"] : p.type === "Skull" ? ["None", "Pipe", "Rose"] : all;
+  if (key === "eyes" && p.type === "Alien") return ["None", "Laser Eyes", "Gold Lasers"].filter((v) => all.includes(v));
   if (key === "beard") return ["Human", "Drowned", "Oni"].includes(p.type) ? all : ["None"];
   if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(p.type) ? all : ["None"];
-  if (key === "ear") return ["Squid", "Skull"].includes(p.type) ? ["None"] : all;
+  if (key === "ear") return ["Squid", "Skull", "Alien"].includes(p.type) ? ["None"] : all;
   if (key === "hair") return HAIR_HEADS.has(p.head) || (p.beard && p.beard !== "None" && p.beard !== "Stubble") ? all : [];
   return all;
 }
