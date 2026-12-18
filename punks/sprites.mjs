@@ -315,7 +315,7 @@ const FACES = {
   "War Paint": { w: 4, draw: () => solid(U(box(25, 15, 25, 19), box(27, 15, 27, 19), box(25, 28, 25, 32), box(27, 28, 27, 32)), "#c8332e") },
   Scar: { w: 5, draw: () => solid(line([[16.5, 17], [21.5, 27]], 1), "#9b3a3ad0") },
   Teardrop: { w: 3, draw: () => sprite([".t.", "ttt", ".t."], 25, 27, { t: "#1f2a44" }) },
-  "Hook Tattoo": { w: 2, draw: () => solid(line([[31, 23.5], [31, 27.5], [29.5, 29], [28, 27.5]], 1), "#1c5a8a") },
+  "Hook Tattoo": { w: 2, draw: () => sprite(["..oo.", ".o..o", "..oo.", "...o.", "o..o.", "oo.o.", ".oo.."], 24, 28, { o: "#132f5ce0" }) },
   Plaster: { w: 4, draw: () => merge(paint(box(25, 28, 27, 32), ramp("#f1e6d4", "#b9a88f"), { outline: false }), solid(U(box(26, 29, 26, 31), box(25, 30, 27, 30)), "#c9564b")) },
 };
 const MOUTHS = {
@@ -339,6 +339,8 @@ const BEARDS = {
   Goatee: { w: 10, draw: (hr) => paint(U(box(31, 21, 34, 26), box(35, 22, 35, 25)), hr, { tex: strands }) },
   "Full Beard": { w: 8, draw: (hr) => paint(D(U(I(dil(JAW, 1), box(26, 0, 38, N)), box(28, 19, 29, 28)), box(30, 21, 31, 26)), hr, { tex: strands }) },
 };
+// fish hook hanging from the left lobe: eye at the top, shank, J-curve, barbed point
+const HOOK = ["...SS.", "..S..s", "...Ss.", "....S.", "SS..S.", "S...S.", "Ss..s.", ".sSSs."];
 const EARRINGS = {
   None: { w: 70 },
   "Gold Stud": { w: 14, draw: () => sprite(["yY", "Yy"], 26, 12, { y: "#f2c230", Y: "#a8790f" }) },
@@ -347,6 +349,8 @@ const EARRINGS = {
   Pearl: { w: 6, draw: () => sprite([".y", "ww", "wW"], 26, 12, { y: "#d4a62a", w: "#f6f2ea", W: "#c9c4b8" }) },
   "XAH Coin": { w: 3, draw: () => merge(sprite([".y"], 26, 12, { y: "#d4a62a" }), paint(ell(29, 12.5, 2, 2), ramp("#f2c230", "#7a5716")), solid(box(29, 12, 29, 13), "#7a5716")) },
   Feather: { w: 3, draw: () => merge(sprite(["y"], 27, 13, { y: "#d4a62a" }), paint(poly([[12.5, 28], [14.5, 31], [13.5, 37], [11.5, 34]]), ramp("#e0704a", "#7a3a20")), solid(line([[13, 28.5], [12.5, 36]], 1), "#7a3a20")) },
+  "Hook Earring": { w: 5, draw: () => sprite(HOOK, 26, 9, { S: "#e8edf2", s: "#9aa3ad" }) },
+  "Diamond Hook": { w: 0.3, draw: () => merge(sprite(HOOK, 26, 9, { S: "#ffffff", s: "#7fc8ff" }), gem(30, 13, 1.5, 1.5), sparkle(29, 8)) },
   "Ear Cuff": { w: 4, draw: () => solid(U(box(20, 12, 20, 13), box(21, 12, 22, 12)), "#d7dde3") },
 };
 const chain = (col, dk) => solid(MK((r, c) => { const t = (c - CX) / 7.5; const y = 37 + 3 * (1 - t * t); return Math.abs(t) <= 1.05 && Math.abs(r - y) < 0.7; }), col);

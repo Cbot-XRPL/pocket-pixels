@@ -64,7 +64,7 @@ face, facial hair, mouth, ear, eyes, head, companion.
 
 One item per slot. Hair colour is shared by hair and beard.
 
-## Trait catalogue (143 values)
+## Trait catalogue (145 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Sakura Drift, Snowfall, Diamond Dust.
@@ -79,8 +79,8 @@ One item per slot. Hair colour is shared by hair and beard.
   Plaster.
 - **Mouth (11):** Smile, Grin, Pipe, Bubble Gum, Gold Tooth, Fangs, Tongue Out,
   Rose, Lollipop, Diamond Grill.
-- **Facial hair (5), Ear (8):** Gold Stud, Gold Hoop, Pearl, XAH Coin,
-  Feather, Ear Cuff, Diamond Stud.
+- **Facial hair (5), Ear (10):** Gold Stud, Gold Hoop, Pearl, XAH Coin,
+  Feather, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
 - **Neck (9):** Gold and Silver Chain, Bowtie, Scarf, Lei, Hook Pendant,
   Jingle Bell, Iced Chain.
 - **Clothes (16):** five tees, Hoodie, Striped Shirt, Suit, Leather Jacket,
@@ -90,12 +90,12 @@ One item per slot. Hair colour is shared by hair and beard.
 
 **The Diamond tier** is the grail set, each well under 1%: the Diamond
 type (7 in the seed-2026 roll of 10,000), Diamond Crown, Diamond Eyes, Diamond Grill,
-Diamond Stud, Iced Chain and the Diamond Dust background. Gems are cut
+Diamond Stud, Diamond Hook, Iced Chain and the Diamond Dust background. Gems are cut
 four-facet rhombi with a bright cross seam and a sparkle. Gold Lasers are the
 yellow-white sibling of Laser Eyes, at about 1%.
 
-Xahau nods: Hook Teal and Ledger Grid backgrounds, the Hook Tattoo and Hook
-Pendant (Xahau Hooks), the XAH Coin earring and the Node Headset.
+Xahau nods: Hook Teal and Ledger Grid backgrounds, the Hook Tattoo, Hook Earring,
+Diamond Hook and Hook Pendant (Xahau Hooks), the XAH Coin earring and the Node Headset.
 
 ## Review board
 
