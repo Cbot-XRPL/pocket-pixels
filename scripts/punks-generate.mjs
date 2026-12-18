@@ -4,7 +4,7 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { roll, mulberry32, KEYS, accessories } from "../punks/sprites.mjs";
+import { roll, mulberry32, KEYS, accessories, SIZE } from "../punks/sprites.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? Number(process.argv[i + 1]) : d; };
@@ -24,7 +24,7 @@ for (const p of punks) for (const k of [...KEYS, "accessories"]) if (p[k] !== un
 for (const p of punks) p.score = Math.round(RANKED.reduce((s, k) => s + punks.length / (counts[k]?.[p[k]] ?? punks.length), 0));
 [...punks].sort((a, b) => b.score - a.score).forEach((p, i) => (p.rank = i + 1));
 const cols = ["id", ...KEYS, "accessories", "score", "rank"];
-const out = { name: "Xahau Punks", status: "draft", supply: punks.length, seed, size: 24, cols, rows: punks.map((p) => cols.map((c) => p[c] ?? null)), counts };
+const out = { name: "Xahau Punks", status: "draft", supply: punks.length, seed, size: SIZE, cols, rows: punks.map((p) => cols.map((c) => p[c] ?? null)), counts };
 await writeFile(path.join(root, "punks/collection.json"), JSON.stringify(out));
 console.log(`${punks.length} punks (seed ${seed}) -> punks/collection.json`);
 for (const [k, v] of Object.entries(counts.type)) console.log(`  ${k.padEnd(8)} ${v}`);

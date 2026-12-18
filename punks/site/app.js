@@ -1,4 +1,4 @@
-import { SIZE, render, TRAITS, LABELS, KEYS, LAYER_ORDER, ANCHORS, allowed, accessories, roll, BACKGROUND, HAIR } from "./sprites.mjs";
+import { SIZE, GRID, render, TRAITS, LABELS, KEYS, LAYER_ORDER, ANCHORS, allowed, accessories, roll, BACKGROUND, HAIR } from "./sprites.mjs";
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -22,7 +22,7 @@ const SPEC_BASE = { type: "Human", skin: "Honey", background: "Slate", head: "No
 function specimen(k, v) { const p = { ...SPEC_BASE, [k]: v }; if (k === "hair") p.head = "Short Hair"; if (k === "head" || k === "beard") p.hair = "Brown"; if (k === "type" && v !== "Human") delete p.skin; return p; }
 
 function canvas(p, cls = "px") { const c = document.createElement("canvas"); c.width = c.height = SIZE; c.className = cls; c.getContext("2d").putImageData(new ImageData(render(p), SIZE, SIZE), 0, 0); return c; }
-function pngURL(p, scale = 40) { const c = document.createElement("canvas"); c.width = c.height = SIZE * scale; const x = c.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(canvas(p), 0, 0, c.width, c.height); return c.toDataURL("image/png"); }
+function pngURL(p, scale = 20) { const c = document.createElement("canvas"); c.width = c.height = SIZE * scale; const x = c.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(canvas(p), 0, 0, c.width, c.height); return c.toDataURL("image/png"); }
 const keyOf = (p) => KEYS.map((k) => p[k] ?? "-").join("|");
 const byKey = new Map(punks.map((p) => [keyOf(p), p]));
 
@@ -65,7 +65,7 @@ function pageHome() {
       el("div", {},
         el("p", { class: "eyebrow" }, "Pixel punks · native to Xahau"),
         el("h1", {}, "Xahau", el("br"), el("span", {}, "Punks")),
-        el("p", { class: "lede" }, `${N.toLocaleString()} punks drawn on one 24×24 template. Every hat, beard and pair of shades sits on the same anchor rows, so the whole set reads as one family. A few are not quite human: drowned sailors, oni, ghosts, robots, gilded statues and the odd squid.`),
+        el("p", { class: "lede" }, `${N.toLocaleString()} punks drawn on one template and rendered at 48×48. Every hat, beard and pair of shades sits on the same anchor rows, so the whole set reads as one family. A few are not quite human: drowned sailors, oni, ghosts, robots, gilded statues and the odd squid.`),
         el("div", { class: "cta" },
           el("button", { class: "btn lime", type: "button", onclick: () => $("#punks").scrollIntoView({ behavior: "smooth" }) }, "Browse punks"),
           el("a", { class: "btn", href: "builder" }, "Build one"),
@@ -183,7 +183,7 @@ function pageBuilder() {
       el("div", { class: "actions" },
         el("button", { class: "btn lime", type: "button", onclick: () => { p = roll(Math.random); draw(); } }, "Randomise"),
         el("button", { class: "btn", type: "button", onclick: (e) => { const a = el("a", { href: pngURL(p), download: "xahau-punk-draft.png" }); a.click(); } }, "Download PNG"),
-        el("button", { class: "btn", type: "button", "aria-pressed": "false", onclick: (e) => { grid = !grid; e.currentTarget.setAttribute("aria-pressed", String(grid)); e.currentTarget.firstChild.textContent = grid ? "Hide grid" : "Show 24×24 grid"; draw(); } }, "Show 24×24 grid"))),
+        el("button", { class: "btn", type: "button", "aria-pressed": "false", onclick: (e) => { grid = !grid; e.currentTarget.setAttribute("aria-pressed", String(grid)); e.currentTarget.firstChild.textContent = grid ? "Hide grid" : "Show pixel grid"; draw(); } }, "Show pixel grid"))),
     el("div", {}, el("p", { class: "eyebrow" }, "Builder"), el("h2", { style: "font-size:2rem;margin:6px 0 20px" }, "Make a punk"), fields, match))));
   draw();
 }
@@ -194,19 +194,20 @@ function pageSpec() {
   setNav("spec"); document.title = "Spec · Xahau Punks";
   const base = { type: "Human", skin: "Honey", background: "Slate", head: "None", eyes: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee" };
   const stage = el("div", { class: "stage" }, canvas(base));
-  const o = document.createElement("canvas"); o.className = "over"; o.width = o.height = SIZE * 20; const x = o.getContext("2d");
-  for (const [k, , col] of ZONES) { const [a, b] = ANCHORS[k]; x.fillStyle = col + "26"; x.fillRect(0, a * 20, SIZE * 20, (b - a + 1) * 20); x.fillStyle = col; x.fillRect(0, a * 20, 6, (b - a + 1) * 20); }
-  x.strokeStyle = "rgba(255,255,255,.12)"; for (let i = 0; i <= SIZE; i++) { x.beginPath(); x.moveTo(i * 20 + .5, 0); x.lineTo(i * 20 + .5, 480); x.stroke(); x.beginPath(); x.moveTo(0, i * 20 + .5); x.lineTo(480, i * 20 + .5); x.stroke(); }
+  const W = 480, cz = W / GRID, cg = W / SIZE;
+  const o = document.createElement("canvas"); o.className = "over"; o.width = o.height = W; const x = o.getContext("2d");
+  for (const [k, , col] of ZONES) { const [a, b] = ANCHORS[k]; x.fillStyle = col + "26"; x.fillRect(0, a * cz, W, (b - a + 1) * cz); x.fillStyle = col; x.fillRect(0, a * cz, 6, (b - a + 1) * cz); }
+  x.strokeStyle = "rgba(255,255,255,.10)"; for (let i = 0; i <= SIZE; i++) { x.beginPath(); x.moveTo(i * cg + .5, 0); x.lineTo(i * cg + .5, W); x.stroke(); x.beginPath(); x.moveTo(0, i * cg + .5); x.lineTo(W, i * cg + .5); x.stroke(); }
   stage.append(o);
   const sw = (obj) => el("div", { class: "swatches" }, Object.entries(obj).map(([k, v]) => el("span", {}, el("i", { style: `background:${v}` }), k)));
   app.replaceChildren(wrap(el("section", { class: "spec" },
-    el("div", {}, stage, el("p", { class: "prose", style: "margin-top:12px" }, "The base template at 20× with its anchor zones. Every trait is drawn only inside its zone, which is what keeps 10,000 combinations consistent.")),
+    el("div", {}, stage, el("p", { class: "prose", style: "margin-top:12px" }, "The base template with its anchor zones. Traits are authored on a 24-cell grid and drawn only inside their zone, which is what keeps 10,000 combinations consistent.")),
     el("div", { style: "display:grid;gap:28px" },
       el("div", {}, el("p", { class: "eyebrow" }, "Spec"), el("h2", { style: "font-size:2rem;margin-top:6px" }, "One template")),
       el("div", {}, el("h2", { class: "sub" }, "Anchor zones"), el("ul", { class: "legend" }, ZONES.map(([k, d, col]) => { const [a, b] = ANCHORS[k]; return el("li", {}, el("i", { style: `background:${col}` }), el("span", {}, el("strong", {}, k[0].toUpperCase() + k.slice(1)), ` · ${d}`), el("span", { class: "rows" }, a === b ? `row ${a}` : `rows ${a}-${b}`)); }))),
       el("div", {}, el("h2", { class: "sub" }, "Layer order"), el("ol", { class: "layers" }, LAYER_ORDER.map((l) => el("li", {}, l)))),
       el("div", { class: "prose" }, el("h2", { class: "sub" }, "Rules"),
-        el("p", {}, el("strong", {}, "Canvas. "), "24×24 pixels, flat background, one outline colour per type, no anti-aliasing. Exported by nearest-neighbour scaling only."),
+        el("p", {}, el("strong", {}, "Canvas. "), "Authored on a 24×24 grid, rendered at 48×48. The composite is doubled with Scale2x, which rounds diagonals the way a pixel artist would, then given face detail at the new resolution (eye glints, lifted brows, shaped lips, inner ears) and lit from the top-left. Backgrounds stay crisp and are never rounded. Exports use nearest-neighbour scaling only."),
         el("p", {}, el("strong", {}, "Types. "), "Human 79%, Drowned 8%, Skull 4.5%, Robot 3%, Oni 2.2%, Ghost 1.5%, Gilded 0.8%, Squid 0.5%. Robots, squids and gilded statues wear hats but never hair; squids have no mouth or ears; ghosts only stick their tongue out; only humans, the drowned and oni grow beards; face markings are for living skin and ghosts."),
         el("p", {}, el("strong", {}, "One per slot. "), "A punk has at most one head, eyewear, face marking, mouth item, beard, earring, neck item and companion. Hair colour is shared by hair and beard."),
         el("p", {}, el("strong", {}, "Companions. "), "About one punk in ten carries a companion on the right shoulder or floating at the head: a parrot, a crab, a drone, a ghost wisp or a tiny squid.")),

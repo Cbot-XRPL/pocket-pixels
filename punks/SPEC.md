@@ -1,15 +1,23 @@
 # Xahau Punks: template spec
 
-A draft PFP collection. Every punk is drawn on one 24×24 template with fixed
-anchor rows, so any combination of traits lines up. The art lives in code in
+A draft PFP collection. Every punk is authored on one 24×24 grid with fixed
+anchor rows, so any combination of traits lines up, and rendered at 48×48. The art lives in code in
 `punks/sprites.mjs` (shared by the generator and the website), not in image
 files, which keeps every trait pixel-exact and diffable.
 
 ## Canvas
 
-- 24×24 pixels, flat background, no anti-aliasing.
-- One outline colour per type. Export only by nearest-neighbour scaling
-  (the site downloads at 40×, 960 px).
+- Authored on a 24×24 grid, rendered at 48×48 in three steps:
+  1. **Scale2x** doubles the composite and rounds diagonals the way a pixel
+     artist would, so hats, skulls and tentacles lose their stair-steps.
+  2. **Face detail** at 48: eye glints, brows lifted off the eyes, shaped lips,
+     inner ears. Applied only where those base features are still visible.
+  3. **Light from the top-left:** edges against the background or an outline
+     catch light or fall into shade, pixels tucked under a hat or hair get
+     occlusion. Regions thinner than 4 px stay flat so small details stay clean.
+- Backgrounds are never rounded or lit; they are nearest-doubled.
+- No anti-aliasing. Export only by nearest-neighbour scaling (the site
+  downloads at 20×, 960 px). `render(p, { flat: true })` skips the lighting.
 - Rows are authored as run-length segments: `.8 o8 .8` is 8 transparent,
   8 outline, 8 transparent. The loader rejects any row that is not 24 wide.
 

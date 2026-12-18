@@ -1,17 +1,20 @@
-// Xahau Punks sprite system. One 24x24 template; every trait is a layer drawn
-// on fixed anchor rows, so any combination lines up. Shared by the generator
-// (node) and the website (browser). Rows are written as run-length segments:
-// ".8 o8 .8" = 8 transparent, 8 outline, 8 transparent. Every row must be 24.
-export const SIZE = 24;
+// Xahau Punks sprite system. Traits are authored on one 24x24 grid with fixed
+// anchor rows, so any combination lines up, then rendered at 48x48: the
+// composite is doubled with Scale2x (rounds diagonals the way pixel artists
+// would), given face detail at the new resolution, and lit from the top-left.
+// Shared by the generator (node) and the website (browser). Rows are written as
+// run-length segments: ".8 o8 .8" = 8 transparent, 8 outline, 8 transparent.
+export const GRID = 24;
+export const SIZE = GRID * 2;
 
 function parse(spec) {
   let out = "";
   for (const tok of spec.trim().split(/\s+/)) out += tok[0].repeat(tok.length > 1 ? Number(tok.slice(1)) : 1);
-  if (out.length !== SIZE) throw new Error(`row is ${out.length} wide, expected ${SIZE}: "${spec}"`);
+  if (out.length !== GRID) throw new Error(`row is ${out.length} wide, expected ${GRID}: "${spec}"`);
   return out;
 }
 function layer(rows) {
-  const g = Array.from({ length: SIZE }, () => ".".repeat(SIZE));
+  const g = Array.from({ length: GRID }, () => ".".repeat(GRID));
   for (const [key, spec] of Object.entries(rows)) {
     const row = parse(spec);
     for (const part of key.split(",")) {
@@ -275,33 +278,102 @@ export function mulberry32(seed) {
 }
 
 // ---- render: 24x24 RGBA ----
-const shade = (hex, f) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0")).join("");
+const mix = (a, b, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+const shade = (hex, f) => "#" + [1, 3, 5].map((i) => Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f)).toString(16).padStart(2, "0")).join("");
 const rgba = (hex) => { const h = hex.slice(1); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length > 6 ? parseInt(h.slice(6, 8), 16) : 255]; };
-export function render(p, { transparent = false } = {}) {
-  const out = new Uint8ClampedArray(SIZE * SIZE * 4);
+function render24(p, transparent) {
+  const N = GRID, out = new Uint8ClampedArray(N * N * 4), fg = new Uint8Array(N * N);
+  let painting = 0;
   const bg = BACKGROUND[p.background] ?? BACKGROUND.Slate;
-  if (!transparent) { const [r, g, b] = rgba(bg); for (let i = 0; i < SIZE * SIZE; i++) out.set([r, g, b, 255], i * 4); }
+  if (!transparent) { const [r, g, b] = rgba(bg); for (let i = 0; i < N * N; i++) out.set([r, g, b, 255], i * 4); }
   const T = TYPE_ART[p.type] ?? TYPE_ART.Human;
   const hair = HAIR[p.hair] ?? HAIR.Black;
   const typePal = { ...T.pal(p), X: transparent ? "#00000000" : bg, h: hair, J: shade(hair, 0.62) };
   const draw = (art, pal) => {
     if (!art) return;
-    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
       const ch = art[r][c]; if (ch === ".") continue;
       const hex = pal[ch]; if (!hex) continue;
-      const [R, G, B, A] = rgba(hex), i = (r * SIZE + c) * 4;
+      const [R, G, B, A] = rgba(hex), i = (r * N + c) * 4; fg[r * N + c] = painting;
       if (A === 255 || (ch === "X" && transparent)) { out[i] = R; out[i + 1] = G; out[i + 2] = B; out[i + 3] = A; continue; }
       const a = A / 255; out[i] = R * a + out[i] * (1 - a); out[i + 1] = G * a + out[i + 1] * (1 - a); out[i + 2] = B * a + out[i + 2] * (1 - a); out[i + 3] = Math.max(out[i + 3], A);
     }
   };
   const pat = BG_PATTERN[p.background];
   if (pat && !transparent) draw(pat.art, pat.pal);
+  if (p._bgOnly) return { out, fg, typePal, bg };
   const cl = CLOTHES[p.clothes] ?? CLOTHES["Black Tee"];
+  painting = 1;
   draw(BASE, { ...typePal, c: cl.c });
   draw(T.overlay, typePal);
   draw(cl.art, { ...typePal, c: cl.c, ...cl.pal });
   for (const [set, key] of [[NECK, "neck"], [FACE, "face"], [BEARD, "beard"], [MOUTH, "mouth"], [EAR, "ear"], [EYES, "eyes"], [HEAD, "head"], [COMPANION, "companion"]]) {
     const t = set[p[key]]; if (t?.art) draw(t.art, { ...typePal, ...t.pal });
   }
-  return out;
+  return { out, fg, typePal, bg };
+}
+
+// ---- 48x48 pipeline ----
+const FACE_TYPES = new Set(["Human", "Drowned", "Oni", "Gilded"]);
+function scale2x(src, fg, N) {
+  const M = N * 2, dst = new Uint8ClampedArray(M * M * 4), fgd = new Uint8Array(M * M);
+  const key = (r, c) => { const i = (r * N + c) * 4; return (src[i] << 24 | src[i + 1] << 16 | src[i + 2] << 8 | src[i + 3]) >>> 0; };
+  const put = (R, C, sr, sc) => { const si = sr * N + sc, di = R * M + C; dst.set(src.subarray(si * 4, si * 4 + 4), di * 4); fgd[di] = fg[si]; };
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const P = key(r, c);
+    const A = r > 0 ? key(r - 1, c) : P, B = c < N - 1 ? key(r, c + 1) : P, C = c > 0 ? key(r, c - 1) : P, D = r < N - 1 ? key(r + 1, c) : P;
+    const up = [r - 1, c], rt = [r, c + 1], lf = [r, c - 1], dn = [r + 1, c], me = [r, c];
+    put(2 * r, 2 * c, ...(C === A && C !== D && A !== B ? up : me));
+    put(2 * r, 2 * c + 1, ...(A === B && A !== C && B !== D ? rt : me));
+    put(2 * r + 1, 2 * c, ...(D === C && D !== B && C !== A ? lf : me));
+    put(2 * r + 1, 2 * c + 1, ...(B === D && B !== A && D !== C ? dn : me));
+  }
+  return { dst, fgd };
+}
+export function render(p, { transparent = false, flat = false } = {}) {
+  const { out, fg, typePal, bg } = render24(p, transparent);
+  const { dst, fgd } = scale2x(out, fg, GRID);
+  const M = SIZE, at = (r, c) => (r * M + c) * 4;
+  if (!transparent) { // background stays crisp: nearest-neighbour, never rounded
+    const back = render24({ ...p, _bgOnly: true }, false).out;
+    for (let r = 0; r < M; r++) for (let c = 0; c < M; c++) if (!fgd[r * M + c]) { const i = at(r, c), j = ((r >> 1) * GRID + (c >> 1)) * 4; dst[i] = back[j]; dst[i + 1] = back[j + 1]; dst[i + 2] = back[j + 2]; dst[i + 3] = back[j + 3]; }
+  }
+  const same = (i, hex) => { const [R, G, B] = rgba(hex); return dst[i] === R && dst[i + 1] === G && dst[i + 2] === B; };
+  const set = (r, c, hex) => { const i = at(r, c); const [R, G, B] = rgba(hex); dst[i] = R; dst[i + 1] = G; dst[i + 2] = B; };
+  // face detail at 48: only where the base features are still showing
+  if (FACE_TYPES.has(p.type)) {
+    const { s, S, p: pupil, m } = typePal;
+    for (const c of [18, 19, 20, 21, 26, 27, 28, 29]) if (same(at(19, c), S)) set(19, c, s);         // lift brows off the eyes
+    for (const c of [20, 28]) if (same(at(20, c), pupil)) set(20, c, "#ffffff");                  // eye glints
+    for (const c of [21, 29]) if (same(at(21, c), pupil)) set(21, c, shade(pupil.slice(0, 7), 1.9)); // iris
+    if (same(at(29, 20), m)) set(29, 20, s); if (same(at(29, 27), m)) set(29, 27, s);             // shape the lips
+    for (let c = 21; c <= 26; c++) if (same(at(29, c), m)) set(29, c, mix(m, s, 0.45));
+    for (const [r, c] of [[22, 13], [23, 13], [22, 34], [23, 34]]) if (same(at(r, c), s)) set(r, c, S); // inner ears
+  }
+  if (flat) return dst;
+  // light from the top-left. Edges are judged against what is next to them:
+  // background or a dark outline counts as an edge, a lighter different colour
+  // above means the pixel is tucked under something. Thin features are left
+  // flat so eyes, teeth and trims stay clean.
+  const res = new Uint8ClampedArray(dst);
+  const lumAt = (j) => (0.2126 * dst[j] + 0.7152 * dst[j + 1] + 0.0722 * dst[j + 2]) / 255;
+  for (let r = 0; r < M; r++) for (let c = 0; c < M; c++) {
+    const i = at(r, c); if (!fgd[r * M + c]) continue;
+    const R = dst[i], G = dst[i + 1], B = dst[i + 2], L = lumAt(i);
+    if (L < 0.14 || L > 0.93) continue;
+    const eq = (rr, cc) => { const j = at(rr, cc); return dst[j] === R && dst[j + 1] === G && dst[j + 2] === B; };
+    const kind = (rr, cc) => { if (rr < 0 || cc < 0 || rr >= M || cc >= M || !fgd[rr * M + cc]) return "edge"; if (eq(rr, cc)) return "same"; return lumAt(at(rr, cc)) < 0.2 ? "edge" : "other"; };
+    let vr = 1, hr = 1;
+    for (let k = r - 1; k >= 0 && eq(k, c); k--) vr++; for (let k = r + 1; k < M && eq(k, c); k++) vr++;
+    for (let k = c - 1; k >= 0 && eq(r, k); k--) hr++; for (let k = c + 1; k < M && eq(r, k); k++) hr++;
+    const up = vr >= 4 ? kind(r - 1, c) : "same", dn = vr >= 4 ? kind(r + 1, c) : "same";
+    const lf = hr >= 4 ? kind(r, c - 1) : "same", rt = hr >= 4 ? kind(r, c + 1) : "same";
+    let f = 0;
+    if (up === "edge" || lf === "edge") f = 0.13;
+    else if (up === "other") f = -0.12;
+    if ((dn === "edge" || rt === "edge") && f <= 0) f = -0.15;
+    if (!f) continue;
+    for (const k of [0, 1, 2]) res[i + k] = f > 0 ? dst[i + k] + (255 - dst[i + k]) * f : dst[i + k] * (1 + f);
+  }
+  return res;
 }
