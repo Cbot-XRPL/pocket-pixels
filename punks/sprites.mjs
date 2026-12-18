@@ -301,7 +301,7 @@ const EYEWEAR = {
   "Gold Lasers": { w: 1, draw: () => merge(solid(U(box(20, 21, 25, 47), box(20, 29, 25, 47)), "#ffd84a55"), solid(U(box(21, 20, 24, 47), box(21, 28, 24, 47)), "#ffc233"), solid(U(box(22, 20, 23, 47)), "#fffbe6"), solid(U(ell(22.5, 19.5, 3, 3), ell(22.5, 27.5, 3, 3)), "#fff3a6"), solid(U(box(21, 18, 24, 21), box(21, 26, 24, 29)), "#ffffff"), sparkle(22, 19, true), sparkle(22, 27, true)) },
   "Diamond Eyes": { w: 0.25, draw: () => merge(gem(22, 19.5, 4, 3.5), gem(22, 27.5, 4, 3.5), sparkle(18, 32, true)) },
   "Deal Shades": { w: 4, draw: () => merge(solid(U(box(20, 14, 21, 33), box(22, 15, 24, 22), box(22, 25, 24, 32), box(25, 16, 25, 21), box(25, 26, 25, 31)), "#0d0d10"), solid(U(box(22, 16, 22, 17), box(23, 18, 23, 18), box(22, 26, 22, 27), box(23, 28, 23, 28)), "#f4f4f4")) },
-  "Heart Eyes": { w: 2, draw: () => { const h = (cy, cx) => U(ell(cy - 1, cx - 1.3, 1.5, 1.5), ell(cy - 1, cx + 1.3, 1.5, 1.5), poly([[cx - 2.8, cy - 0.8], [cx + 2.8, cy - 0.8], [cx, cy + 2.6]])); return paint(U(h(22.5, 19.5), h(22.5, 27.5)), ramp("#ff4f7b", "#8a1530")); } },
+  "Heart Eyes": { w: 2, draw: (sk) => { const H = [".oo...oo.", "oLLo.oMMo", "oLHMoMMMo", "oLMMMMMDo", "oMMMMMMDo", ".oMMMMDo.", "..oMMDo..", "...oDo...", "....o...."]; const pal = { o: "#4a3208", L: "#ffe27a", H: "#fff8d8", M: "#f2c230", D: "#b8861a" }; return merge(solid(MK((r, c) => "pgw".includes(BASE[r][c])), sk[5]), sprite(H, 18, 15, pal), sprite(H, 18, 24, pal)); } },
   "Steampunk Goggles": { w: 2, draw: () => merge(paint(box(21, 12, 23, 35), ramp("#5a4022")), paint(U(ell(22.5, 19.5, 3.6, 3.6), ell(22.5, 27.5, 3.6, 3.6)), ramp("#b08a3e", "#4a3410")), paint(U(ell(22.5, 19.5, 2.2, 2.2), ell(22.5, 27.5, 2.2, 2.2)), { o: "#2d6b4f", d: "#3d8f6a", m: "#7fd6a5", l: "#c8f5dc", h: "#ffffff" }, { outline: false })) },
   "Ski Goggles": { w: 2, draw: () => merge(paint(box(19, 12, 25, 35), ramp("#16181d")), paint(box(20, 14, 24, 33), { o: "#16181d", d: "#b94fd6", m: "#ff7a45", l: "#ffb36b", h: "#fff0c0" }, { outline: false, tex: (r, c, col) => (r >= 23 ? "#b94fd6" : r === 22 ? "#e2607a" : col) })) },
   "Cyber Monocle": { w: 1.5, draw: () => merge(paint(ell(22.5, 27.5, 3.4, 3.8), ramp("#2a2e35")), paint(ell(22.5, 27.5, 1.8, 2), { o: "#5a0a14", d: "#a01224", m: "#ff2f45", l: "#ff8a96", h: "#ffffff" }, { outline: false }), solid(line([[31, 23], [34, 22]], 1), "#2a2e35")) },
@@ -438,7 +438,7 @@ export function render(p, { transparent = false } = {}) {
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const ch = BASE[r][c]; if (ch !== ".") put(r * N + c, basePal[ch]); }
   const layers = [...typeExtras(p, sk)];
   const hr = ramp(HAIR[p.hair] ?? HAIR.Brown, mul(HAIR[p.hair] ?? HAIR.Brown, 0.32));
-  for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes"], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
+  for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", sk], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]]; if (t?.draw) layers.push(t.draw(arg ?? hr));
   }
   for (const L of layers) for (const [i, col] of L) put(i, col);
