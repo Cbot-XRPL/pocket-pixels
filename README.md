@@ -1,5 +1,19 @@
 # Pocket Pixels
 
+## Studio
+
+`npm run dev` starts one server on port 4610 that hosts every site build,
+with a switcher bar to flip between them:
+
+| Path        | Site                                         |
+| ----------- | -------------------------------------------- |
+| `/punks/`   | Xahau Punks, 24×24 PFP collection (draft)    |
+| `/atelier/` | Atelier, one-of-one paintings                |
+| `/pixels/`  | Pocket Pixels builder (parked)               |
+
+See `punks/SPEC.md` for the punk template and `punks/RESEARCH.md` for the
+lineage notes.
+
 A pixel-art NFT collection built from layered PNG traits. Each token is a
 background pane with a character composited on top.
 

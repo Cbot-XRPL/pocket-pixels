@@ -14,30 +14,33 @@ const dots = (pal) => el("span", { class: "dots", "aria-hidden": "true" }, (SWAT
 const pct = (x) => `${(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`;
 const roman = (n) => { const m = [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]; let s = ""; for (const [v, r] of m) while (n >= v) { s += r; n -= v; } return s; };
 const no = (n) => `No. ${String(n).padStart(3, "0")}`;
-const src = (t) => `/${t.image}?v=${Math.round(t.painted ?? 0)}`;
+const src = (t) => `${t.image}?v=${Math.round(t.painted ?? 0)}`;
 const splitTitle = (t) => { const m = t.name.match(/^(.*?), after ([^,]+)(?:, (.*))?$/); return m ? { title: m[1], after: `after ${m[2]}`, rest: m[3] } : { title: t.name }; };
 
-const [coll, T] = await Promise.all([fetch("/api/collection").then((r) => r.json()), fetch("/api/traits").then((r) => r.json())]);
+const [coll, T] = await Promise.all([fetch("api/collection").then((r) => r.json()), fetch("api/traits").then((r) => r.json())]);
 const app = $("#app");
 const tokens = coll.tokens;
 const byToken = new Map(tokens.map((t) => [t.token, t]));
 const ORDER = T.order.filter((k) => coll.traits[k]);
 
 // ---- routing ----
-function go(path) { history.pushState({}, "", path); render(); window.scrollTo(0, 0); }
+const BASE = window.__BASE || "/";
+const rel = () => (location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname.replace(/^\/+/, "")).replace(/\/+$/, "");
+function go(path) { history.pushState({}, "", BASE + (path === "./" ? "" : path)); render(); window.scrollTo(0, 0); }
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[href]"); if (!a) return;
   const href = a.getAttribute("href");
-  if (href.startsWith("/") && !href.startsWith("/gallery") && !href.startsWith("/assets") && !a.hasAttribute("download")) { e.preventDefault(); go(href); }
+  if (/^(https?:|\/|\.\.\/|#|mailto:)/.test(href) || href.startsWith("gallery/") || href.startsWith("assets/") || a.hasAttribute("download") || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); go(href);
 });
 window.addEventListener("popstate", render);
 function setNav(key) { for (const a of document.querySelectorAll("[data-nav]")) a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
 function render() {
   clearInterval(window.__wall);
-  const path = location.pathname.replace(/\/+$/, "") || "/";
-  if (path === "/rarity") return renderRarity();
-  if (path === "/about") return renderAbout();
-  const m = path.match(/^\/(?:work|piece)\/(\d+)$/);
+  const path = rel();
+  if (path === "rarity") return renderRarity();
+  if (path === "about") return renderAbout();
+  const m = path.match(/^(?:work|piece)\/(\d+)$/);
   if (m) return renderWork(Number(m[1]));
   renderGallery();
 }
@@ -72,7 +75,7 @@ function renderGallery() {
           el("div", { class: "wall-dots", "aria-hidden": "true" }, featured.map((_, i) => el("i", { class: i === 0 ? "on" : "" }))),
           el("div", { class: "wall-cap" },
             el("div", {}, el("div", { class: "t", id: "wall-title" }, featured[0]?.name ?? ""), el("div", { class: "s", id: "wall-sub" }, featured[0] ? `${no(featured[0].token)} · ${featured[0].traits.manner}` : "")),
-            el("a", { href: `/work/${featured[0]?.token}`, id: "wall-link" }, "View work")))),
+            el("a", { href: `work/${featured[0]?.token}`, id: "wall-link" }, "View work")))),
       el("div", { class: "toolbar" },
         el("span", { class: "count" }, `${list.length} of ${coll.count} works`),
         el("div", { class: "controls" },
@@ -88,11 +91,11 @@ function renderGallery() {
   let i = 0; const imgs = [...document.querySelectorAll("#wall img")], ds = [...document.querySelectorAll(".wall-dots i")];
   if (imgs.length > 1) window.__wall = setInterval(() => {
     imgs[i].classList.remove("on"); ds[i].classList.remove("on"); i = (i + 1) % imgs.length; imgs[i].classList.add("on"); ds[i].classList.add("on");
-    const t = byToken.get(Number(imgs[i].dataset.token)); $("#wall-title").textContent = t.name; $("#wall-sub").textContent = `${no(t.token)} · ${t.traits.manner}`; $("#wall-link").href = `/work/${t.token}`;
+    const t = byToken.get(Number(imgs[i].dataset.token)); $("#wall-title").textContent = t.name; $("#wall-sub").textContent = `${no(t.token)} · ${t.traits.manner}`; $("#wall-link").href = `work/${t.token}`;
   }, 6000);
 }
 function card(t) {
-  return el("a", { class: "work", href: `/work/${t.token}` },
+  return el("a", { class: "work", href: `work/${t.token}` },
     el("div", { class: "frame" },
       el("img", { src: src(t), alt: t.name, width: 1024, height: 1024, loading: "lazy" }),
       el("span", { class: `rank${t.rank <= 3 ? " top" : ""}` }, `Rank ${t.rank}`)),
@@ -105,7 +108,7 @@ function card(t) {
 // ---- work ----
 function renderWork(n) {
   const t = byToken.get(n);
-  if (!t) { app.replaceChildren(wrap(el("p", { class: "empty" }, "No such work."), el("p", { style: "text-align:center" }, el("a", { class: "btn", href: "/" }, "Back to the collection")))); return; }
+  if (!t) { app.replaceChildren(wrap(el("p", { class: "empty" }, "No such work."), el("p", { style: "text-align:center" }, el("a", { class: "btn", href: "./" }, "Back to the collection")))); return; }
   setNav("gallery"); document.title = `${t.name} · Atelier`;
   const idx = tokens.findIndex((x) => x.token === n), prev = tokens[idx - 1], next = tokens[idx + 1];
   const tt = splitTitle(t);
@@ -114,7 +117,7 @@ function renderWork(n) {
       el("div", {},
         el("div", { class: "plate", onclick: () => openLightbox(t.token), title: "View full size" }, el("img", { src: src(t), alt: t.name, width: 1024, height: 1024 })),
         el("p", { class: "plate-note" }, "Select the painting to view full size · ", el("span", { class: "kbd" }, "←"), " ", el("span", { class: "kbd" }, "→"), " to move through the collection"),
-        el("div", { class: "strip", "aria-label": "All works" }, tokens.map((x) => el("a", { href: `/work/${x.token}`, "aria-current": x.token === n ? "true" : null, title: x.name }, el("img", { src: src(x), alt: "", loading: "lazy" }))))),
+        el("div", { class: "strip", "aria-label": "All works" }, tokens.map((x) => el("a", { href: `work/${x.token}`, "aria-current": x.token === n ? "true" : null, title: x.name }, el("img", { src: src(x), alt: "", loading: "lazy" }))))),
       el("div", { class: "label" },
         el("div", { class: "no" }, `${no(t.token)} · ${t.traits.format}`),
         el("h1", {}, tt.title + (tt.rest ? `, ${tt.rest}` : "")),
@@ -141,8 +144,8 @@ function renderWork(n) {
             el("p", {}, el("span", { class: "k" }, "The squid"), t.hide ?? "hidden somewhere in the picture"),
             el("p", { class: "recipe" }, el("span", { class: "k" }, "Painted from"), t.prompt))),
         el("div", { class: "pager" },
-          prev ? el("a", { href: `/work/${prev.token}` }, `← ${no(prev.token)}`) : el("span"),
-          next ? el("a", { href: `/work/${next.token}` }, `${no(next.token)} →`) : el("a", { href: "/" }, "Collection"))))));
+          prev ? el("a", { href: `work/${prev.token}` }, `← ${no(prev.token)}`) : el("span"),
+          next ? el("a", { href: `work/${next.token}` }, `${no(next.token)} →`) : el("a", { href: "./" }, "Collection"))))));
 }
 
 // ---- lightbox + keys ----
@@ -156,10 +159,10 @@ $("#lb-next").addEventListener("click", () => stepLightbox(1));
 lb.addEventListener("click", (e) => { if (e.target === lb || e.target.id === "lb-img") closeLightbox(); });
 document.addEventListener("keydown", (e) => {
   if (!lb.hidden) { if (e.key === "Escape") closeLightbox(); if (e.key === "ArrowLeft") stepLightbox(-1); if (e.key === "ArrowRight") stepLightbox(1); return; }
-  const m = location.pathname.match(/^\/(?:work|piece)\/(\d+)/); if (!m) return;
+  const m = rel().match(/^(?:work|piece)\/(\d+)/); if (!m) return;
   const i = tokens.findIndex((x) => x.token === Number(m[1]));
-  if (e.key === "ArrowLeft" && tokens[i - 1]) go(`/work/${tokens[i - 1].token}`);
-  if (e.key === "ArrowRight" && tokens[i + 1]) go(`/work/${tokens[i + 1].token}`);
+  if (e.key === "ArrowLeft" && tokens[i - 1]) go(`work/${tokens[i - 1].token}`);
+  if (e.key === "ArrowRight" && tokens[i + 1]) go(`work/${tokens[i + 1].token}`);
 });
 
 // ---- rarity ----
@@ -173,14 +176,14 @@ function renderRarity() {
         el("thead", {}, el("tr", {}, el("th", {}, "Rank"), el("th", {}, "Work"), el("th", {}, "Rarest trait"), el("th", { class: "r" }, "Score"))),
         el("tbody", {}, [...tokens].sort((a, b) => a.rank - b.rank).map((t) => {
           const rarest = ORDER.filter((k) => t.traits[k]).map((k) => [k, coll.traits[k][t.traits[k]].designed]).sort((a, b) => a[1] - b[1])[0];
-          return el("tr", {}, el("td", { class: "num" }, t.rank), el("td", { class: "wrap" }, el("a", { href: `/work/${t.token}` }, `${no(t.token)} · ${t.name}`)), el("td", {}, `${t.traits[rarest[0]]} (${pct(rarest[1])})`), el("td", { class: "r num" }, Math.round(t.rarity)));
+          return el("tr", {}, el("td", { class: "num" }, t.rank), el("td", { class: "wrap" }, el("a", { href: `work/${t.token}` }, `${no(t.token)} · ${t.name}`)), el("td", {}, `${t.traits[rarest[0]]} (${pct(rarest[1])})`), el("td", { class: "r num" }, Math.round(t.rarity)));
         }))))),
     el("section", { class: "section" }, el("h2", {}, "Every trait"),
       ORDER.map((k) => [el("div", { class: "trait-head" }, el("h3", {}, LABEL[k]), el("span", {}, `${Object.keys(coll.traits[k]).length} values`)),
         el("div", { class: "tbl" }, el("table", {},
           el("thead", {}, el("tr", {}, el("th", {}, "Value"), el("th", { class: "r" }, "Designed"), el("th", {}, ""), el("th", { class: "r" }, "Works"), el("th", { class: "r" }, "Realised"))),
           el("tbody", {}, Object.entries(coll.traits[k]).sort((a, b) => b[1].designed - a[1].designed).map(([v, s]) => el("tr", {},
-            el("td", {}, s.count ? el("a", { href: "/", onclick: () => { filterTrait = k; filterValue = v; } }, v) : el("span", { style: "color:var(--muted)" }, v)),
+            el("td", {}, s.count ? el("a", { href: "./", onclick: () => { filterTrait = k; filterValue = v; } }, v) : el("span", { style: "color:var(--muted)" }, v)),
             el("td", { class: "r num" }, pct(s.designed)),
             el("td", {}, el("span", { class: "bar" }, el("i", { style: `width:${Math.max(1, s.designed * 100)}%` }))),
             el("td", { class: "r num" }, s.count),
