@@ -233,17 +233,20 @@ function typeExtras(p, sk, bgAt) {
     L.push(solid(EARS, "BG"), solid(MK((r, c) => r >= 20 && r <= 26 && (c === 14 || c === 33)), OUT));
     L.push(solid(I(SKULL, box(28, 19, 32, 28)), sk[6]));
     // five tentacles hanging from the jaw: one outlined mass, dark seams between arms, lit left edges
-    const arms = [17.5, 20.5, 23.5, 26.5, 29.5].map((x, i) => { const s2 = i % 2 ? 1 : -1; return line([[x, 29], [x + s2 * 0.7, 34], [x - s2 * 0.5, 39], [x + s2 * 0.9, 43.5]], 3.2); });
+    const arms = [17.5, 20.5, 23.5, 26.5, 29.5].map((x, i) => { const s2 = i % 2 ? 1 : -1; return line([[x, 29], [x + s2 * 0.4, 34], [x - s2 * 0.3, 39], [x + s2 * 0.6, 43.5]], 3.4); });
     const mass = U(...arms), own = (r, c) => arms.findIndex((m) => has(m, r, c));
     const TL = new Map();
+    // close the slivers between the wavy arms so nothing underneath peeks through
+    for (let r = 29; r < N; r++) { const [a, b] = span(mass, r); if (a >= 0) for (let c = a; c <= b; c++) if (!has(mass, r, c)) TL.set(r * N + c, sk[1]); }
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
       if (!has(mass, r, c)) continue;
       const e = !has(mass, r - 1, c) || !has(mass, r + 1, c) || !has(mass, r, c - 1) || !has(mass, r, c + 1);
       const o = own(r, c), seam = has(mass, r, c + 1) && own(r, c + 1) !== o;
       TL.set(r * N + c, e || seam ? OUT : own(r, c - 1) !== o ? sk[7] : own(r, c + 1) !== o || !has(mass, r, c + 2) ? sk[3] : r % 4 === 0 && c % 3 === 0 ? "#f7f2de" : sk[6]);
     }
-    L.push(TL);
-    L.push(paint(ell(30.5, CX, 1.2, 1.6), { o: OUT, d: "#0b1f1e", m: "#0b1f1e", l: "#0b1f1e", h: "#0b1f1e" }, { outline: false }));
+    // tentacles hang over the chest, so they draw above clothes and neck items (see render)
+    L.front = [TL];
+    L.front.push(paint(ell(30.5, CX, 1.2, 1.6), { o: OUT, d: "#0b1f1e", m: "#0b1f1e", l: "#0b1f1e", h: "#0b1f1e" }, { outline: false }));
   }
   return L;
 }
@@ -440,10 +443,11 @@ export function render(p, { transparent = false } = {}) {
   const basePal = { o: T.out ?? OUT, p: T.pupil ?? "#1a120c", w: T.white ?? "#f4efe6", g: T.glint ?? "#ffffff", C: shirt(SHIRT_REF.C), c: shirt(SHIRT_REF.c), k: shirt(SHIRT_REF.k), K: shirt(SHIRT_REF.K) };
   for (let i = 0; i < 8; i++) basePal[String(i + 1)] = sk[i];
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const ch = BASE[r][c]; if (ch !== ".") put(r * N + c, basePal[ch]); }
-  const layers = [...typeExtras(p, sk)];
+  const extras = typeExtras(p, sk), layers = [...extras];
   const hr = ramp(HAIR[p.hair] ?? HAIR.Brown, mul(HAIR[p.hair] ?? HAIR.Brown, 0.32));
   for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", sk], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]]; if (t?.draw) layers.push(t.draw(arg ?? hr));
+    if (key === "neck" && extras.front) layers.push(...extras.front);
   }
   for (const L of layers) for (const [i, col] of L) put(i, col);
   return out;
