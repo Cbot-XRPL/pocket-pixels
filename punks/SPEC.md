@@ -60,32 +60,39 @@ face, facial hair, mouth, ear, eyes, head, companion.
 | Ghost   | 1.5%  | Translucent, hollow eyes; mouth None or Tongue Out          |
 | Gilded  | 0.8%  | Solid gold statue with highlights; hats only                |
 | Squid   | 0.5%  | Mantle and tentacles; hats only, no mouth, no ears          |
+| Diamond | 0.12% | Cut-crystal skin with facets and sparkles; hats only        |
 
 One item per slot. Hair colour is shared by hair and beard.
 
-## Trait catalogue (134 values)
+## Trait catalogue (143 values)
 
-- **Background (13):** eight flats plus five patterned rares: Starfield,
-  Sunset, Ledger Grid, Sakura Drift, Snowfall.
-- **Head (27):** hair (Buzz Cut, Short, Messy, Mohawk, Long, Topknot, Space
+- **Background (14):** eight flats plus six patterned rares: Starfield,
+  Sunset, Ledger Grid, Sakura Drift, Snowfall, Diamond Dust.
+- **Head (28):** hair (Buzz Cut, Short, Messy, Mohawk, Long, Topknot, Space
   Buns, Big Curls) and hats (Bandana, Beanie, Tricorn, Cap, Top Hat, Hood,
   Crown, Halo, Party Hat, Viking Helmet, Wizard Hat, Chef Hat, Node Headset,
-  Squid Buddy, Kitsune Mask, Flower Crown, Bucket Hat, Space Helmet).
-- **Eyes (14):** Specs, Shades, Gold Aviators, 3D Glasses, Eye Patch, Monocle,
+  Squid Buddy, Kitsune Mask, Flower Crown, Bucket Hat, Space Helmet, Diamond Crown).
+- **Eyes (16):** Specs, Shades, Gold Aviators, 3D Glasses, Eye Patch, Monocle,
   VR Visor, Laser Eyes, Deal Shades, Heart Eyes, Steampunk Goggles, Ski
-  Goggles, Cyber Monocle.
+  Goggles, Cyber Monocle, Gold Lasers, Diamond Eyes.
 - **Face (8):** Freckles, Blush, War Paint, Scar, Teardrop, Hook Tattoo,
   Plaster.
-- **Mouth (10):** Smile, Grin, Pipe, Bubble Gum, Gold Tooth, Fangs, Tongue Out,
-  Rose, Lollipop.
-- **Facial hair (5), Ear (7):** Gold Stud, Gold Hoop, Pearl, XAH Coin,
-  Feather, Ear Cuff.
-- **Neck (8):** Gold and Silver Chain, Bowtie, Scarf, Lei, Hook Pendant,
-  Jingle Bell.
+- **Mouth (11):** Smile, Grin, Pipe, Bubble Gum, Gold Tooth, Fangs, Tongue Out,
+  Rose, Lollipop, Diamond Grill.
+- **Facial hair (5), Ear (8):** Gold Stud, Gold Hoop, Pearl, XAH Coin,
+  Feather, Ear Cuff, Diamond Stud.
+- **Neck (9):** Gold and Silver Chain, Bowtie, Scarf, Lei, Hook Pendant,
+  Jingle Bell, Iced Chain.
 - **Clothes (16):** five tees, Hoodie, Striped Shirt, Suit, Leather Jacket,
   Kimono, Ugly Sweater, Captain's Coat, Lab Coat, Turtleneck, Hawaiian Shirt,
   Tracksuit.
 - **Companion (6):** Parrot, Shoulder Squid, Crab, Drone, Ghost Wisp.
+
+**The Diamond tier** is the grail set, each well under 1%: the Diamond
+type (7 in the seed-2026 roll of 10,000), Diamond Crown, Diamond Eyes, Diamond Grill,
+Diamond Stud, Iced Chain and the Diamond Dust background. Gems are cut
+four-facet rhombi with a bright cross seam and a sparkle. Gold Lasers are the
+yellow-white sibling of Laser Eyes, at about 1%.
 
 Xahau nods: Hook Teal and Ledger Grid backgrounds, the Hook Tattoo and Hook
 Pendant (Xahau Hooks), the XAH Coin earring and the Node Headset.
