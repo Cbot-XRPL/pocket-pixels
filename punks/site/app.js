@@ -1,4 +1,4 @@
-import { SIZE, GRID, render, TRAITS, LABELS, KEYS, LAYER_ORDER, ANCHORS, allowed, accessories, roll, BACKGROUND, HAIR } from "./sprites.mjs";
+import { SIZE, GRID, render, TRAITS, LABELS, KEYS, LAYER_ORDER, ANCHORS, allowed, accessories, roll, kindOf, BACKGROUND, HAIR } from "./sprites.mjs";
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -17,9 +17,9 @@ const punks = data.rows.map((row) => { const p = {}; data.cols.forEach((k, i) =>
 const N = punks.length, counts = data.counts;
 const id4 = (n) => `#${String(n).padStart(4, "0")}`;
 const pct = (n) => `${((n / N) * 100).toFixed(n / N < 0.01 ? 2 : 1)}%`;
-const SHOWN = ["type", "gender", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
-const SPEC_BASE = { type: "Human", skin: "Honey", background: "Slate", head: "None", eyes: "None", face: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee", companion: "None" };
-function specimen(k, v) { const p = { ...SPEC_BASE, [k]: v }; if (k === "hair") p.head = "Short Hair"; if (k === "head" || k === "beard") p.hair = "Brown"; if (k === "type" && v !== "Human") delete p.skin; return p; }
+const SHOWN = ["type", "gender", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
+const SPEC_BASE = { type: "Honey", background: "Slate", head: "None", eyes: "None", face: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee", companion: "None" };
+function specimen(k, v) { const p = { ...SPEC_BASE, [k]: v }; if (k === "hair") p.head = "Short Hair"; if (k === "head" || k === "beard") p.hair = "Brown"; return p; }
 
 function canvas(p, cls = "px") { const c = document.createElement("canvas"); c.width = c.height = SIZE; c.className = cls; c.getContext("2d").putImageData(new ImageData(render(p), SIZE, SIZE), 0, 0); return c; }
 function pngURL(p, scale = 20) { const c = document.createElement("canvas"); c.width = c.height = SIZE * scale; const x = c.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(canvas(p), 0, 0, c.width, c.height); return c.toDataURL("image/png"); }
@@ -56,7 +56,7 @@ const state = { q: "", type: "", attr: "", sort: "id", shown: 120 };
 function pageHome() {
   setNav("home"); document.title = "Xahau Punks";
   const rnd = () => punks[Math.floor(Math.random() * N)];
-  const rare = punks.filter((p) => p.type !== "Human");
+  const rare = punks.filter((p) => kindOf(p) !== "Human");
   const wallPunks = [...Array(9)].map((_, i) => (i % 3 === 1 ? rare[Math.floor(Math.random() * rare.length)] : rnd()));
   const marquee = [...Array(36)].map(rnd);
   const values = Object.values(TRAITS).reduce((s, t) => s + Object.keys(t).length, 0);
@@ -75,7 +75,7 @@ function pageHome() {
     wrap(
       el("dl", { class: "stats" },
         el("div", {}, el("dt", {}, "Supply"), el("dd", { class: "num" }, N.toLocaleString())),
-        el("div", {}, el("dt", {}, "Types"), el("dd", {}, Object.keys(TRAITS.type).length)),
+        el("div", {}, el("dt", {}, "Skins"), el("dd", {}, Object.keys(TRAITS.type).length)),
         el("div", {}, el("dt", {}, "Categories"), el("dd", {}, SHOWN.length)),
         el("div", {}, el("dt", {}, "Trait values"), el("dd", {}, values)),
         el("div", {}, el("dt", {}, "Status"), el("dd", {}, "Draft"))),
@@ -83,8 +83,8 @@ function pageHome() {
         el("div", { class: "section-head" }, el("h2", {}, "The punks"), el("p", {}, "Filter by type or any attribute. Select a punk for its traits.")),
         el("div", { class: "toolbar" },
           el("input", { type: "search", placeholder: "Punk #", inputmode: "numeric", "aria-label": "Find punk by number", value: state.q, oninput: (e) => { state.q = e.target.value.replace(/\D/g, ""); state.shown = 120; fill(); } }),
-          el("select", { "aria-label": "Type", onchange: (e) => { state.type = e.target.value; state.shown = 120; fill(); } },
-            el("option", { value: "" }, "All types"), Object.keys(TRAITS.type).map((t) => el("option", { value: t, selected: state.type === t }, `${t} (${counts.type[t] ?? 0})`))),
+          el("select", { "aria-label": "Skin", onchange: (e) => { state.type = e.target.value; state.shown = 120; fill(); } },
+            el("option", { value: "" }, "All skins"), Object.keys(TRAITS.type).map((t) => el("option", { value: t, selected: state.type === t }, `${t} (${counts.type[t] ?? 0})`))),
           el("select", { "aria-label": "Attribute", onchange: (e) => { state.attr = e.target.value; state.shown = 120; fill(); } },
             el("option", { value: "" }, "Any attribute"),
             SHOWN.filter((k) => k !== "type").map((k) => el("optgroup", { label: LABELS[k] }, Object.entries(counts[k] ?? {}).sort((a, b) => b[1] - a[1]).map(([v, n]) => el("option", { value: `${k}::${v}`, selected: state.attr === `${k}::${v}` }, `${v} (${n})`))))),
@@ -146,7 +146,7 @@ function pagePunk(n) {
     el("div", {}, el("div", { class: "big" }, canvas(p)), rarityMeter(p)),
     el("div", {},
       el("header", { class: "punk-head" },
-        el("p", { class: "eyebrow" }, p.type === "Human" ? `${p.skin} human` : p.type),
+        el("p", { class: "eyebrow" }, kindOf(p) === "Human" ? `${p.type} human` : p.type),
         el("h1", {}, `Punk ${id4(n)}`),
         el("div", { class: "sub" }, el("span", {}, "Rarity ", el("strong", { class: "num" }, `${p.rank.toLocaleString()} of ${N.toLocaleString()}`)), el("span", {}, el("strong", {}, p.accessories), " attributes"))),
       el("div", { class: "traits" }, SHOWN.filter((k) => p[k] !== undefined).map((k) => {
@@ -157,7 +157,7 @@ function pagePunk(n) {
       el("div", { class: "actions" },
         el("a", { class: "btn lime", href: pngURL(p), download: `xahau-punk-${String(n).padStart(4, "0")}.png` }, "Download PNG"),
         el("button", { class: "btn", type: "button", onclick: () => { sessionStorage.setItem("punkDraft", JSON.stringify(p)); go("builder"); } }, "Open in builder")),
-      similar.length ? [el("h2", { class: "sub", style: "margin-top:28px" }, `Also ${p.type === "Human" ? "" : p.type + " · "}${p.head}`), el("div", { class: "similar" }, similar.map(tile))] : "",
+      similar.length ? [el("h2", { class: "sub", style: "margin-top:28px" }, `Also ${p.type} · ${p.head}`), el("div", { class: "similar" }, similar.map(tile))] : "",
       el("div", { class: "pager" },
         n > 0 ? el("a", { href: `punk/${n - 1}` }, `← ${id4(n - 1)}`) : el("span"),
         n < N - 1 ? el("a", { href: `punk/${n + 1}` }, `${id4(n + 1)} →`) : el("span"))))));
@@ -183,9 +183,11 @@ function pageBuilder() {
   setNav("builder"); document.title = "Builder · Xahau Punks";
   let p; try { p = JSON.parse(sessionStorage.getItem("punkDraft")); } catch {}
   if (!p) p = roll(Math.random);
+  if (p.type === "Human") p.type = p.skin ?? "Honey"; // drafts saved before skin and type merged
+  delete p.skin;
   const big = el("div", { class: "stage" }), fields = el("div", { class: "fields" }), match = el("div", { class: "match" });
   let grid = false;
-  function sanitize() { for (const k of ["type", "gender", "skin", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, k); if (!ok.length) delete p[k]; else if (!ok.includes(p[k])) p[k] = ok.includes("None") ? "None" : ok[0]; } }
+  function sanitize() { for (const k of ["type", "gender", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, k); if (!ok.length) delete p[k]; else if (!ok.includes(p[k])) p[k] = ok.includes("None") ? "None" : ok[0]; } }
   function draw() {
     sanitize(); sessionStorage.setItem("punkDraft", JSON.stringify(p));
     const c = canvas(p); big.replaceChildren(c);
@@ -212,7 +214,7 @@ function pageBuilder() {
 const ZONES = [["crown", "Hats, horns, mohawk tips, halo, antenna", "#c8ff2e"], ["scalp", "Hair, hat bodies, bandana", "#3df2ff"], ["brow", "Brows, eyewear frames", "#ff9f43"], ["eyes", "Eyes, every eyewear lens", "#ff5fa2"], ["ears", "Ears, earrings", "#a78bfa"], ["cheeks", "Face: freckles, scars, tattoos", "#ffb86b"], ["nose", "Nose shadow", "#f6d860"], ["mouth", "Mouth, pipe, rose, lollipop", "#ff6b5b"], ["jaw", "Beards, tentacles", "#7bd88f"], ["shoulder", "Companions, right shoulder", "#c792ea"], ["neck", "Neck, chains, scarf, lei", "#5aa9ff"], ["chest", "Clothes", "#e9ecef"]];
 function pageSpec() {
   setNav("spec"); document.title = "Spec · Xahau Punks";
-  const base = { type: "Human", skin: "Honey", background: "Slate", head: "None", eyes: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee" };
+  const base = { type: "Honey", background: "Slate", head: "None", eyes: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee" };
   const stage = el("div", { class: "stage" }, canvas(base));
   const W = 480, cz = W / GRID, cg = W / SIZE;
   const o = document.createElement("canvas"); o.className = "over"; o.width = o.height = W; const x = o.getContext("2d");
@@ -228,7 +230,7 @@ function pageSpec() {
       el("div", {}, el("h2", { class: "sub" }, "Layer order"), el("ol", { class: "layers" }, LAYER_ORDER.map((l) => el("li", {}, l)))),
       el("div", { class: "prose" }, el("h2", { class: "sub" }, "Rules"),
         el("p", {}, el("strong", {}, "Canvas. "), "48×48, native. One hand-finished template with an eight-tone skin ramp; types are colour-ramp swaps of it plus painted features. Traits are masks cut from the template's own shapes, outlined and shaded with three-tone ramps lit from the top-left, so hats and hair grow out of the real skull and nothing floats. Exports use nearest-neighbour scaling only."),
-        el("p", {}, el("strong", {}, "Types. "), "Human 79%, Drowned 8%, Skull 4.5%, Robot 3%, Oni 2.2%, Ghost 1.5%, Gilded 0.8%, Squid 0.5%, Alien 0.25%, Diamond 0.12%. Robots, squids, gilded statues, aliens and diamonds wear hats but never hair; aliens have no ears and only wear eyewear that fully covers their eyes; every type has a rare female version (about 3%) with a slimmer jaw, lashes and her own hair styles (Long Hair, Bob, Ponytail), which men never get; females never grow beards, keep their hair under hats, and take every other trait as usual; squids have no mouth or ears; ghosts only stick their tongue out; only humans, the drowned and oni grow beards; face markings are for living skin and ghosts."),
+        el("p", {}, el("strong", {}, "Skins. "), "One trait holds every base skin, so any punk can swap between them: five human tones (Porcelain 15.8%, Honey 17.4%, Tan 17.4%, Umber 15%, Ebony 13.4%), then Drowned 8%, Skull 4.5%, Robot 3%, Oni 2.2%, Ghost 1.5%, Gilded 0.8%, Squid 0.5%, Alien 0.25%, Diamond 0.12%. Robots, squids, gilded statues, aliens and diamonds wear hats but never hair; aliens have no ears and only wear eyewear that fully covers their eyes; every type has a rare female version (about 3%) with a slimmer jaw, lashes and her own hair styles (Long Hair, Bob, Ponytail), which men never get; females never grow beards, keep their hair under hats, and take every other trait as usual; squids have no mouth or ears; ghosts only stick their tongue out; only humans, the drowned and oni grow beards; face markings are for living skin and ghosts."),
         el("p", {}, el("strong", {}, "One per slot. "), "A punk has at most one head, eyewear, face marking, mouth item, beard, earring, neck item and companion. Hair colour is shared by hair and beard."),
         el("p", {}, el("strong", {}, "Companions. "), "About one punk in ten carries a companion on the right shoulder or floating at the head: a parrot, a crab, a drone, a ghost wisp or a tiny squid.")),
       el("div", {}, el("h2", { class: "sub" }, "Backgrounds"), sw(BACKGROUND)),

@@ -48,11 +48,16 @@ diffable.
 background and its pattern, type (base + type overlay), clothes, neck,
 face, facial hair, mouth, ear, eyes, head, companion.
 
-## Types and rules
+## Skins and rules
 
-| Type    | Share | Look and rules                                              |
+Skin is **one trait** with 14 values: the five human tones and every other
+base sit side by side, so a punk can swap between any of them (Honey to
+Skull to Alien) in a single pick. In data the key is `type`; `kindOf()` in
+`punks/sprites.mjs` folds the human tones into "Human" for the rules.
+
+| Skin    | Share | Look and rules                                              |
 | ------- | ----- | ----------------------------------------------------------- |
-| Human   | 79%   | Five skin tones; everything allowed                         |
+| Human tones | 79% | Porcelain 15.8%, Honey 17.4%, Tan 17.4%, Umber 15%, Ebony 13.4%; everything allowed |
 | Drowned | 8%    | Sea-green skin, barnacles; beards allowed                   |
 | Skull   | 4.5%  | Sockets and teeth; no beards, no face markings              |
 | Robot   | 3%    | Lens eyes, grille mouth, antenna; hats only, mouth None/Pipe |
@@ -82,7 +87,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   headset, helmet bubble).
 - **No beards.** Every other trait rolls as usual.
 
-## Trait catalogue (150 values)
+## Trait catalogue (149 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Embers, Snowfall, Diamond Dust.

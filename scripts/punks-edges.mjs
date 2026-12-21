@@ -7,7 +7,7 @@ import { render, TRAITS, SIZE as N } from "../punks/sprites.mjs";
 
 const MARGIN = 2;
 const EXEMPT = new Set(["eyes:Laser Eyes", "eyes:Gold Lasers"]);
-const BASE = { type: "Human", skin: "Tan", background: "Slate", hair: "Brown" };
+const BASE = { type: "Tan", background: "Slate", hair: "Brown" };
 const bbox = (p) => {
   const a = render(p, { transparent: true });
   let t = N, l = N, r = -1;
@@ -19,7 +19,7 @@ for (const key of ["type", "head", "eyes", "face", "mouth", "beard", "ear", "nec
   for (const v of Object.keys(TRAITS[key])) {
     if (EXEMPT.has(`${key}:${v}`)) continue;
     const p = { ...BASE, [key]: v };
-    if (key === "type" && v !== "Human") { delete p.skin; p.head = "None"; }
+    if (key === "type") p.head = "None";
     const { t, l, r } = bbox(p);
     if (t < MARGIN || l < MARGIN || r > N - 1 - MARGIN) bad.push(`${key}: ${v} (top ${t}, left ${l}, right ${N - 1 - r})`);
   }

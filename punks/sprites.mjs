@@ -186,8 +186,12 @@ const sparkle = (r, c, big = false) => sprite(big ? ["..w..", "..w..", "wwWww", 
 const ALIEN_EYE_L = poly([[15, 21.5], [16.5, 20], [19.5, 19.8], [22, 21], [22.5, 23], [20.5, 24.5], [17.5, 24.2], [15.5, 23]]);
 const ALIEN_EYES = U(ALIEN_EYE_L, flipX(ALIEN_EYE_L));
 
+// Skin is one trait: the five human tones and every other base (Drowned, Skull, Robot, ...) sit side
+// by side, so any punk can swap between them. kindOf() folds the human tones back into "Human" for the
+// rules and the painter. (An older {type: "Human", skin: tone} punk still renders.)
+export const kindOf = (p) => (p.type === "Human" || SKIN_MAIN[p.type] ? "Human" : p.type);
 const TYPES = {
-  Human: { skin: (p) => skinRamp(SKIN_MAIN[p.skin ?? "Honey"]) },
+  Human: { skin: (p) => skinRamp(SKIN_MAIN[p.type] ?? SKIN_MAIN[p.skin] ?? SKIN_MAIN.Honey) },
   Drowned: { skin: () => skinRamp("#93b5a6"), pupil: "#3a1414" },
   Oni: { skin: () => skinRamp("#d4553f"), white: "#f6d860", pupil: "#3a0d08" },
   Ghost: { lashes: false, skin: () => skinRamp("#dfe8f6").map((c) => al(c, 0.8)), out: "#7c8fb0", white: "#26304a", pupil: "#26304a", glint: "#26304a" },
@@ -448,14 +452,13 @@ const COMPANIONS = {
 const W = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.w]));
 export const TRAITS = {
   gender: { Male: 97, Female: 3 },
-  type: { Human: 7900, Drowned: 800, Skull: 450, Robot: 300, Oni: 220, Ghost: 150, Gilded: 80, Squid: 50, Alien: 25, Diamond: 12 },
-  skin: { Porcelain: 20, Honey: 22, Tan: 22, Umber: 19, Ebony: 17 },
+  type: { Porcelain: 1580, Honey: 1738, Tan: 1738, Umber: 1501, Ebony: 1343, Drowned: 800, Skull: 450, Robot: 300, Oni: 220, Ghost: 150, Gilded: 80, Squid: 50, Alien: 25, Diamond: 12 },
   background: { "Ledger Blue": 30, "Hook Teal": 20, Slate: 20, Oxblood: 12, Sand: 10, Rust: 6, Gold: 1.5, Void: 0.5, Starfield: 2, Sunset: 2, "Ledger Grid": 1.5, Embers: 1.5, Snowfall: 1.5, "Diamond Dust": 0.15 },
   head: W(HEADS), hair: { Black: 30, Brown: 28, Blonde: 16, Ginger: 10, White: 6, Ash: 6, Crimson: 4 },
   eyes: W(EYEWEAR), face: W(FACES), mouth: W(MOUTHS), beard: W(BEARDS), ear: W(EARRINGS), neck: W(NECKS), clothes: W(CLOTHES), companion: W(COMPANIONS),
 };
-export const KEYS = ["type", "gender", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
-export const LABELS = { type: "Type", gender: "Gender", skin: "Skin", background: "Background", head: "Head", hair: "Hair Colour", eyes: "Eyes", face: "Face", mouth: "Mouth", beard: "Facial Hair", ear: "Ear", neck: "Neck", clothes: "Clothes", companion: "Companion" };
+export const KEYS = ["type", "gender", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
+export const LABELS = { type: "Skin", gender: "Gender", background: "Background", head: "Head", hair: "Hair Colour", eyes: "Eyes", face: "Face", mouth: "Mouth", beard: "Facial Hair", ear: "Ear", neck: "Neck", clothes: "Clothes", companion: "Companion" };
 export const LAYER_ORDER = ["background + pattern", "template + type", "clothes", "neck", "face", "facial hair", "mouth", "ear", "eyes", "head", "companion"];
 export const ANCHORS = { crown: [0, 8], scalp: [8, 15], brow: [19, 21], eyes: [21, 24], ears: [20, 27], cheeks: [24, 28], nose: [25, 27], mouth: [28, 32], jaw: [30, 37], shoulder: [29, 41], neck: [34, 39], chest: [38, 47] };
 export const accessories = (p) => ["head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion"].filter((k) => p[k] && p[k] !== "None").length;
@@ -475,7 +478,6 @@ function alienEyewearOK() {
 }
 export function allowed(p, key) {
   const all = Object.keys(TRAITS[key]);
-  if (key === "skin") return p.type === "Human" ? all : [];
   const fem = p.gender === "Female";
   if (key === "head") {
     if (p.type === "Squid") return all.filter((v) => !HAIR_HEADS.has(v)); // the mantle leaves no room for hair
@@ -486,8 +488,8 @@ export function allowed(p, key) {
   if (key === "mouth" && p.type === "Alien") return ["None", "Cigarette", "Pipe", "Cigar", "Diamond Grill"].filter((v) => all.includes(v));
   if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None", "Tongue Out"] : p.type === "Skull" ? ["None", "Pipe", "Cigar", "Cigarette"] : all;
   if (key === "eyes" && p.type === "Alien") return all.filter((v) => alienEyewearOK().has(v));
-  if (key === "beard") return !fem && ["Human", "Drowned", "Oni"].includes(p.type) ? all : ["None"];
-  if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(p.type) ? all : ["None"];
+  if (key === "beard") return !fem && ["Human", "Drowned", "Oni"].includes(kindOf(p)) ? all : ["None"];
+  if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(kindOf(p)) ? all : ["None"];
   if (key === "ear") return ["Squid", "Skull", "Alien"].includes(p.type) ? ["None"] : all;
   if (key === "hair" && TYPES[p.type]?.hair) return []; // statues and robots have hair in their own material
   if (key === "hair" && fem && p.type !== "Squid") return all;
@@ -495,7 +497,7 @@ export function allowed(p, key) {
   return all;
 }
 function pick(rand, weights, keys) { const total = keys.reduce((s, k) => s + weights[k], 0); let r = rand() * total; for (const k of keys) if ((r -= weights[k]) < 0) return k; return keys.at(-1); }
-export function roll(rand) { const p = {}; for (const key of ["type", "gender", "skin", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, key); if (ok.length) p[key] = pick(rand, TRAITS[key], ok); } return p; }
+export function roll(rand) { const p = {}; for (const key of ["type", "gender", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, key); if (ok.length) p[key] = pick(rand, TRAITS[key], ok); } return p; }
 export function mulberry32(seed) { let a = (seed ^ 0x9e3779b9) >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 // ---------------- render ----------------
@@ -513,7 +515,7 @@ export function render(p, { transparent = false } = {}) {
     if (A === 255) { out[j] = R; out[j + 1] = G; out[j + 2] = B; out[j + 3] = 255; return; }
     const a = A / 255; out[j] = R * a + out[j] * (1 - a); out[j + 1] = G * a + out[j + 1] * (1 - a); out[j + 2] = B * a + out[j + 2] * (1 - a); out[j + 3] = Math.max(out[j + 3], A);
   };
-  const T = TYPES[p.type] ?? TYPES.Human, sk = T.skin(p);
+  const T = TYPES[kindOf(p)] ?? TYPES.Human, sk = T.skin(p);
   const cl = CLOTHES[p.clothes] ?? CLOTHES["Black Tee"], [cr, cg, cb] = hx(cl.c), [sr, sg, sb] = hx(SHIRT_REF.c);
   const shirt = (ref) => { const [r, g, b] = hx(ref); return hex(cr * r / sr, cg * g / sg, cb * b / sb); };
   const basePal = { o: T.out ?? OUT, p: T.pupil ?? "#1a120c", w: T.white ?? "#f4efe6", g: T.glint ?? "#ffffff", C: shirt(SHIRT_REF.C), c: shirt(SHIRT_REF.c), k: shirt(SHIRT_REF.k), K: shirt(SHIRT_REF.K) };
