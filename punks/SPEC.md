@@ -62,7 +62,7 @@ Skull to Alien) in a single pick. In data the key is `type`; `kindOf()` in
 | Skull   | 4.5%  | Sockets and teeth; no beards, no face markings              |
 | Robot   | 3%    | Lens eyes, grille mouth, antenna; hats only, mouth None/Pipe |
 | Oni     | 2.2%  | Red skin, ivory horns, gold eyes, fangs; beards allowed     |
-| Ghost   | 1.5%  | Translucent, hollow eyes; mouth None or Tongue Out          |
+| Ghost   | 1.5%  | Translucent, hollow eyes; no mouth traits                    |
 | Gilded  | 0.8%  | Solid gold statue with highlights; hats only                |
 | Squid   | 0.5%  | Mantle and tentacles; hats only, no mouth, no ears          |
 | Alien   | 0.25% | Lavender, earless, dark almond eyes, forehead glow; hats only; eyewear only if it fully covers the eyes |
@@ -87,7 +87,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   headset, helmet bubble).
 - **No beards.** Every other trait rolls as usual.
 
-## Trait catalogue (149 values)
+## Trait catalogue (148 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Embers, Snowfall, Diamond Dust.
@@ -101,7 +101,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   Goggles, Cyber Monocle, Gold Lasers, Diamond Eyes.
 - **Face (8):** Freckles, Black Eye, War Paint, Scar, Teardrop, Hook Tattoo,
   Plaster.
-- **Mouth (11):** Smile, Grin, Pipe, Cigarette, Gold Tooth, Fangs, Tongue Out,
+- **Mouth (10):** Smile, Grin, Pipe, Cigarette, Gold Tooth, Fangs,
   Toothpick, Cigar, Diamond Grill.
 - **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Black Plug,
   Fang, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.

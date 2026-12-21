@@ -375,7 +375,6 @@ const MOUTHS = {
   "Gold Tooth": { w: 3, draw: (sk) => merge(solid(box(29, 20, 31, 27), sk[0]), solid(box(30, 21, 30, 26), "#f4efe2"), solid(box(30, 23, 30, 23), "#f2c230")) },
   "Diamond Grill": { w: 0.3, draw: (sk) => merge(solid(box(29, 20, 32, 27), sk[0]), solid(box(30, 21, 31, 26), "#e6f6ff"), solid(MK((r, c) => r >= 30 && r <= 31 && c >= 21 && c <= 26 && (r + c) % 2 === 0), "#8fd0ff"), solid(box(30, 22, 30, 22), "#ffffff"), sparkle(28, 28)) },
   Fangs: { w: 3, draw: (sk) => merge(solid(box(30, 21, 30, 26), sk[0]), solid(U(box(31, 22, 32, 22), box(31, 25, 32, 25)), "#f7f2e4")) },
-  "Tongue Out": { w: 4, draw: (sk) => merge(solid(box(30, 21, 30, 26), sk[0]), paint(U(box(31, 22, 33, 25), ell(33.5, 23.5, 1.2, 1.8)), ramp("#e0607a", "#8a2a3c"))) },
   Toothpick: { w: 3, draw: () => merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")) },
   Cigar: { w: 2, draw: () => merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })) },
 };
@@ -486,7 +485,7 @@ export function allowed(p, key) {
     return HAIRLESS.includes(p.type) ? male.filter((v) => !HAIR_HEADS.has(v)) : male;
   }
   if (key === "mouth" && p.type === "Alien") return ["None", "Cigarette", "Pipe", "Cigar", "Diamond Grill"].filter((v) => all.includes(v));
-  if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None", "Tongue Out"] : p.type === "Skull" ? ["None", "Pipe", "Cigar", "Cigarette"] : all;
+  if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None"] : p.type === "Skull" ? ["None", "Pipe", "Cigar", "Cigarette"] : all;
   if (key === "eyes" && p.type === "Alien") return all.filter((v) => alienEyewearOK().has(v));
   if (key === "beard") return !fem && ["Human", "Drowned", "Oni"].includes(kindOf(p)) ? all : ["None"];
   if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(kindOf(p)) ? all : ["None"];
