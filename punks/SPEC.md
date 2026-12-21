@@ -68,24 +68,24 @@ One item per slot. Hair colour is shared by hair and beard.
 ## Trait catalogue (145 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
-  Sunset, Ledger Grid, Sakura Drift, Snowfall, Diamond Dust.
-- **Head (28):** hair (Buzz Cut, Short, Messy, Mohawk, Long, Topknot, Space
-  Buns, Big Curls) and hats (Bandana, Beanie, Tricorn, Cap, Top Hat, Hood,
-  Crown, Halo, Party Hat, Viking Helmet, Wizard Hat, Chef Hat, Node Headset,
-  Squid Buddy, Kitsune Mask, Flower Crown, Bucket Hat, Space Helmet, Diamond Crown).
+  Sunset, Ledger Grid, Embers, Snowfall, Diamond Dust.
+- **Head (28):** hair (Buzz Cut, Short, Messy, Mohawk, Long, Topknot,
+  Dreads, Big Curls) and hats (Bandana, Beanie, Tricorn, Cap, Top Hat, Hood,
+  Crown, Halo, Cowboy Hat, Viking Helmet, Wizard Hat, Chef Hat, Node Headset,
+  Squid Buddy, Kitsune Mask, Army Helmet, Bucket Hat, Space Helmet, Diamond Crown).
 - **Eyes (16):** Specs, Shades, Gold Aviators, 3D Glasses, Eye Patch, Monocle,
   VR Visor, Laser Eyes, Deal Shades, Heart Eyes, Steampunk Goggles, Ski
   Goggles, Cyber Monocle, Gold Lasers, Diamond Eyes.
-- **Face (8):** Freckles, Blush, War Paint, Scar, Teardrop, Hook Tattoo,
+- **Face (8):** Freckles, Black Eye, War Paint, Scar, Teardrop, Hook Tattoo,
   Plaster.
-- **Mouth (11):** Smile, Grin, Pipe, Bubble Gum, Gold Tooth, Fangs, Tongue Out,
-  Rose, Cigar, Diamond Grill.
-- **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Pearl,
-  Feather, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
-- **Neck (9):** Gold and Silver Chain, Bowtie, Scarf, Lei, Hook Pendant,
-  Jingle Bell, Iced Chain.
+- **Mouth (11):** Smile, Grin, Pipe, Cigarette, Gold Tooth, Fangs, Tongue Out,
+  Toothpick, Cigar, Diamond Grill.
+- **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Black Plug,
+  Fang, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
+- **Neck (9):** Gold and Silver Chain, Bowtie, Scarf, Dog Tags, Hook Pendant,
+  Spiked Collar, Iced Chain.
 - **Clothes (16):** five tees, Hoodie, Striped Shirt, Suit, Leather Jacket,
-  Kimono, Ugly Sweater, Captain's Coat, Lab Coat, Turtleneck, Hawaiian Shirt,
+  Kimono, Ugly Sweater, Captain's Coat, Lab Coat, Turtleneck, Camo Jacket,
   Tracksuit.
 - **Companion (6):** Parrot, Shoulder Squid, Crab, Drone, Ghost Wisp.
 
@@ -94,6 +94,10 @@ type (7 in the seed-2026 roll of 10,000), Diamond Crown, Diamond Eyes, Diamond G
 Diamond Stud, Diamond Hook, Iced Chain and the Diamond Dust background. Gems are cut
 four-facet rhombi with a bright cross seam and a sparkle. Gold Lasers are the
 yellow-white sibling of Laser Eyes, at about 1%.
+
+**Tone.** Dark and tough: no pinks, florals or cute props. Hair colours are
+Black, Brown, Blonde, Ginger, White, Ash and Crimson; flat backgrounds lean
+slate, teal, oxblood and rust.
 
 Xahau nods: Hook Teal and Ledger Grid backgrounds, the Hook Tattoo, Hook Earring,
 Diamond Hook and Hook Pendant (Xahau Hooks), and the Node Headset.

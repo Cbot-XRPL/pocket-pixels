@@ -144,15 +144,15 @@ function layer(rows) { const g = Array.from({ length: 24 }, () => ".".repeat(24)
 
 // ---------------- palettes and types ----------------
 const SKIN_MAIN = { Porcelain: "#f0c9a4", Honey: "#e4b080", Tan: "#c48a5a", Umber: "#8a5636", Ebony: "#5a3622" };
-export const HAIR = { Black: "#2a2522", Brown: "#6a4428", Blonde: "#e0b85a", Ginger: "#c0592c", White: "#e8e4dc", Pink: "#ff5fa2", Lime: "#9be15d" };
-export const BACKGROUND = { "Ledger Blue": "#4a6a8a", "Hook Teal": "#2f7d78", Slate: "#5c6573", Plum: "#644a72", Sand: "#b9a47e", Coral: "#c9705a", Gold: "#c9a227", Void: "#121317",
-  Starfield: "#0f1024", Sunset: "#2b1f4a", "Ledger Grid": "#0e2a2f", "Sakura Drift": "#f3cbd5", Snowfall: "#2b3a52", "Diamond Dust": "#0d1630" };
+export const HAIR = { Black: "#2a2522", Brown: "#6a4428", Blonde: "#e0b85a", Ginger: "#c0592c", White: "#e8e4dc", Ash: "#8d9199", Crimson: "#8a1f1f" };
+export const BACKGROUND = { "Ledger Blue": "#4a6a8a", "Hook Teal": "#2f7d78", Slate: "#5c6573", Oxblood: "#5a2630", Sand: "#b9a47e", Rust: "#7d4631", Gold: "#c9a227", Void: "#121317",
+  Starfield: "#0f1024", Sunset: "#2b1f4a", "Ledger Grid": "#0e2a2f", Embers: "#1a0f0c", Snowfall: "#2b3a52", "Diamond Dust": "#0d1630" };
 const BG_PATTERN = {
   "Diamond Dust": { pal: { "*": "#ffffff", "+": "#8fd8ff" }, rows: { "0": ".12 *1 .11", "2": ".4 +1 .19", "3": ".3 +1 *1 +1 .18", "4": ".4 +1 .19", "7": ".18 +1 .5", "8": ".17 +1 *1 +1 .4", "9": ".18 +1 .5", "12": ".1 *1 .22", "13": ".22 *1 .1", "16": ".2 +1 .21", "17": ".1 +1 *1 +1 .20", "18": ".2 +1 .21", "20": ".21 +1 .2", "21": ".20 +1 *1 +1 .1", "22": ".21 +1 .2" } },
   Starfield: { pal: { "*": "#f4f1d8", "+": "#8f93c8" }, rows: { "1": ".3 *1 .12 +1 .7", "3": ".19 *1 .4", "5": ".1 +1 .22", "7": ".21 *1 .2", "9": ".2 *1 .21", "12": ".22 +1 .1", "15": ".1 +1 .22", "18": ".2 *1 .21", "20": ".21 *1 .2" } },
   Sunset: { pal: { a: "#5a2f63", b: "#a8435a", c: "#e0704a", d: "#f2b45a" }, rows: { "6-10": "a24", "11-15": "b24", "16-19": "c24", "20-23": "d24" } },
   "Ledger Grid": { pal: { g: "#1d4d53" }, rows: { "0-2,4-6,8-10,12-14,16-18,20-22": "g1 .3 g1 .3 g1 .3 g1 .3 g1 .3 g1 .3", "3,7,11,15,19,23": "g24" } },
-  "Sakura Drift": { pal: { p: "#e07a96", P: "#fbe3e9" }, rows: { "1": ".2 p1 .14 P1 .6", "4": ".20 p1 .3", "6": ".1 P1 .22", "9": ".21 P1 .2", "11": ".2 p1 .21", "14": ".21 p1 .2", "17": ".1 P1 .22", "19": ".22 p1 .1" } },
+  Embers: { pal: { p: "#e0552a", P: "#ffb347" }, rows: { "1": ".2 p1 .14 P1 .6", "4": ".20 p1 .3", "6": ".1 P1 .22", "9": ".21 P1 .2", "11": ".2 p1 .21", "14": ".21 p1 .2", "17": ".1 P1 .22", "19": ".22 p1 .1" } },
   Snowfall: { pal: { o: "#eef3fa", O: "#9fb2cc" }, rows: { "0": ".5 o1 .11 O1 .6", "2": ".1 O1 .20 o1 .1", "4": ".20 o1 .3", "6": ".2 o1 .21", "8": ".22 O1 .1", "10": ".1 o1 .22", "13": ".21 o1 .2", "16": ".2 O1 .21", "18": ".21 o1 .2", "21": ".1 o1 .22" } },
 };
 for (const b of Object.values(BG_PATTERN)) b.art = layer(b.rows);
@@ -272,7 +272,7 @@ function typeExtras(p, sk, bgAt) {
 }
 
 // ---------------- traits: hair and hats ----------------
-const HAIR_HEADS = new Set(["Buzz Cut", "Short Hair", "Messy Hair", "Mohawk", "Long Hair", "Topknot", "Space Buns", "Big Curls"]);
+const HAIR_HEADS = new Set(["Buzz Cut", "Short Hair", "Messy Hair", "Mohawk", "Long Hair", "Topknot", "Dreads", "Big Curls"]);
 function hairCap(lineRow = 14, temple = 19, vol = 1) {
   const H1 = dil(SKULL, vol);
   return MK((r, c) => { if (!has(H1, r, c) || r > 23) return false; const [L, R] = span(SKULL, Math.min(Math.max(r, 12), 19)); const side = c <= L + 1 || c >= R - 1; return r <= lineRow || (side && r <= temple); });
@@ -285,7 +285,7 @@ const HEADS = {
   Mohawk: { w: 7, draw: (hr) => merge(paint(hairCap(11, 15, 0), { ...hr, m: hr.d, l: hr.d }, { tex: (r, c, col, rp, e) => (e ? col : (r + c) % 2 ? mul(rp.m, 0.6) : rp.d) }), paint(U(poly([[19.5, 12], [18.5, 5], [20.5, 7], [20, 2.5], [22.5, 4.5], [23.5, 2], [25, 4.5], [27.5, 2.5], [27, 7], [29, 5], [28, 12]]), box(9, 20, 14, 27)), hr, { tex: (r, c, col, rp, e) => (e ? col : c === 21 || c === 25 ? rp.d : c === 23 ? rp.l : col) })) },
   "Long Hair": { w: 10, draw: (hr) => paint(U(hairCap(14, 21, 2), poly([[10.5, 15], [16, 15], [16, 33], [14, 40], [10, 40], [9.5, 30]]), poly([[37.5, 15], [32, 15], [32, 33], [34, 40], [38, 40], [38.5, 30]])), hr, { tex: (r, c, col, rp, e, m) => (e ? col : r > 18 && (c === 12 || c === 35 || c === 14 || c === 33) ? rp.d : strands(r, c, col, rp, e, m)) }) },
   Topknot: { w: 3, draw: (hr) => merge(paint(hairCap(13, 19, 1), hr, { tex: (r, c, col, rp, e) => (e ? col : c % 3 === 0 && r > 9 ? rp.d : col) }), paint(ell(5.5, 23.5, 3.5, 4), hr, { tex: curls }), paint(box(8, 21, 9, 26), ramp("#c0392b"))) },
-  "Space Buns": { w: 4, draw: (hr) => paint(U(hairCap(14, 19, 1), ell(8.5, 14.5, 4.5, 4.5), ell(8.5, 32.5, 4.5, 4.5)), hr, { tex: (r, c, col, rp, e, m) => (e ? col : (r < 12 && (c < 19 || c > 28)) ? curls(r, c, col, rp, e) : strands(r, c, col, rp, e, m)) }) },
+  Dreads: { w: 4, draw: (hr) => { const side = U(box(13, 8, 36, 10), box(13, 11, 40, 13)), locks = U(side, flipX(side)); const rope = (r, c, col, rp, e) => { if (e) return col; const inner = c >= 11 && c <= 36, k = (r + (inner ? 1 : 0)) % 3; return k === 0 ? rp.d : c === 9 || c === 11 || c === 34 || c === 36 ? rp.l : rp.m; }; return merge(paint(locks, hr, { tex: rope }), paint(hairCap(14, 19, 1), hr, { tex: (r, c, col, rp, e) => (e ? col : c % 3 === 0 ? rp.d : r % 3 === 2 ? rp.l : col) })); } },
   "Big Curls": { w: 6, draw: (hr) => paint(D(U(ell(15, CX, 12, 15), MK((r, c) => r >= 15 && r <= 30 && (c <= 15 || c >= 32) && has(ell(18, CX, 14, 15), r, c))), MK((r, c) => r >= 16 && has(SKULL, r, c) && c > 15 && c < 32)), hr, { tex: curls }) },
   Bandana: { w: 6, draw: () => paint(U(I(dil(SKULL, 1), box(0, 0, 16, N)), poly([[32, 13], [39, 10], [40, 15], [34, 17]]), poly([[34, 16], [38, 23], [36.5, 23.5], [33, 18]])), ramp("#c0392b"), { tex: (r, c, col, rp, e) => (!e && (r * 5 + c * 3) % 11 === 0 ? "#f4efe6" : col) }) },
   Beanie: { w: 7, draw: () => merge(paint(I(dil(SKULL, 1), box(0, 0, 15, N)), ramp("#1d2a44"), { tex: (r, c, col, rp, e) => (!e && c % 3 === 0 ? rp.d : col) }), paint(box(14, 13, 17, 34), ramp("#1d2a44"), { tex: (r, c, col, rp, e) => (e ? col : r === 15 || r === 16 ? (c % 2 ? "#2ee6d6" : "#1fb5a8") : col) }), paint(ell(5.5, CX, 2.6, 2.6), ramp("#f3ecd6"))) },
@@ -296,14 +296,14 @@ const HEADS = {
   Crown: { w: 0.8, draw: () => { const g = ramp("#e0b23a", "#5a3f10"); const spikes = U(...[16.5, 20, CX, 27, 30.5].map((x) => poly([[x - 2, 9], [x, 2.5], [x + 2, 9]]))); return merge(paint(U(spikes, box(8, 15, 11, 32)), g), sprite(["rR", "Rr"], 9, 19, { r: "#e0483d", R: "#ff8a7a" }), sprite(["bB", "Bb"], 9, 27, { b: "#2f6bd8", B: "#8fb4ff" }), sprite(["w"], 3, 23, { w: "#fff6c8" })); } },
   "Diamond Crown": { w: 0.2, draw: () => { const pl = ramp("#d5dde6", "#1e2733"); const body = U(box(8, 15, 12, 32), poly([[14.5, 9], [16.5, 4], [20, 9]]), poly([[19.5, 9], [CX, 3], [27.5, 9]]), poly([[27, 9], [30.5, 4], [32.5, 9]])); return merge(paint(body, pl, { tex: (r, c, col, rp, e) => (!e && r === 12 ? rp.d : col) }), gem(10, 18.5, 2, 2), gem(9.5, CX, 3, 3), gem(10, 28.5, 2, 2), gem(4, 16.5, 1.5, 1.5), gem(3, CX, 1.5, 1.5), gem(4, 30.5, 1.5, 1.5), sparkle(5, 35, true)); } },
   Halo: { w: 0.6, draw: () => merge(solid(D(ell(5.5, CX, 3.2, 10), ell(5.5, CX, 1.6, 8)), "#f6d86066"), solid(D(ell(5.5, CX, 2.4, 9), ell(5.5, CX, 1.4, 7.6)), "#ffe680")) },
-  "Party Hat": { w: 3, draw: () => merge(paint(poly([[CX, 3], [15.5, 12.5], [31.5, 12.5]]), ramp("#ff5fa2"), { tex: (r, c, col, rp, e) => (!e && Math.floor((r + c * 0.6) / 3) % 2 ? "#3df2ff" : col) }), paint(ell(3.5, CX, 2, 2), ramp("#ffd84a"))) },
+  "Cowboy Hat": { w: 3, draw: () => { const felt = ramp("#6b4a2b"); const brim = U(ell(13.5, CX, 2.2, 17), poly([[5.5, 14], [7, 9.5], [11, 12.5]]), poly([[41.5, 14], [40, 9.5], [36, 12.5]])); const crown = poly([[16.5, 3.5], [20.5, 2.5], [CX + 0.5, 4.5], [27.5, 2.5], [31.5, 3.5], [32.5, 13], [15.5, 13]]); return merge(paint(brim, felt), paint(crown, felt, { tex: (r, c, col, rp, e) => (e ? col : r === 10 || r === 11 ? "#2a1c10" : c === 23 || c === 24 ? (r < 9 ? rp.d : col) : col) }), solid(box(10, 22, 11, 25), "#c9a227")); } },
   "Viking Helmet": { w: 2, draw: () => { const horn = poly([[15, 12], [10, 9], [7, 4], [6.5, 0.5], [9.5, 3.5], [13, 6.5], [17, 9]]); return merge(paint(U(horn, flipX(horn)), ramp("#efe4c8")), paint(U(I(dil(SKULL, 1), box(0, 0, 16, N)), box(15, 13, 17, 34), box(17, 23, 25, 24)), ramp("#9aa3ab"), { tex: (r, c, col, rp, e) => (!e && r === 16 && c % 3 === 0 ? "#e8edf2" : !e && r === 8 && Math.abs(c - CX) < 1 ? "#e8edf2" : col) })); } },
   "Wizard Hat": { w: 2, draw: () => merge(paint(poly([[31, 2], [33.5, 13], [13.5, 13]]), ramp("#4b2c7a"), { tex: (r, c, col, rp, e) => (e ? col : (r * 7 + c * 3) % 17 === 0 ? "#ffd84a" : r === 11 || r === 12 ? "#c99a1d" : col) }), paint(ell(13.5, CX, 2, 15), ramp("#3b2264"))) },
   "Chef Hat": { w: 2, draw: () => merge(paint(U(ell(8, 17, 3.5, 4.5), ell(6.5, CX, 4.5, 5), ell(8, 30, 3.5, 4.5)), ramp("#f6f6f2", "#2c2c30"), { tex: (r, c, col, rp, e) => (!e && col === rp.d ? "#d9d9d3" : col) }), paint(I(dil(SKULL, 1), box(9, 0, 15, N)), ramp("#e9e9e4", "#2c2c30"), { tex: (r, c, col, rp, e) => (!e && c % 4 === 0 ? "#cfcfc8" : col) })) },
   "Node Headset": { w: 3, draw: () => merge(paint(I(D(dil(SKULL, 3), dil(SKULL, 1)), box(0, 0, 20, N)), ramp("#2a2e36")), paint(U(box(19, 10, 28, 15), box(19, 32, 28, 37)), ramp("#1c1f26"), { tex: (r, c, col, rp, e) => (!e && (c === 12 || c === 35) && r > 20 && r < 27 ? "#3df2ff" : col) }), paint(line([[13, 28], [17, 31], [20, 31]], 1.4), ramp("#1c1f26"), { outline: false }), solid(box(30, 20, 32, 21), "#3df2ff")) },
   "Squid Buddy": { w: 0.5, draw: () => sprite(["......oooo......", "....ooqqqqoo....", "...oqqqqqqqQo...", "..oqqwqqqqqqQo..", "..oqqqqqqqqqQo..", "..oqkkqqqqkkQo..", "..oqkwqqqqkwQo..", "..oqqqqqqqqqQo..", ".ooqqqqqqqqqQoo.", "oqoqqoqqoqqoqqoq", "oqo.oqooqoo.oqoq", "oo..oq..qo..oqoo", "....oo..oo..oo.."], 2, 15, { o: "#0c3e3a", q: "#2ee6d6", Q: "#18b3a6", k: "#0b1f1e", w: "#f2fffd" }) },
   "Kitsune Mask": { w: 1.5, draw: () => sprite(["oo.......oo.", "oRo.....oRo.", "oWRooooooRo.", "oWWWWWWWWWo.", "oWWWWWWWWWo.", "oRRWWWWWRRo.", "oWWRWWWRWWo.", ".oWWWWWWWo..", ".oWWWWWWWo..", "..oWWRWWo...", "...oWRWo....", "....ooo....."], 5, 13, { o: "#3a2e2a", W: "#f7f4ec", R: "#d63a3a" }) },
-  "Flower Crown": { w: 2, draw: () => { const L = [solid(MK((r, c) => has(dil(SKULL, 1), r, c) && !has(dil(SKULL, 1), r - 2, c) && r < 16), "#4f8f3f"), solid(MK((r, c) => has(dil(SKULL, 1), r, c) && !has(dil(SKULL, 1), r - 1, c) && r < 16 && c % 3 === 1), "#7cc35e")]; [[13, 15], [10.5, 18], [9, 22], [9, 26], [10.5, 30], [13, 32.5]].forEach(([y, x], i) => L.push(sprite([".pp.", "pyyp", "pyyp", ".pp."], Math.round(y) - 2, Math.round(x) - 2, { p: ["#ff8fb1", "#ffd1e0", "#ffd84a", "#ff8fb1", "#c9a7ff", "#ffd1e0"][i], y: i === 2 ? "#ff8f3a" : "#ffe9a8" }))); return merge(...L); } },
+  "Army Helmet": { w: 2, draw: () => paint(U(I(dil(SKULL, 2), box(0, 0, 16, N)), box(15, 12, 17, 35)), ramp("#4f5b3a"), { tex: (r, c, col, rp, e) => (e ? col : r >= 16 ? rp.d : (r * 5 + c * 3) % 11 < 2 ? "#39442a" : (r * 3 + c * 7) % 13 === 0 ? "#6f7a52" : col) }) },
   "Bucket Hat": { w: 4, draw: () => paint(U(poly([[16.5, 4], [30.5, 4], [32, 13], [15, 13]]), poly([[10, 16], [15.5, 12], [31.5, 12], [37, 16], [33, 18], [14, 18]])), ramp("#c9b48a"), { tex: (r, c, col, rp, e) => (!e && r === 12 ? rp.d : col) }) },
   "Space Helmet": { w: 0.8, draw: () => { const rim = D(ell(23, CX, 22, 20), ell(23, CX, 20.6, 18.6)); return merge(solid(ell(23, CX, 20.6, 18.6), "#bfe8ff26"), solid(MK((r, c) => has(ell(23, CX, 18.5, 16.5), r, c) && !has(ell(24.5, CX + 1.5, 18.5, 16.5), r, c) && r < 18 && c < CX), "#ffffff70"), paint(rim, ramp("#d8e2ee", "#5d6b7a"))); } },
 };
@@ -334,7 +334,7 @@ const EYEWEAR = {
 const FACES = {
   None: { w: 60 },
   Freckles: { w: 10, draw: () => solid(MK((r, c) => r >= 24 && r <= 27 && ((c >= 15 && c <= 19) || (c >= 28 && c <= 32)) && (r * 7 + c * 5) % 4 === 0), "#7a3b1f66") },
-  Blush: { w: 8, draw: () => solid(U(ell(26, 17.5, 1.2, 2.4), ell(26, 29.5, 1.2, 2.4)), "#ff6b8a5a") },
+  "Black Eye": { w: 6, draw: () => merge(solid(MK((r, c) => has(ell(23.2, 27.5, 3.2, 4), r, c) && !"pgwo".includes(BASE[r][c])), "#4a2a5a70"), solid(MK((r, c) => (r === 24 || r === 25) && c >= 25 && c <= 30 && !"pgwo".includes(BASE[r][c])), "#2e1a3a99")) },
   "War Paint": { w: 4, draw: () => solid(U(box(25, 15, 25, 19), box(27, 15, 27, 19), box(25, 28, 25, 32), box(27, 28, 27, 32)), "#c8332e") },
   Scar: { w: 5, draw: () => solid(line([[16.5, 17], [21.5, 27]], 1), "#9b3a3ad0") },
   Teardrop: { w: 3, draw: () => sprite([".t.", "ttt", ".t."], 25, 27, { t: "#1f2a44" }) },
@@ -346,12 +346,12 @@ const MOUTHS = {
   Smile: { w: 14, draw: (sk) => solid(U(box(30, 21, 30, 26), box(29, 20, 29, 20), box(29, 27, 29, 27)), sk[0]) },
   Grin: { w: 8, draw: (sk) => merge(solid(box(29, 20, 31, 27), sk[0]), solid(box(30, 21, 30, 26), "#f4efe2")) },
   Pipe: { w: 7, draw: () => merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")) },
-  "Bubble Gum": { w: 5, draw: () => merge(paint(ell(30.5, 23.5, 3.4, 3.8), ramp("#ff7ab8", "#b0306a")), solid(box(28, 21, 28, 22), "#ffe0ef")) },
+  Cigarette: { w: 5, draw: () => merge(sprite(["fwwwwwwe", "FsssssaE"], 30, 25, { f: "#d9a066", F: "#b07a45", w: "#f7f4ee", s: "#cfc9bf", a: "#8f8a82", e: "#ffb03a", E: "#e0483d" }), sprite([".s", "s.", ".s", "s."], 25, 33, { s: "#d8d8d8aa" })) },
   "Gold Tooth": { w: 3, draw: (sk) => merge(solid(box(29, 20, 31, 27), sk[0]), solid(box(30, 21, 30, 26), "#f4efe2"), solid(box(30, 23, 30, 23), "#f2c230")) },
   "Diamond Grill": { w: 0.3, draw: (sk) => merge(solid(box(29, 20, 32, 27), sk[0]), solid(box(30, 21, 31, 26), "#e6f6ff"), solid(MK((r, c) => r >= 30 && r <= 31 && c >= 21 && c <= 26 && (r + c) % 2 === 0), "#8fd0ff"), solid(box(30, 22, 30, 22), "#ffffff"), sparkle(28, 28)) },
   Fangs: { w: 3, draw: (sk) => merge(solid(box(30, 21, 30, 26), sk[0]), solid(U(box(31, 22, 32, 22), box(31, 25, 32, 25)), "#f7f2e4")) },
   "Tongue Out": { w: 4, draw: (sk) => merge(solid(box(30, 21, 30, 26), sk[0]), paint(U(box(31, 22, 33, 25), ell(33.5, 23.5, 1.2, 1.8)), ramp("#e0607a", "#8a2a3c"))) },
-  Rose: { w: 1.5, draw: () => merge(solid(line([[24, 30.5], [11, 30.5]], 1), "#3f8a3a"), paint(ell(31, 23, 1, 1.6), ramp("#3f8a3a"), { outline: false }), paint(ell(30, 9.5, 2.4, 2.6), ramp("#d42a3c", "#5a0a14"))) },
+  Toothpick: { w: 3, draw: () => merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")) },
   Cigar: { w: 2, draw: () => merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })) },
 };
 const JAW = MK((r, c) => has(SKULL, r, c) && r >= 26);
@@ -377,8 +377,8 @@ const EARRINGS = {
   "Gold Stud": { w: 14, draw: () => sprite(["yY", "Yy"], 26, 12, { y: "#f2c230", Y: "#a8790f" }) },
   "Diamond Stud": { w: 0.4, draw: () => merge(gem(27, 12.5, 2.5, 2.5), sparkle(24, 11)) },
   "Gold Hoop": { w: 10, draw: () => solid(D(ell(28.5, 12.5, 2.4, 2), ell(28.5, 12.5, 1.2, 0.9)), "#f2c230") },
-  Pearl: { w: 6, draw: () => sprite([".y", "ww", "wW"], 26, 12, { y: "#d4a62a", w: "#f6f2ea", W: "#c9c4b8" }) },
-  Feather: { w: 3, draw: () => merge(sprite(["y"], 27, 13, { y: "#d4a62a" }), paint(poly([[12.5, 28], [14.5, 31], [13.5, 37], [11.5, 34]]), ramp("#e0704a", "#7a3a20")), solid(line([[13, 28.5], [12.5, 36]], 1), "#7a3a20")) },
+  "Black Plug": { w: 6, draw: () => sprite(["kkk", "kGk", "kkk"], 24, 12, { k: "#0a0a0c", G: "#7a8088" }) },
+  Fang: { w: 3, draw: () => sprite([".y", "WW", "WW", "Ww", ".w"], 27, 12, { y: "#d4a62a", W: "#f1ead8", w: "#b9b09a" }) },
   "Hook Earring": { w: 5, draw: () => hookOnLobe({ S: "#e8edf2", s: "#9aa3ad" }) },
   "Diamond Hook": { w: 0.3, draw: () => { const h = hookOnLobe({ S: "#ffffff", s: "#7fc8ff" }); return merge(h, sprite([".w.", "wBw", ".b."], 24, 12, { w: "#ffffff", B: "#8fd8ff", b: "#3a78b8" }), sparkle(22, 10)); } },
   "Ear Cuff": { w: 4, draw: () => solid(U(box(20, 12, 20, 13), box(21, 12, 22, 12)), "#d7dde3") },
@@ -391,9 +391,9 @@ const NECKS = {
   "Silver Chain": { w: 9, draw: () => merge(chain("#dfe4ea"), solid(MK((r, c) => { const t = (c - CX) / 7.5; return Math.abs(t) <= 1 && Math.abs(r - (37 + 3 * (1 - t * t))) < 0.7 && c % 2 === 0; }), "#8f98a3")) },
   Bowtie: { w: 4, draw: () => paint(U(poly([[18.5, 35.5], [23, 37.5], [18.5, 39.5]]), poly([[28.5, 35.5], [24, 37.5], [28.5, 39.5]]), box(36, 23, 38, 24)), ramp("#b0242f")) },
   Scarf: { w: 6, draw: () => paint(U(I(dil(NECK, 2), box(34, 0, 39, N)), poly([[25, 38], [30, 38], [30.5, 46], [26.5, 46]])), ramp("#c0392b"), { tex: (r, c, col, rp, e) => (!e && r % 3 === 0 ? "#f1e6d0" : col) }) },
-  Lei: { w: 3, draw: () => { const L = []; for (let i = 0; i <= 6; i++) { const t = (i / 6) * 2 - 1, x = CX + t * 10, y = 37.5 + 3.5 * (1 - t * t); L.push(sprite([".pp.", "pyyp", "pyyp", ".pp."], Math.round(y) - 2, Math.round(x) - 2, { p: i % 2 ? "#ffd1e0" : "#ff5f8f", y: "#ffd84a" })); } return merge(...L); } },
+  "Dog Tags": { w: 4, draw: () => merge(solid(U(line([[17, 36], [22, 41]], 1), line([[30, 36], [25, 41]], 1)), "#dfe4ea"), paint(box(41, 20, 46, 23), ramp("#c9d0d8", "#1e2228")), paint(box(43, 24, 47, 27), ramp("#aab2bb", "#1e2228")), solid(U(box(43, 21, 44, 22), box(45, 25, 45, 26)), "#f4f7fa")) },
   "Hook Pendant": { w: 2, draw: () => merge(solid(line([[17, 36], [CX, 41], [30, 36]], 1), "#2a2420"), paint(line([[24.5, 41], [24.5, 45], [23, 46], [21.5, 44.5]], 1.4), ramp("#dfe4ea", "#5d6670"), { outline: false })) },
-  "Jingle Bell": { w: 2, draw: () => merge(paint(I(dil(NECK, 1), box(35, 0, 37, N)), ramp("#c0392b")), paint(U(ell(39.5, CX, 2, 2.2), box(41, 21, 41, 26)), ramp("#f2c230", "#7a5716")), solid(box(40, 23, 40, 24), "#3a2a10")) },
+  "Spiked Collar": { w: 2, draw: () => merge(paint(I(dil(NECK, 1), box(35, 0, 38, N)), ramp("#1c1c20", "#050506")), solid(MK((r, c) => has(I(dil(NECK, 1), box(36, 0, 37, N)), r, c) && c % 3 === 1 && c > 15 && c < 32), "#e8edf2"), solid(MK((r, c) => r === 35 && has(dil(NECK, 1), r, c) && c % 3 === 1 && c > 15 && c < 32), "#9aa3ad")) },
 };
 
 // ---------------- traits: clothes and companions ----------------
@@ -408,7 +408,7 @@ const CLOTHES = {
   "Captain's Coat": { w: 3, c: "#8e1f24", draw: () => merge(paint(U(ell(40.5, 10.5, 1.6, 3.6), ell(40.5, 36.5, 1.6, 3.6)), ramp("#e0b23a", "#7a5716")), solid(MK((r, c) => (r === 42 || r === 43) && ((c >= 7 && c <= 14 && c % 2 === 0) || (c >= 33 && c <= 40 && c % 2 === 0))), "#e0b23a"), solid(MK((r, c) => (r === 41 || r === 43 || r === 45) && (c === 19 || c === 28)), "#f6d860"), solid(I(SHIRT, poly([[20, 37], [27, 37], [CX, 42]])), "#f4f1ea")) },
   "Lab Coat": { w: 4, c: "#ecefef", draw: () => merge(solid(I(SHIRT, U(line([[17, 37], [22, 46]], 1), line([[30, 37], [25, 46]], 1))), "#aab1b6"), paint(box(41, 30, 44, 34), ramp("#dfe4e6", "#aab1b6")), solid(box(39, 32, 41, 32), "#2f6bd8")) },
   Turtleneck: { w: 5, c: "#1f1f23", draw: () => paint(U(I(dil(NECK, 2), box(32, 0, 39, N)), I(BODY, box(37, 15, 40, 32))), ramp("#2a2a30"), { tex: (r, c, col, rp, e) => (!e && r % 2 === 0 ? rp.d : col) }) },
-  "Hawaiian Shirt": { w: 4, c: "#2a9d8f", draw: () => { const L = []; [[41, 11], [44, 17], [40, 30], [45, 34], [43, 25]].forEach(([y, x], i) => L.push(sprite([".p.", "pyp", ".p."], y - 1, x - 1, { p: i % 2 ? "#ffd84a" : "#ff6f91", y: "#fff4c0" }))); return merge(...L, solid(I(SHIRT, poly([[19, 37], [28, 37], [CX, 41]])), "#f4f1ea")); } },
+  "Camo Jacket": { w: 4, c: "#4f5b3a", draw: () => merge(solid(MK((r, c) => has(SHIRT, r, c) && r > 38 && ((r * 5 + c * 3) % 11 < 3) && BASE[r][c] !== "o"), "#333d24"), solid(MK((r, c) => has(SHIRT, r, c) && r > 38 && (r * 3 + c * 7) % 13 < 2), "#7a7350"), solid(I(SHIRT, box(38, 23, 47, 24)), "#23291a")) },
   Tracksuit: { w: 5, c: "#1f3b8a", draw: () => merge(solid(I(SHIRT, U(line([[9, 47], [13, 40], [17, 38]], 1.6), line([[38, 47], [34, 40], [30, 38]], 1.6))), "#f4f1ea"), solid(I(SHIRT, box(38, 23, 47, 24)), "#c9ced6")) },
 };
 const COMPANIONS = {
@@ -425,8 +425,8 @@ const W = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.w]))
 export const TRAITS = {
   type: { Human: 7900, Drowned: 800, Skull: 450, Robot: 300, Oni: 220, Ghost: 150, Gilded: 80, Squid: 50, Alien: 25, Diamond: 12 },
   skin: { Porcelain: 20, Honey: 22, Tan: 22, Umber: 19, Ebony: 17 },
-  background: { "Ledger Blue": 30, "Hook Teal": 20, Slate: 20, Plum: 12, Sand: 10, Coral: 6, Gold: 1.5, Void: 0.5, Starfield: 2, Sunset: 2, "Ledger Grid": 1.5, "Sakura Drift": 1.5, Snowfall: 1.5, "Diamond Dust": 0.15 },
-  head: W(HEADS), hair: { Black: 30, Brown: 28, Blonde: 16, Ginger: 10, White: 6, Pink: 5, Lime: 5 },
+  background: { "Ledger Blue": 30, "Hook Teal": 20, Slate: 20, Oxblood: 12, Sand: 10, Rust: 6, Gold: 1.5, Void: 0.5, Starfield: 2, Sunset: 2, "Ledger Grid": 1.5, Embers: 1.5, Snowfall: 1.5, "Diamond Dust": 0.15 },
+  head: W(HEADS), hair: { Black: 30, Brown: 28, Blonde: 16, Ginger: 10, White: 6, Ash: 6, Crimson: 4 },
   eyes: W(EYEWEAR), face: W(FACES), mouth: W(MOUTHS), beard: W(BEARDS), ear: W(EARRINGS), neck: W(NECKS), clothes: W(CLOTHES), companion: W(COMPANIONS),
 };
 export const KEYS = ["type", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
@@ -452,8 +452,8 @@ export function allowed(p, key) {
   const all = Object.keys(TRAITS[key]);
   if (key === "skin") return p.type === "Human" ? all : [];
   if (key === "head") return ["Robot", "Squid", "Gilded", "Diamond", "Alien"].includes(p.type) ? all.filter((v) => !HAIR_HEADS.has(v)) : all;
-  if (key === "mouth" && p.type === "Alien") return ["None", "Bubble Gum", "Pipe", "Cigar", "Diamond Grill"].filter((v) => all.includes(v));
-  if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None", "Tongue Out"] : p.type === "Skull" ? ["None", "Pipe", "Rose"] : all;
+  if (key === "mouth" && p.type === "Alien") return ["None", "Cigarette", "Pipe", "Cigar", "Diamond Grill"].filter((v) => all.includes(v));
+  if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None", "Tongue Out"] : p.type === "Skull" ? ["None", "Pipe", "Cigar", "Cigarette"] : all;
   if (key === "eyes" && p.type === "Alien") return all.filter((v) => alienEyewearOK().has(v));
   if (key === "beard") return ["Human", "Drowned", "Oni"].includes(p.type) ? all : ["None"];
   if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(p.type) ? all : ["None"];
