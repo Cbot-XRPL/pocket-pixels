@@ -203,7 +203,7 @@ function typeExtras(p, sk, bgAt) {
   }
   if (t === "Ghost") {
     L.push(paint(U(eye(22.5, 19.5, 2, 2.2), eye(22.5, 27.5, 2, 2.2)), ramp("#26304a", "#26304a"), { outline: false, flat: true }));
-    L.push(paint(D(ell(30.5, 23.5, 1.6, 1.6), BODY.length ? MK(() => false) : null), ramp("#26304a", "#26304a"), { outline: false, flat: true }));
+    // no mouth overlay: the template's own subtle mouth shows (a dark round mouth read as lipstick)
   }
   if (t === "Gilded") L.push(sprite([".w.", "wWw", ".w."], 11, 18, { w: "#fff7d6", W: "#ffffff" }), sprite(["w"], 15, 29, { w: "#fff7d6" }));
   if (t === "Alien") {
