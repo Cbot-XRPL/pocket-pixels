@@ -3,19 +3,21 @@
 //   node scripts/punks-board.mjs
 import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
-import { render, SIZE, TRAITS, LABELS, allowed } from "../punks/sprites.mjs";
+import { render, SIZE, TRAITS, LABELS, allowed, FEMALE_HAIR } from "../punks/sprites.mjs";
 
 const BASE = { type: "Human", skin: "Honey", background: "Slate", head: "None", eyes: "None", face: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee", companion: "None" };
 const specimen = (k, v) => {
   const p = { ...BASE, [k]: v };
   if (k === "hair") p.head = "Short Hair";
+  if (k === "gender" && v === "Female") Object.assign(p, { head: "Long Hair", hair: "Brown" });
+  if (k === "head" && FEMALE_HAIR.has(v)) p.gender = "Female";
   if (["head", "beard"].includes(k)) p.hair = "Brown";
   if (k === "type" && v !== "Human") delete p.skin;
   return p;
 };
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 await mkdir("out/punks-board", { recursive: true });
-const groups = { "1-types": ["type", "skin", "background"], "2-head": ["head", "hair"], "3-face": ["eyes", "face", "mouth", "beard"], "4-body": ["ear", "neck", "clothes", "companion"] };
+const groups = { "1-types": ["type", "gender", "skin", "background"], "2-head": ["head", "hair"], "3-face": ["eyes", "face", "mouth", "beard"], "4-body": ["ear", "neck", "clothes", "companion"] };
 const T = 120, LBL = 26, PER = 9, HEAD = 40;
 for (const [name, keys] of Object.entries(groups)) {
   const parts = []; let y = 0;

@@ -18,7 +18,7 @@ while (punks.length < supply && tries++ < supply * 50) {
   seen.add(key);
   punks.push({ id: punks.length, ...p, accessories: accessories(p) });
 }
-const RANKED = ["type", "background", "head", "eyes", "mouth", "beard", "ear", "neck", "clothes", "accessories"];
+const RANKED = ["type", "gender", "background", "head", "eyes", "mouth", "beard", "ear", "neck", "clothes", "accessories"];
 const counts = {};
 for (const p of punks) for (const k of [...KEYS, "accessories"]) if (p[k] !== undefined) ((counts[k] ??= {})[p[k]] = (counts[k][p[k]] ?? 0) + 1);
 for (const p of punks) p.score = Math.round(RANKED.reduce((s, k) => s + punks.length / (counts[k]?.[p[k]] ?? punks.length), 0));

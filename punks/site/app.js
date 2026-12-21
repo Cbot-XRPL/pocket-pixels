@@ -17,7 +17,7 @@ const punks = data.rows.map((row) => { const p = {}; data.cols.forEach((k, i) =>
 const N = punks.length, counts = data.counts;
 const id4 = (n) => `#${String(n).padStart(4, "0")}`;
 const pct = (n) => `${((n / N) * 100).toFixed(n / N < 0.01 ? 2 : 1)}%`;
-const SHOWN = ["type", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
+const SHOWN = ["type", "gender", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
 const SPEC_BASE = { type: "Human", skin: "Honey", background: "Slate", head: "None", eyes: "None", face: "None", mouth: "None", beard: "None", ear: "None", neck: "None", clothes: "Black Tee", companion: "None" };
 function specimen(k, v) { const p = { ...SPEC_BASE, [k]: v }; if (k === "hair") p.head = "Short Hair"; if (k === "head" || k === "beard") p.hair = "Brown"; if (k === "type" && v !== "Human") delete p.skin; return p; }
 
@@ -185,7 +185,7 @@ function pageBuilder() {
   if (!p) p = roll(Math.random);
   const big = el("div", { class: "stage" }), fields = el("div", { class: "fields" }), match = el("div", { class: "match" });
   let grid = false;
-  function sanitize() { for (const k of ["type", "skin", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, k); if (!ok.length) delete p[k]; else if (!ok.includes(p[k])) p[k] = ok.includes("None") ? "None" : ok[0]; } }
+  function sanitize() { for (const k of ["type", "gender", "skin", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, k); if (!ok.length) delete p[k]; else if (!ok.includes(p[k])) p[k] = ok.includes("None") ? "None" : ok[0]; } }
   function draw() {
     sanitize(); sessionStorage.setItem("punkDraft", JSON.stringify(p));
     const c = canvas(p); big.replaceChildren(c);
@@ -228,7 +228,7 @@ function pageSpec() {
       el("div", {}, el("h2", { class: "sub" }, "Layer order"), el("ol", { class: "layers" }, LAYER_ORDER.map((l) => el("li", {}, l)))),
       el("div", { class: "prose" }, el("h2", { class: "sub" }, "Rules"),
         el("p", {}, el("strong", {}, "Canvas. "), "48×48, native. One hand-finished template with an eight-tone skin ramp; types are colour-ramp swaps of it plus painted features. Traits are masks cut from the template's own shapes, outlined and shaded with three-tone ramps lit from the top-left, so hats and hair grow out of the real skull and nothing floats. Exports use nearest-neighbour scaling only."),
-        el("p", {}, el("strong", {}, "Types. "), "Human 79%, Drowned 8%, Skull 4.5%, Robot 3%, Oni 2.2%, Ghost 1.5%, Gilded 0.8%, Squid 0.5%, Alien 0.25%, Diamond 0.12%. Robots, squids, gilded statues, aliens and diamonds wear hats but never hair; aliens have no ears and only wear eyewear that fully covers their eyes; squids have no mouth or ears; ghosts only stick their tongue out; only humans, the drowned and oni grow beards; face markings are for living skin and ghosts."),
+        el("p", {}, el("strong", {}, "Types. "), "Human 79%, Drowned 8%, Skull 4.5%, Robot 3%, Oni 2.2%, Ghost 1.5%, Gilded 0.8%, Squid 0.5%, Alien 0.25%, Diamond 0.12%. Robots, squids, gilded statues, aliens and diamonds wear hats but never hair; aliens have no ears and only wear eyewear that fully covers their eyes; every type has a rare female version (about 3%) with a slimmer jaw, lashes and her own hair styles (Long Hair, Bob, Ponytail), which men never get; females never grow beards, keep their hair under hats, and take every other trait as usual; squids have no mouth or ears; ghosts only stick their tongue out; only humans, the drowned and oni grow beards; face markings are for living skin and ghosts."),
         el("p", {}, el("strong", {}, "One per slot. "), "A punk has at most one head, eyewear, face marking, mouth item, beard, earring, neck item and companion. Hair colour is shared by hair and beard."),
         el("p", {}, el("strong", {}, "Companions. "), "About one punk in ten carries a companion on the right shoulder or floating at the head: a parrot, a crab, a drone, a ghost wisp or a tiny squid.")),
       el("div", {}, el("h2", { class: "sub" }, "Backgrounds"), sw(BACKGROUND)),

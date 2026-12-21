@@ -65,12 +65,30 @@ face, facial hair, mouth, ear, eyes, head, companion.
 
 One item per slot. Hair colour is shared by hair and beard.
 
-## Trait catalogue (145 values)
+### Gender
+
+Every type has a **Female** version, rolled at 3% (the rest are Male).
+
+- **Template:** the jaw and neck come in one pixel on each side, the brows thin
+  to one row and the eyes get lashes (not on Skull, Ghost, Robot or Alien,
+  whose eyes are replaced). It stays inside the male silhouette, so every
+  trait lands on it unchanged.
+- **Hair:** Long Hair, Bob and Ponytail are female-only; men never roll them,
+  and females never roll the men's cuts. Robot, Gilded and Diamond females
+  wear hair in their own material (steel, gold, ice). Squids have a mantle,
+  so a female squid is told by her lashes and slimmer neck.
+- **Hats:** a female in a hat keeps her hair: the side lengths show under the
+  hat, and the whole style shows under open-scalp items (crowns, halo,
+  headset, helmet bubble).
+- **No beards.** Every other trait rolls as usual.
+
+## Trait catalogue (148 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Embers, Snowfall, Diamond Dust.
-- **Head (28):** hair (Buzz Cut, Short, Messy, Mohawk, Long, Topknot,
-  Dreads, Big Curls) and hats (Bandana, Beanie, Tricorn, Cap, Top Hat, Hood,
+- **Gender (2):** Male, Female.
+- **Head (30):** hair (Buzz Cut, Short, Messy, Mohawk, Topknot,
+  Dreads, Big Curls; female-only Long Hair, Bob, Ponytail) and hats (Bandana, Beanie, Tricorn, Cap, Top Hat, Hood,
   Crown, Halo, Cowboy Hat, Viking Helmet, Wizard Hat, Chef Hat, Node Headset,
   Squid Buddy, Kitsune Mask, Army Helmet, Bucket Hat, Space Helmet, Diamond Crown).
 - **Eyes (16):** Specs, Shades, Gold Aviators, 3D Glasses, Eye Patch, Monocle,

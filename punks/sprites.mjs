@@ -62,6 +62,15 @@ const BASE = [
   "......ockcCCCckkkkkkkkkkkckkkkkkkkCCCCCCCo......",
   "......ockkCCCCckkkkkkkkkkkkkkkkkkkCCCCCCCo......"
 ];
+// Female template: the jaw and neck come in one pixel on each side and the brows thin to one row.
+// It stays inside the male silhouette, so every trait still lands on it unchanged.
+const BASE_F = BASE.map((row, r) => {
+  const a = [...row];
+  if (r >= 28 && r <= 35) { const L = row.indexOf("o"), R = row.lastIndexOf("o"); a[L] = "."; a[L + 1] = "o"; a[R] = "."; a[R - 1] = "o"; }
+  if (r === 21) for (let c = 17; c <= 30; c++) if ((c <= 21 || c >= 25) && "12".includes(a[c])) a[c] = "3";
+  return a.join("");
+});
+const LASHES = [[22, 18], [21, 17], [22, 29], [21, 30]];
 const SKIN_REF = ["#744f33", "#946542", "#ae7a53", "#c59065", "#d49e71", "#e1ac7d", "#e4b080", "#f4caa1"];
 const SHIRT_REF = { C: "#39393b", c: "#4e4f52", k: "#505154", K: "#5f5f61" };
 const OUT = "#0e0e10";
@@ -181,12 +190,12 @@ const TYPES = {
   Human: { skin: (p) => skinRamp(SKIN_MAIN[p.skin ?? "Honey"]) },
   Drowned: { skin: () => skinRamp("#93b5a6"), pupil: "#3a1414" },
   Oni: { skin: () => skinRamp("#d4553f"), white: "#f6d860", pupil: "#3a0d08" },
-  Ghost: { skin: () => skinRamp("#dfe8f6").map((c) => al(c, 0.8)), out: "#7c8fb0", white: "#26304a", pupil: "#26304a", glint: "#26304a" },
-  Gilded: { skin: () => ["#5a3f10", "#7a5716", "#9a6f1c", "#b8892a", "#cf9f30", "#dfb23a", "#e8be45", "#fff1b8"], white: "#fff1b8", pupil: "#5a3f10" },
-  Alien: { skin: () => skinRamp("#b6a8ee"), out: "#1a1430", eyes: ALIEN_EYES },
-  Diamond: { skin: () => ["#1f4f86", "#3a78b8", "#5e9bd6", "#7fb8ea", "#9fd0f5", "#b5ddf9", "#c6e6fc", "#ffffff"], out: "#0e1d36", white: "#ffffff", pupil: "#1b4f8a", glint: "#ffffff" },
-  Skull: { skin: () => ["#6d665a", "#8c8574", "#a89f8b", "#c4bba5", "#d6cdb6", "#e3dbc6", "#e8e1cd", "#f7f2e4"] },
-  Robot: { skin: () => ["#3f454c", "#555c64", "#6b737c", "#808892", "#959ea8", "#a7b0ba", "#b4bdc6", "#e1e7ec"] },
+  Ghost: { lashes: false, skin: () => skinRamp("#dfe8f6").map((c) => al(c, 0.8)), out: "#7c8fb0", white: "#26304a", pupil: "#26304a", glint: "#26304a" },
+  Gilded: { hair: "#c9972a", skin: () => ["#5a3f10", "#7a5716", "#9a6f1c", "#b8892a", "#cf9f30", "#dfb23a", "#e8be45", "#fff1b8"], white: "#fff1b8", pupil: "#5a3f10" },
+  Alien: { lashes: false, skin: () => skinRamp("#b6a8ee"), out: "#1a1430", eyes: ALIEN_EYES },
+  Diamond: { hair: "#8fc4ee", skin: () => ["#1f4f86", "#3a78b8", "#5e9bd6", "#7fb8ea", "#9fd0f5", "#b5ddf9", "#c6e6fc", "#ffffff"], out: "#0e1d36", white: "#ffffff", pupil: "#1b4f8a", glint: "#ffffff" },
+  Skull: { lashes: false, skin: () => ["#6d665a", "#8c8574", "#a89f8b", "#c4bba5", "#d6cdb6", "#e3dbc6", "#e8e1cd", "#f7f2e4"] },
+  Robot: { lashes: false, hair: "#6b737c", skin: () => ["#3f454c", "#555c64", "#6b737c", "#808892", "#959ea8", "#a7b0ba", "#b4bdc6", "#e1e7ec"] },
   Squid: { skin: () => skinRamp("#2ee6d6"), white: "#f7f2de", pupil: "#0b1f1e" },
 };
 function typeExtras(p, sk, bgAt) {
@@ -273,18 +282,29 @@ function typeExtras(p, sk, bgAt) {
 }
 
 // ---------------- traits: hair and hats ----------------
-const HAIR_HEADS = new Set(["Buzz Cut", "Short Hair", "Messy Hair", "Mohawk", "Long Hair", "Topknot", "Dreads", "Big Curls"]);
+const HAIR_HEADS = new Set(["Buzz Cut", "Short Hair", "Messy Hair", "Mohawk", "Long Hair", "Bob", "Ponytail", "Topknot", "Dreads", "Big Curls"]);
+// styles only females roll, and head items that leave the scalp bare (a female's hair shows in full under those)
+export const FEMALE_HAIR = new Set(["Long Hair", "Bob", "Ponytail"]);
+const SCALP_OPEN = new Set(["Halo", "Crown", "Diamond Crown", "Squid Buddy", "Kitsune Mask", "Node Headset", "Space Helmet"]);
+const HAIRLESS = ["Robot", "Squid", "Gilded", "Diamond", "Alien"];
 function hairCap(lineRow = 14, temple = 19, vol = 1) {
   const H1 = dil(SKULL, vol);
   return MK((r, c) => { if (!has(H1, r, c) || r > 23) return false; const [L, R] = span(SKULL, Math.min(Math.max(r, 12), 19)); const side = c <= L + 1 || c >= R - 1; return r <= lineRow || (side && r <= temple); });
 }
+const F_LONG = U(poly([[10.5, 15], [16, 15], [16, 33], [14, 40], [10, 40], [9.5, 30]]), poly([[37.5, 15], [32, 15], [32, 33], [34, 40], [38, 40], [38.5, 30]]));
+const F_BOB = U(poly([[12, 15], [16, 15], [16, 31], [15, 33.5], [11, 33.5], [10.5, 30], [11.5, 24]]), poly([[36, 15], [32, 15], [32, 31], [33, 33.5], [37, 33.5], [37.5, 30], [36.5, 24]]));
+const longTex = (r, c, col, rp, e, m) => (e ? col : r > 18 && (c === 12 || c === 35 || c === 14 || c === 33) ? rp.d : strands(r, c, col, rp, e, m));
+// a female wearing a hat keeps her hair: the side lengths under a hat, the whole style under an open-scalp item
+const femaleUnder = (hr, full) => paint(full ? U(hairCap(14, 21, 2), F_LONG) : F_LONG, hr, { tex: longTex });
 const HEADS = {
   None: { w: 8 },
   "Buzz Cut": { w: 10, draw: (hr) => paint(hairCap(13, 17, 0), hr, { tex: (r, c, col, rp, e) => (e ? col : (r + c) % 2 ? rp.d : rp.m) }) },
   "Short Hair": { w: 14, draw: (hr) => paint(hairCap(14, 19, 1), hr, { tex: strands }) },
   "Messy Hair": { w: 12, draw: (hr) => paint(U(hairCap(15, 20, 1), poly([[15, 11], [14, 5], [18, 9], [19, 3], [22, 8], [24, 2], [26, 8], [29, 4], [29.5, 9], [33, 6], [32.5, 12]])), hr, { tex: strands }) },
   Mohawk: { w: 7, draw: (hr) => merge(paint(hairCap(11, 15, 0), { ...hr, m: hr.d, l: hr.d }, { tex: (r, c, col, rp, e) => (e ? col : (r + c) % 2 ? mul(rp.m, 0.6) : rp.d) }), paint(U(poly([[19.5, 12], [18.5, 5], [20.5, 7], [20, 2.5], [22.5, 4.5], [23.5, 2], [25, 4.5], [27.5, 2.5], [27, 7], [29, 5], [28, 12]]), box(9, 20, 14, 27)), hr, { tex: (r, c, col, rp, e) => (e ? col : c === 21 || c === 25 ? rp.d : c === 23 ? rp.l : col) })) },
-  "Long Hair": { w: 10, draw: (hr) => paint(U(hairCap(14, 21, 2), poly([[10.5, 15], [16, 15], [16, 33], [14, 40], [10, 40], [9.5, 30]]), poly([[37.5, 15], [32, 15], [32, 33], [34, 40], [38, 40], [38.5, 30]])), hr, { tex: (r, c, col, rp, e, m) => (e ? col : r > 18 && (c === 12 || c === 35 || c === 14 || c === 33) ? rp.d : strands(r, c, col, rp, e, m)) }) },
+  "Long Hair": { w: 30, draw: (hr) => paint(U(hairCap(14, 21, 2), F_LONG), hr, { tex: longTex }) },
+  Bob: { w: 25, draw: (hr) => paint(U(hairCap(14, 21, 2), F_BOB), hr, { tex: strands }) },
+  Ponytail: { w: 20, draw: (hr) => merge(paint(D(poly([[32.5, 10.5], [38.5, 9], [42.5, 14], [42.5, 26], [40, 34], [36.5, 35], [38, 26], [37, 18], [33, 15.5]]), HEAD), hr, { tex: strands }), paint(hairCap(13, 19, 1), hr, { tex: (r, c, col, rp, e) => (e ? col : c % 3 === 0 && r > 9 ? rp.d : col) }), solid(box(12, 34, 14, 35), "#1c1c20")) },
   Topknot: { w: 3, draw: (hr) => merge(paint(hairCap(13, 19, 1), hr, { tex: (r, c, col, rp, e) => (e ? col : c % 3 === 0 && r > 9 ? rp.d : col) }), paint(ell(5.5, 23.5, 3.5, 4), hr, { tex: curls }), paint(box(8, 21, 9, 26), ramp("#c0392b"))) },
   Dreads: { w: 4, draw: (hr) => { const side = U(box(13, 8, 36, 10), box(13, 11, 40, 13)), locks = U(side, flipX(side)); const rope = (r, c, col, rp, e) => { if (e) return col; const inner = c >= 11 && c <= 36, k = (r + (inner ? 1 : 0)) % 3; return k === 0 ? rp.d : c === 9 || c === 11 || c === 34 || c === 36 ? rp.l : rp.m; }; return merge(paint(locks, hr, { tex: rope }), paint(hairCap(14, 19, 1), hr, { tex: (r, c, col, rp, e) => (e ? col : c % 3 === 0 ? rp.d : r % 3 === 2 ? rp.l : col) })); } },
   "Big Curls": { w: 6, draw: (hr) => paint(D(U(ell(15, CX, 12, 15), MK((r, c) => r >= 15 && r <= 30 && (c <= 15 || c >= 32) && has(ell(18, CX, 14, 15), r, c))), MK((r, c) => r >= 16 && has(SKULL, r, c) && c > 15 && c < 32)), hr, { tex: curls }) },
@@ -424,14 +444,15 @@ const COMPANIONS = {
 // ---------------- weights, labels, rules ----------------
 const W = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.w]));
 export const TRAITS = {
+  gender: { Male: 97, Female: 3 },
   type: { Human: 7900, Drowned: 800, Skull: 450, Robot: 300, Oni: 220, Ghost: 150, Gilded: 80, Squid: 50, Alien: 25, Diamond: 12 },
   skin: { Porcelain: 20, Honey: 22, Tan: 22, Umber: 19, Ebony: 17 },
   background: { "Ledger Blue": 30, "Hook Teal": 20, Slate: 20, Oxblood: 12, Sand: 10, Rust: 6, Gold: 1.5, Void: 0.5, Starfield: 2, Sunset: 2, "Ledger Grid": 1.5, Embers: 1.5, Snowfall: 1.5, "Diamond Dust": 0.15 },
   head: W(HEADS), hair: { Black: 30, Brown: 28, Blonde: 16, Ginger: 10, White: 6, Ash: 6, Crimson: 4 },
   eyes: W(EYEWEAR), face: W(FACES), mouth: W(MOUTHS), beard: W(BEARDS), ear: W(EARRINGS), neck: W(NECKS), clothes: W(CLOTHES), companion: W(COMPANIONS),
 };
-export const KEYS = ["type", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
-export const LABELS = { type: "Type", skin: "Skin", background: "Background", head: "Head", hair: "Hair Colour", eyes: "Eyes", face: "Face", mouth: "Mouth", beard: "Facial Hair", ear: "Ear", neck: "Neck", clothes: "Clothes", companion: "Companion" };
+export const KEYS = ["type", "gender", "skin", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
+export const LABELS = { type: "Type", gender: "Gender", skin: "Skin", background: "Background", head: "Head", hair: "Hair Colour", eyes: "Eyes", face: "Face", mouth: "Mouth", beard: "Facial Hair", ear: "Ear", neck: "Neck", clothes: "Clothes", companion: "Companion" };
 export const LAYER_ORDER = ["background + pattern", "template + type", "clothes", "neck", "face", "facial hair", "mouth", "ear", "eyes", "head", "companion"];
 export const ANCHORS = { crown: [0, 8], scalp: [8, 15], brow: [19, 21], eyes: [21, 24], ears: [20, 27], cheeks: [24, 28], nose: [25, 27], mouth: [28, 32], jaw: [30, 37], shoulder: [29, 41], neck: [34, 39], chest: [38, 47] };
 export const accessories = (p) => ["head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion"].filter((k) => p[k] && p[k] !== "None").length;
@@ -452,18 +473,26 @@ function alienEyewearOK() {
 export function allowed(p, key) {
   const all = Object.keys(TRAITS[key]);
   if (key === "skin") return p.type === "Human" ? all : [];
-  if (key === "head") return ["Robot", "Squid", "Gilded", "Diamond", "Alien"].includes(p.type) ? all.filter((v) => !HAIR_HEADS.has(v)) : all;
+  const fem = p.gender === "Female";
+  if (key === "head") {
+    if (p.type === "Squid") return all.filter((v) => !HAIR_HEADS.has(v)); // the mantle leaves no room for hair
+    if (fem) return all.filter((v) => FEMALE_HAIR.has(v) || (!HAIR_HEADS.has(v) && v !== "None")); // her own styles, or any hat
+    const male = all.filter((v) => !FEMALE_HAIR.has(v));
+    return HAIRLESS.includes(p.type) ? male.filter((v) => !HAIR_HEADS.has(v)) : male;
+  }
   if (key === "mouth" && p.type === "Alien") return ["None", "Cigarette", "Pipe", "Cigar", "Diamond Grill"].filter((v) => all.includes(v));
   if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None", "Tongue Out"] : p.type === "Skull" ? ["None", "Pipe", "Cigar", "Cigarette"] : all;
   if (key === "eyes" && p.type === "Alien") return all.filter((v) => alienEyewearOK().has(v));
-  if (key === "beard") return ["Human", "Drowned", "Oni"].includes(p.type) ? all : ["None"];
+  if (key === "beard") return !fem && ["Human", "Drowned", "Oni"].includes(p.type) ? all : ["None"];
   if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(p.type) ? all : ["None"];
   if (key === "ear") return ["Squid", "Skull", "Alien"].includes(p.type) ? ["None"] : all;
+  if (key === "hair" && TYPES[p.type]?.hair) return []; // statues and robots have hair in their own material
+  if (key === "hair" && fem && p.type !== "Squid") return all;
   if (key === "hair") return HAIR_HEADS.has(p.head) || (p.beard && p.beard !== "None" && p.beard !== "Stubble") ? all : [];
   return all;
 }
 function pick(rand, weights, keys) { const total = keys.reduce((s, k) => s + weights[k], 0); let r = rand() * total; for (const k of keys) if ((r -= weights[k]) < 0) return k; return keys.at(-1); }
-export function roll(rand) { const p = {}; for (const key of ["type", "skin", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, key); if (ok.length) p[key] = pick(rand, TRAITS[key], ok); } return p; }
+export function roll(rand) { const p = {}; for (const key of ["type", "gender", "skin", "background", "clothes", "head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion", "hair"]) { const ok = allowed(p, key); if (ok.length) p[key] = pick(rand, TRAITS[key], ok); } return p; }
 export function mulberry32(seed) { let a = (seed ^ 0x9e3779b9) >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 // ---------------- render ----------------
@@ -486,11 +515,14 @@ export function render(p, { transparent = false } = {}) {
   const shirt = (ref) => { const [r, g, b] = hx(ref); return hex(cr * r / sr, cg * g / sg, cb * b / sb); };
   const basePal = { o: T.out ?? OUT, p: T.pupil ?? "#1a120c", w: T.white ?? "#f4efe6", g: T.glint ?? "#ffffff", C: shirt(SHIRT_REF.C), c: shirt(SHIRT_REF.c), k: shirt(SHIRT_REF.k), K: shirt(SHIRT_REF.K) };
   for (let i = 0; i < 8; i++) basePal[String(i + 1)] = sk[i];
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const ch = BASE[r][c]; if (ch !== ".") put(r * N + c, basePal[ch]); }
+  const fem = p.gender === "Female", TPL = fem ? BASE_F : BASE;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const ch = TPL[r][c]; if (ch !== ".") put(r * N + c, basePal[ch]); }
   const extras = typeExtras(p, sk), layers = [...extras], later = [];
-  const hr = ramp(HAIR[p.hair] ?? HAIR.Brown, mul(HAIR[p.hair] ?? HAIR.Brown, 0.32));
+  if (fem && T.lashes !== false) layers.push(new Map(LASHES.map(([r, c]) => [r * N + c, "#1a120c"])));
+  const hc = T.hair ?? HAIR[p.hair] ?? HAIR.Brown, hr = ramp(hc, mul(hc, 0.32));
   for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", Object.assign([...sk], { eyes: T.eyes })], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]];
+    if (key === "head" && fem && p.type !== "Squid" && !HAIR_HEADS.has(p.head)) layers.push(femaleUnder(hr, !t?.draw || SCALP_OPEN.has(p.head)));
     // beams (over: true) shine through hair, hoods and helmets, so they draw after the head layer
     if (t?.draw && t.over) later.push(t.draw(arg ?? hr)); else if (t?.draw) layers.push(t.draw(arg ?? hr));
     if (key === "head") layers.push(...later);
