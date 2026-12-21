@@ -420,6 +420,8 @@ const NECKS = {
 // ---------------- traits: clothes and companions ----------------
 const CLOTHES = {
   "Red Tee": { w: 9, c: "#b8432f" }, "Blue Tee": { w: 9, c: "#2f5f9e" }, "Green Tee": { w: 7, c: "#3d7a4a" }, "White Tee": { w: 7, c: "#e9e6de" }, "Black Tee": { w: 8, c: "#2a2b30" },
+  // OneXah mark: the white two-arm spiral on the brand's dark navy, 7x7 on the chest
+  "OneXah Tee": { w: 3, c: "#1c2030", draw: () => sprite(["..WWWWW", ".W.....", "W..WW..", "W.WWW.W", "..WW..W", ".....W.", "WWWWW.."], 41, 20, { W: "#f4f6fa" }) },
   Hoodie: { w: 20, c: "#6b6f76", draw: () => merge(paint(I(SHIRT, box(37, 0, 40, N)), ramp("#55595f"), { outline: false }), solid(U(line([[21, 39], [20.5, 46]], 1), line([[26, 39], [26.5, 46]], 1)), "#eceff3")) },
   "Striped Shirt": { w: 15, c: "#f1efe9", draw: () => solid(MK((r, c) => has(SHIRT, r, c) && r % 3 === 0 && r > 38), "#1f2f57") },
   Suit: { w: 12, c: "#26272e", draw: () => merge(solid(I(SHIRT, poly([[18, 37], [29, 37], [25, 48], [22, 48]])), "#efeeea"), solid(I(SHIRT, poly([[22.5, 38], [24.5, 38], [25, 47], [22, 47]])), "#a3242f"), solid(I(SHIRT, U(line([[18, 37], [22, 46]], 1), line([[29, 37], [25, 46]], 1))), "#15161b")) },
@@ -434,6 +436,7 @@ const CLOTHES = {
 };
 const COMPANIONS = {
   None: { w: 90 },
+  Raven: { w: 2, draw: () => sprite(["....oooo..", "...oKKKKo.", "ooooKrKKKo", "oGGgKKKKKo", ".oooKKhhKo", "...oKhhhBo", "...oKhhBBo", "...oKKhBBo", "....oKBBBo", "....oKBBo.", ".....ooBBo", "....ff.oo."], 29, 34, { o: "#050507", K: "#2b2e3f", B: "#191a24", h: "#6a74b0", G: "#c3c8d2", g: "#7a7f8a", r: "#ff4d3d", f: "#8a8f99" }) },
   Parrot: { w: 3, draw: () => sprite(["...oooo..", "..oggggo.", ".ogwkgggo", "oyyogggGo", "oyoggggGo", ".o.rggGGo", "..orrgGGo", "..orrrGGo", "..obrrGo.", "..obbbo..", "...obo...", "..yy.yy.."], 29, 34, { o: OUT, g: "#3fae4a", G: "#2a7a34", y: "#f2c230", w: "#ffffff", k: "#111111", r: "#d6402e", b: "#2f6bd8" }) },
   "Shoulder Squid": { w: 1.5, draw: () => sprite(["...oo...", "..oqqo..", ".oqqqqo.", ".oqqqQo.", ".oqkqkqo", ".oqqqqQo", "..oqqQo.", ".oqoqoqo", ".oqoqoqo", "..o.o.o."], 31, 35, { o: "#0c3e3a", q: "#2ee6d6", Q: "#18b3a6", k: "#0b1f1e" }) },
   Crab: { w: 2.5, draw: () => sprite([".oo.......oo.", "occo.....occo", "oco..k.k..oco", ".ooocccccooo.", "..occccccccoo", ".oCCCCCCCCCo.", ".o.o.o.o.o.o."], 34, 33, { o: "#3a0e0a", c: "#e0483d", C: "#b0342c", k: "#111111" }) },

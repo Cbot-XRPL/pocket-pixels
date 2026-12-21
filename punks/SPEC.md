@@ -82,7 +82,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   headset, helmet bubble).
 - **No beards.** Every other trait rolls as usual.
 
-## Trait catalogue (148 values)
+## Trait catalogue (150 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Embers, Snowfall, Diamond Dust.
@@ -102,10 +102,10 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   Fang, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
 - **Neck (9):** Gold and Silver Chain, Bowtie, Scarf, Dog Tags, Hook Pendant,
   Spiked Collar, Iced Chain.
-- **Clothes (16):** five tees, Hoodie, Striped Shirt, Suit, Leather Jacket,
+- **Clothes (17):** five tees, OneXah Tee, Hoodie, Striped Shirt, Suit, Leather Jacket,
   Kimono, Ugly Sweater, Captain's Coat, Lab Coat, Turtleneck, Camo Jacket,
   Tracksuit.
-- **Companion (6):** Parrot, Shoulder Squid, Crab, Drone, Ghost Wisp.
+- **Companion (7):** Raven, Parrot, Shoulder Squid, Crab, Drone, Ghost Wisp.
 
 **The Diamond tier** is the grail set, each well under 1%: the Diamond
 type (7 in the seed-2026 roll of 10,000), Diamond Crown, Diamond Eyes, Diamond Grill,
@@ -118,7 +118,8 @@ Black, Brown, Blonde, Ginger, White, Ash and Crimson; flat backgrounds lean
 slate, teal, oxblood and rust.
 
 Xahau nods: Hook Teal and Ledger Grid backgrounds, the Hook Tattoo, Hook Earring,
-Diamond Hook and Hook Pendant (Xahau Hooks), and the Node Headset.
+Diamond Hook and Hook Pendant (Xahau Hooks), the Node Headset, and the
+OneXah Tee (the OneXah spiral mark in white on its dark navy).
 
 ## Review board
 
