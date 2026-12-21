@@ -379,12 +379,36 @@ const MOUTHS = {
   Cigar: { w: 2, draw: () => merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })) },
 };
 const JAW = MK((r, c) => has(SKULL, r, c) && r >= 26);
+// Facial hair grows out of the skin: the dark outline only runs where it leaves the face,
+// and a soft broken fringe sits where it meets skin, so nothing reads as a stuck-on bib.
+const FACE_IN = MK((r, c) => has(JAW, r, c) && BASE[r][c] !== "o" && r <= 35);
+const JAW1 = dil(JAW, 1);
+const cheek = (c) => { const d = Math.abs(c - CX); return d > 8 ? 26 : d > 7 ? 27 : d > 6 ? 28 : d > 5 ? 29 : 28; };
+const LIPS = U(box(30, 21, 30, 26), box(31, 22, 31, 25));
+const BEARD_FULL = MK((r, c) => has(JAW1, r, c) && c >= 14 && c <= 33 && r >= cheek(c) && (r <= 35 || (r === 36 && c >= 18 && c <= 29) || (r === 37 && c >= 20 && c <= 27)) && !has(LIPS, r, c) && !(r === 28 && (c === 23 || c === 24)));
+function whiskers(m, rp, { fringe = true } = {}) {
+  const L = new Map(), off = (r, c) => !has(m, r, c) && !has(FACE_IN, r, c) && !has(LIPS, r, c);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    if (!has(m, r, c)) {
+      if (fringe && has(m, r + 1, c) && has(FACE_IN, r, c) && !has(LIPS, r, c) && !has(m, r - 1, c) && !has(m, r - 2, c) && (c + r) % 2 === 0) L.set(r * N + c, rp.m + "66");
+      continue;
+    }
+    let col = rp.m;
+    if (off(r - 1, c) || off(r + 1, c) || off(r, c - 1) || off(r, c + 1)) col = rp.o;
+    else if (off(r + 2, c) || off(r, c + 2) || !has(m, r + 1, c)) col = rp.d;
+    else if (!has(m, r - 1, c)) col = c < CX ? rp.l : rp.m;
+    else if (c % 3 === 1 && Math.floor((r + c) / 2) % 3 === 0) col = rp.d; // short staggered strands, not dots
+    else if (c % 3 === 2 && Math.floor((r + c) / 2) % 3 === 1 && c < CX) col = rp.l;
+    L.set(r * N + c, col);
+  }
+  return L;
+}
 const BEARDS = {
   None: { w: 55 },
-  Stubble: { w: 15, draw: () => solid(MK((r, c) => has(JAW, r, c) && r >= 28 && !(r === 30 && c >= 21 && c <= 26) && (r + c) % 2 === 0), "#1a100a55") },
-  Mustache: { w: 12, draw: (hr) => paint(U(box(28, 19, 29, 28), box(30, 19, 30, 19), box(30, 28, 30, 28)), hr, { outline: false }) },
-  Goatee: { w: 10, draw: (hr) => paint(U(box(31, 21, 34, 26), box(35, 22, 35, 25)), hr, { tex: strands }) },
-  "Full Beard": { w: 8, draw: (hr) => paint(D(U(I(dil(JAW, 1), box(26, 0, 38, N)), box(28, 19, 29, 28)), box(30, 21, 31, 26)), hr, { tex: strands }) },
+  Stubble: { w: 15, draw: () => { const L = new Map(); for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (has(BEARD_FULL, r, c) && has(FACE_IN, r, c) && (r + c) % 2 === 0) L.set(r * N + c, has(BEARD_FULL, r - 1, c) || has(LIPS, r - 1, c) ? "#1a100a55" : "#1a100a2c"); return L; } },
+  Mustache: { w: 12, draw: (hr) => whiskers(U(box(28, 20, 28, 22), box(28, 25, 28, 27), box(29, 19, 29, 28), box(30, 19, 30, 19), box(30, 28, 30, 28)), hr, { fringe: false }) },
+  Goatee: { w: 10, draw: (hr) => whiskers(U(box(32, 22, 32, 25), box(33, 21, 35, 26), box(36, 22, 36, 25)), hr) },
+  "Full Beard": { w: 8, draw: (hr) => whiskers(BEARD_FULL, hr) },
 };
 // fish hook hanging from the left lobe: eye at the top, shank, J-curve, barbed point
 const HOOK = ["...SS.", "..S..s", "...Ss.", "....S.", "SS..S.", "S...S.", "Ss..s.", ".sSSs."];
