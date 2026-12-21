@@ -238,7 +238,8 @@ function typeExtras(p, sk, bgAt) {
   }
   if (t === "Robot") {
     L.push(paint(U(eye(22.5, 19.5, 1.8, 2.6), eye(22.5, 27.5, 1.8, 2.6)), { o: "#16191d", d: "#1a7f9a", m: "#57e3f7", l: "#bff7ff", h: "#ffffff" }));
-    L.push(paint(box(28, 19, 32, 28), { o: "#16191d", d: "#2b3036", m: "#3d444c", l: "#3d444c", h: "#3d444c" }, { tex: (r, c, col, rp, e) => (!e && c % 2 === 0 ? "#9aa3ad" : col) }));
+    // speaker grille: small, recessed, steel-grey edge instead of a heavy black frame
+    L.push(solid(box(29, 20, 31, 27), "#4a5159"), solid(MK((r, c) => (r === 30 || r === 31) && c >= 21 && c <= 26 && c % 2 === 1), "#c3cad2"), solid(box(29, 21, 29, 26), "#3f454c"));
     L.push(solid(MK((r, c) => r === 15 && has(SKULL, r, c) && c > 14 && c < 33), sk[2]), solid(U(box(12, 18, 12, 18), box(12, 29, 12, 29), box(33, 19, 33, 19), box(33, 28, 33, 28)), "#e1e7ec"));
     if (!p.head || p.head === "None") L.push(paint(box(5, 23, 8, 24), ramp("#6b737c")), paint(ell(3.5, 23.5, 1.6, 1.6), ramp("#e0483d"), { outline: false }));
   }
