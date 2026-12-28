@@ -103,6 +103,10 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   Plaster.
 - **Mouth (10):** Smile, Grin, Pipe, Cigarette, Gold Tooth, Fangs,
   Toothpick, Cigar, Diamond Grill.
+  Every lipped mouth is a **hook smirk**: a flat line whose right corner curls
+  up into a point (the XRPL punks wear an X, Xahau wears the hook). Traits held
+  in the mouth sit on the right, so they flip the curl to the left corner.
+  Skull, Robot and Squid keep their own teeth, grille and tentacles.
 - **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Black Plug,
   Fang, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
 - **Neck (9):** Gold and Silver Chain, Bowtie, Scarf, Dog Tags, Hook Pendant,
@@ -122,7 +126,7 @@ yellow-white sibling of Laser Eyes, at about 1%.
 Black, Brown, Blonde, Ginger, White, Ash and Crimson; flat backgrounds lean
 slate, teal, oxblood and rust.
 
-Xahau nods: Hook Teal and Ledger Grid backgrounds, the Hook Tattoo, Hook Earring,
+Xahau nods: the hook-smirk mouth on every punk, Hook Teal and Ledger Grid backgrounds, the Hook Tattoo, Hook Earring,
 Diamond Hook and Hook Pendant (Xahau Hooks), the Node Headset, and the
 OneXah Tee (the OneXah spiral mark in white on its dark navy).
 

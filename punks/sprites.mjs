@@ -366,17 +366,24 @@ const FACES = {
   "Hook Tattoo": { w: 2, draw: () => sprite(["..oo.", ".o..o", "..oo.", "...o.", "o..o.", "oo.o.", ".oo.."], 24, 28, { o: "#132f5ce0" }) },
   Plaster: { w: 4, draw: () => merge(paint(box(25, 28, 27, 32), ramp("#f1e6d4", "#b9a88f"), { outline: false }), solid(U(box(26, 29, 26, 31), box(25, 30, 27, 30)), "#c9564b")) },
 };
+// Every mouth is a hook: a flat line whose corner curls up into a point, so it reads as a smirk
+// (the XRPL punks wear an X, Xahau wears the hook). Anything held in the mouth sits on the right,
+// so those traits flip the curl to the left corner.
+const NO_LIPS = new Set(["Skull", "Robot", "Squid"]);
+const mirror = (L) => new Map([...L].map(([i, v]) => [Math.floor(i / N) * N + (N - 1 - (i % N)), v]));
+const hookMouth = (sk, left = false) => { const L = sprite([".....t.", "......c", "llllll."], 28, 21, { l: sk[0], c: sk[0], t: sk[0] }); return left ? mirror(L) : L; };
+const GRIN_CURL = (sk) => sprite(["t.", ".c"], 27, 27, { c: sk[0], t: sk[0] });
 const MOUTHS = {
   None: { w: 60 },
-  Smile: { w: 14, draw: (sk) => solid(U(box(30, 21, 30, 26), box(29, 20, 29, 20), box(29, 27, 29, 27)), sk[0]) },
-  Grin: { w: 8, draw: (sk) => merge(solid(box(29, 20, 31, 27), sk[0]), solid(box(30, 21, 30, 26), "#f4efe2")) },
-  Pipe: { w: 7, draw: () => merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")) },
-  Cigarette: { w: 5, draw: () => merge(sprite(["fwwwwwwe", "FsssssaE"], 30, 25, { f: "#d9a066", F: "#b07a45", w: "#f7f4ee", s: "#cfc9bf", a: "#8f8a82", e: "#ffb03a", E: "#e0483d" }), sprite([".s", "s.", ".s", "s."], 25, 33, { s: "#d8d8d8aa" })) },
-  "Gold Tooth": { w: 3, draw: (sk) => merge(solid(box(29, 20, 31, 27), sk[0]), solid(box(30, 21, 30, 26), "#f4efe2"), solid(box(30, 23, 30, 23), "#f2c230")) },
-  "Diamond Grill": { w: 0.3, draw: (sk) => merge(solid(box(29, 20, 32, 27), sk[0]), solid(box(30, 21, 31, 26), "#e6f6ff"), solid(MK((r, c) => r >= 30 && r <= 31 && c >= 21 && c <= 26 && (r + c) % 2 === 0), "#8fd0ff"), solid(box(30, 22, 30, 22), "#ffffff"), sparkle(28, 28)) },
-  Fangs: { w: 3, draw: (sk) => merge(solid(box(30, 21, 30, 26), sk[0]), solid(U(box(31, 22, 32, 22), box(31, 25, 32, 25)), "#f7f2e4")) },
-  Toothpick: { w: 3, draw: () => merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")) },
-  Cigar: { w: 2, draw: () => merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })) },
+  Smile: { w: 14, draw: (sk) => solid(box(29, 20, 29, 20), sk[0]) },
+  Grin: { w: 8, draw: (sk) => merge(solid(box(29, 20, 31, 27), sk[0]), solid(box(30, 21, 30, 26), "#f4efe2"), GRIN_CURL(sk)) },
+  Pipe: { w: 7, left: true, draw: () => merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")) },
+  Cigarette: { w: 5, left: true, draw: () => merge(sprite(["fwwwwwwe", "FsssssaE"], 30, 25, { f: "#d9a066", F: "#b07a45", w: "#f7f4ee", s: "#cfc9bf", a: "#8f8a82", e: "#ffb03a", E: "#e0483d" }), sprite([".s", "s.", ".s", "s."], 25, 33, { s: "#d8d8d8aa" })) },
+  "Gold Tooth": { w: 3, draw: (sk) => merge(solid(box(29, 20, 31, 27), sk[0]), solid(box(30, 21, 30, 26), "#f4efe2"), solid(box(30, 23, 30, 23), "#f2c230"), GRIN_CURL(sk)) },
+  "Diamond Grill": { w: 0.3, draw: (sk) => merge(solid(box(29, 20, 32, 27), sk[0]), solid(box(30, 21, 31, 26), "#e6f6ff"), solid(MK((r, c) => r >= 30 && r <= 31 && c >= 21 && c <= 26 && (r + c) % 2 === 0), "#8fd0ff"), solid(box(30, 22, 30, 22), "#ffffff"), GRIN_CURL(sk), sparkle(28, 30)) },
+  Fangs: { w: 3, draw: () => merge(solid(U(box(31, 22, 32, 22), box(31, 25, 32, 25)), "#f7f2e4")) },
+  Toothpick: { w: 3, left: true, draw: () => merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")) },
+  Cigar: { w: 2, left: true, draw: () => merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })) },
 };
 const JAW = MK((r, c) => has(SKULL, r, c) && r >= 26);
 // Facial hair grows out of the skin: the dark outline only runs where it leaves the face,
@@ -550,6 +557,7 @@ export function render(p, { transparent = false } = {}) {
   const hc = T.hair ?? HAIR[p.hair] ?? HAIR.Brown, hr = ramp(hc, mul(hc, 0.32));
   for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", Object.assign([...sk], { eyes: T.eyes })], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]];
+    if (key === "mouth" && !NO_LIPS.has(kindOf(p))) layers.push(hookMouth(sk, t?.left));
     if (key === "head" && fem && p.type !== "Squid" && !HAIR_HEADS.has(p.head)) layers.push(femaleUnder(hr, !t?.draw || SCALP_OPEN.has(p.head)));
     // beams (over: true) shine through hair, hoods and helmets, so they draw after the head layer
     if (t?.draw && t.over) later.push(t.draw(arg ?? hr)); else if (t?.draw) layers.push(t.draw(arg ?? hr));
