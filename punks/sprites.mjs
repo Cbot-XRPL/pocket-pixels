@@ -249,13 +249,11 @@ function typeExtras(p, sk, bgAt) {
     const sockets = U(eye(22.5, 19.5, 2.4, 2.7), eye(22.5, 27.5, 2.4, 2.7));
     L.push(paint(sockets, ramp("#2a2620"), { outline: false }));
     L.push(solid(U(box(26, 23, 27, 24), box(27, 22, 27, 25)), "#2a2620"));
-    const teeth = box(29, 19, 31, 28);
-    L.push(paint(teeth, { o: "#2a2620", d: "#cfc6ad", m: "#f4efe2", l: "#ffffff", h: "#ffffff" }, { tex: (r, c, col, rp, e) => (!e && c % 2 === 0 && r === 30 ? "#2a2620" : col) }));
+    // no teeth: the skull wears the hook mouth like everyone else
   }
   if (t === "Robot") {
     L.push(paint(U(eye(22.5, 19.5, 1.8, 2.6), eye(22.5, 27.5, 1.8, 2.6)), { o: "#16191d", d: "#1a7f9a", m: "#57e3f7", l: "#bff7ff", h: "#ffffff" }));
-    // speaker grille: small, recessed, steel-grey edge instead of a heavy black frame
-    L.push(solid(box(29, 20, 31, 27), "#4a5159"), solid(MK((r, c) => (r === 30 || r === 31) && c >= 21 && c <= 26 && c % 2 === 1), "#c3cad2"), solid(box(29, 21, 29, 26), "#3f454c"));
+    // no speaker grille: the robot wears the hook mouth like everyone else
     L.push(solid(MK((r, c) => r === 15 && has(SKULL, r, c) && c > 14 && c < 33), sk[2]), solid(U(box(12, 18, 12, 18), box(12, 29, 12, 29), box(33, 19, 33, 19), box(33, 28, 33, 28)), "#e1e7ec"));
     if (!p.head || p.head === "None") L.push(paint(box(5, 23, 8, 24), ramp("#6b737c")), paint(ell(3.5, 23.5, 1.6, 1.6), ramp("#e0483d"), { outline: false }));
   }
@@ -373,7 +371,6 @@ const FACES = {
 // ring eye at the left, the shank as the mouth line on row 30, the bend rising at the right corner
 // to a one-pixel point that stops short of the nose. It is the same on every punk. Mouth traits
 // are only things held in the mouth; nothing redraws or flips the hook.
-const NO_LIPS = new Set(["Skull", "Robot", "Squid"]);
 const HOOK_MOUTH = ["........X.", ".X.......X", "X.XXXXXXX.", ".X........"];
 const lip = (sk) => mul(sk[0], 0.7);
 const hookMouth = (sk) => sprite(HOOK_MOUTH, 28, 19, { X: lip(sk) });
@@ -559,7 +556,7 @@ export function render(p, { transparent = false } = {}) {
   const hc = T.hair ?? HAIR[p.hair] ?? HAIR.Brown, hr = ramp(hc, mul(hc, 0.32));
   for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", Object.assign([...sk], { eyes: T.eyes })], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]];
-    if (key === "mouth" && !NO_LIPS.has(kindOf(p))) layers.push(hookMouth(sk));
+    if (key === "mouth") layers.push(hookMouth(sk));
     if (key === "head" && fem && p.type !== "Squid" && !HAIR_HEADS.has(p.head)) layers.push(femaleUnder(hr, !t?.draw || SCALP_OPEN.has(p.head)));
     // beams (over: true) shine through hair, hoods and helmets, so they draw after the head layer
     if (t?.draw && t.over) later.push(t.draw(arg ?? hr)); else if (t?.draw) layers.push(t.draw(arg ?? hr));

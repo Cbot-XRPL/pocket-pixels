@@ -59,8 +59,8 @@ Skull to Alien) in a single pick. In data the key is `type`; `kindOf()` in
 | ------- | ----- | ----------------------------------------------------------- |
 | Human tones | 79% | Porcelain 15.8%, Honey 17.4%, Tan 17.4%, Umber 15%, Ebony 13.4%; everything allowed |
 | Drowned | 8%    | Sea-green skin, barnacles; beards allowed                   |
-| Skull   | 4.5%  | Sockets and teeth; no beards, no face markings              |
-| Robot   | 3%    | Lens eyes, grille mouth, antenna; hats only, mouth None/Pipe |
+| Skull   | 4.5%  | Sockets and nose hole; no beards, no face markings          |
+| Robot   | 3%    | Lens eyes, antenna; hats only, mouth None/Pipe              |
 | Oni     | 2.2%  | Red skin, ivory horns, gold eyes, fangs; beards allowed     |
 | Ghost   | 1.5%  | Translucent, hollow eyes; no mouth traits                    |
 | Gilded  | 0.8%  | Solid gold statue with highlights; hats only                |
@@ -103,13 +103,14 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   Plaster.
 - **Mouth (5):** Pipe, Cigarette, Toothpick, Cigar. Only things held in the
   mouth: nothing may redraw or cover the hook.
-  Every lipped mouth is a **hook smirk**: a fishhook lying on its side, with a
+  Every mouth is a **hook smirk**: a fishhook lying on its side, with a
   ring eye at the left end, the shank as the mouth line on row 30, and a bend
   at the right corner rising to a one-pixel point (the XRPL punks wear an X,
   Xahau wears the hook). It is identical on every punk, never mirrored, and
   the point stops short of the nose with clear skin between. Held items sit
   in the right corner of the mouth, centred on the mouth line.
-  Skull, Robot and Squid keep their own teeth, grille and tentacles.
+  No skin has a mouth of its own: Skull, Robot and Squid wear the hook too
+  (no teeth, no speaker grille).
 - **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Black Plug,
   Fang, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
 - **Neck (9):** Gold and Silver Chain, Bowtie, Scarf, Dog Tags, Hook Pendant,
