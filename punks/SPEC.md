@@ -16,7 +16,7 @@ diffable.
   tone), plus painted features: horns, sockets, panels, mantle, tentacles.
 - **Traits are painted, not stamped:** each one is a mask built from the
   template's own shapes (skull, ears, jaw, neck, shirt) or placed on its
-  measured points (pupils at cols 19.5 and 27.5, row 22.5; mouth row 30; left
+  measured points (pupils at cols 19.5 and 27.5, row 22.5; mouth row 31; left
   lobe at row 26, col 12). The painter outlines the mask and shades it with a
   three-tone ramp lit from the top-left. Hair and hats grow out of the real
   skull outline, so nothing floats and nothing gaps.
@@ -37,7 +37,7 @@ diffable.
 | Ears     | 20-27 | Ears, earrings                              |
 | Cheeks   | 24-28 | Face markings: freckles, scars, tattoos     |
 | Nose     | 25-27 | Nose shadow                                 |
-| Mouth    | 28-32 | Mouth, pipe, gum, mustache                  |
+| Mouth    | 29-33 | Hook mouth, held items, mustache            |
 | Jaw      | 30-37 | Beards, squid tentacles                     |
 | Neck     | 34-39 | Chains, bowtie, scarf, lei                  |
 | Chest    | 38-47 | Clothes                                     |
@@ -104,10 +104,11 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
 - **Mouth (5):** Pipe, Cigarette, Toothpick, Cigar. Only things held in the
   mouth: nothing may redraw or cover the hook.
   Every lipped mouth is a **hook smirk**: a fishhook lying on its side, with a
-  ring eye at the left end, the shank as the mouth line, and a round bend at
-  the right corner whose point curls back in (the XRPL punks wear an X, Xahau
-  wears the hook). Traits held in the mouth sit on the right, so they mirror
-  the hook and the bend lands on the left corner.
+  ring eye at the left end, the shank as the mouth line on row 31, and a bend
+  at the right corner whose point runs back (the XRPL punks wear an X, Xahau
+  wears the hook). It is identical on every punk, never mirrored, and keeps a
+  clear row of skin between it and the nose. Held items hang off the bend at
+  the right corner so the hook stays whole.
   Skull, Robot and Squid keep their own teeth, grille and tentacles.
 - **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Black Plug,
   Fang, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.

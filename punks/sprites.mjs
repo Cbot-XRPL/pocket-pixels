@@ -62,6 +62,14 @@ const BASE = [
   "......ockcCCCckkkkkkkkkkkckkkkkkkkCCCCCCCo......",
   "......ockkCCCCckkkkkkkkkkkkkkkkkkkCCCCCCCo......"
 ];
+// The mouth sits one row lower than the source art (row 31), leaving two rows of clear skin under
+// the nose so the hook mouth never touches it. Row 30 becomes plain upper lip; the shadow under the
+// lower lip moves down with the mouth. The mouth line itself is drawn by hookMouth().
+{
+  const set = (r, c, ch) => { BASE[r] = BASE[r].slice(0, c) + ch + BASE[r].slice(c + 1); };
+  for (let c = 21; c <= 26; c++) set(30, c, BASE[29][c]);
+  for (const c of [23, 24]) { set(28, c, "7"); set(32, c, "6"); set(33, c, "3"); } // no shadow under the nose
+}
 // Female template: the jaw and neck come in one pixel on each side and the brows thin to one row.
 // It stays inside the male silhouette, so every trait still lands on it unchanged.
 const BASE_F = BASE.map((row, r) => {
@@ -208,7 +216,7 @@ function typeExtras(p, sk, bgAt) {
   if (t === "Oni") {
     const horn = poly([[16.5, 12], [13, 7], [11.5, 1.5], [15.5, 5.5], [20.5, 10.5]]);
     L.push(paint(U(horn, flipX(horn)), ramp("#efe4c8")));
-    L.push(solid(U(box(31, 22, 32, 22), box(31, 25, 32, 25)), "#f7f2e4"));
+    L.push(solid(U(box(32, 22, 33, 22), box(32, 25, 33, 25)), "#f7f2e4"));
   }
   if (t === "Drowned") {
     L.push(sprite(["oWo", "WoW", ".o."], 27, 14, { o: "#8a8169", W: "#d9d2b8" }), sprite(["oW", "Wo"], 17, 31, { o: "#8a8169", W: "#d9d2b8" }));
@@ -225,7 +233,7 @@ function typeExtras(p, sk, bgAt) {
     L.push(solid(EARS, "BG"), solid(MK((r, c) => r >= 20 && r <= 26 && (c === 14 || c === 33)), "#1a1430"));
     L.push(paint(ALIEN_EYES, { o: "#07060d", d: "#0d0b18", m: "#151229", l: "#2b2552", h: "#3d3670" }));
     L.push(sprite(["ww", "w."], 20, 17, { w: "#ffffff" }), sprite(["ww", "w."], 20, 26, { w: "#ffffff" }), sprite(["w"], 23, 21, { w: "#8f86c8" }), sprite(["w"], 23, 30, { w: "#8f86c8" }));
-    L.push(solid(I(SKULL, box(25, 21, 32, 26)), sk[6]), solid(U(box(27, 22, 27, 22), box(27, 25, 27, 25)), sk[1]), solid(box(30, 21, 30, 26), sk[1]), solid(U(box(30, 21, 30, 21), box(30, 26, 30, 26)), sk[3]));
+    L.push(solid(I(SKULL, box(25, 21, 32, 26)), sk[6]), solid(U(box(27, 22, 27, 22), box(27, 25, 27, 25)), sk[1]));
     L.push(sprite([".g.", "gGg", ".g."], 12, 22, { g: "#8ff7c8aa", G: "#e6fff4" }));
   }
   if (t === "Diamond") {
@@ -366,22 +374,23 @@ const FACES = {
   "Hook Tattoo": { w: 2, draw: () => sprite(["..oo.", ".o..o", "..oo.", "...o.", "o..o.", "oo.o.", ".oo.."], 24, 28, { o: "#132f5ce0" }) },
   Plaster: { w: 4, draw: () => merge(paint(box(25, 28, 27, 32), ramp("#f1e6d4", "#b9a88f"), { outline: false }), solid(U(box(26, 29, 26, 31), box(25, 30, 27, 30)), "#c9564b")) },
 };
-// Every mouth is a hook (the XRPL punks wear an X, Xahau wears the hook), so the mouth traits are
-// only things held in it: nothing may redraw or cover the hook. They sit on the right, so those
-// traits mirror the hook and its bend lands on the left corner.
+// Every mouth is a hook (the XRPL punks wear an X, Xahau wears the hook): a fishhook on its side,
+// ring eye at the left, the shank as the mouth line on row 31, the bend rising at the right corner
+// and the point running back. It is the same on every punk and stays clear of the nose. Mouth
+// traits are only things held in the mouth, drawn over it; nothing redraws or flips the hook.
 const NO_LIPS = new Set(["Skull", "Robot", "Squid"]);
-const mirror = (L) => new Map([...L].map(([i, v]) => [Math.floor(i / N) * N + (N - 1 - (i % N)), v]));
-// the hook lies on its side: ring eye at one end, the shank is the mouth line, and the bend
-// rounds up at the corner with the point curling back in
-const HOOK_MOUTH = ["......XX.", ".X......X", "X.XXXXXX.", ".X......."];
+const HOOK_MOUTH = [".......XX.", ".X.......X", "X.XXXXXXX.", ".X........"];
 const lip = (sk) => mul(sk[0], 0.7);
-const hookMouth = (sk, left = false) => { const L = sprite(HOOK_MOUTH, 28, 19, { X: lip(sk) }); return left ? mirror(L) : L; };
+const hookMouth = (sk) => sprite(HOOK_MOUTH, 29, 19, { X: lip(sk) });
+// held items hang off the hook's bend at the right corner (one row down with the mouth, a few
+// columns out), so the hook stays whole instead of being covered
+const held = (L, dc) => new Map([...L].filter(([i]) => (i % N) + dc < N).map(([i, v]) => [i + N + dc, v]));
 const MOUTHS = {
   None: { w: 60 },
-  Pipe: { w: 7, left: true, draw: () => merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")) },
-  Cigarette: { w: 5, left: true, draw: () => merge(sprite(["fwwwwwwe", "FsssssaE"], 30, 25, { f: "#d9a066", F: "#b07a45", w: "#f7f4ee", s: "#cfc9bf", a: "#8f8a82", e: "#ffb03a", E: "#e0483d" }), sprite([".s", "s.", ".s", "s."], 25, 33, { s: "#d8d8d8aa" })) },
-  Toothpick: { w: 3, left: true, draw: () => merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")) },
-  Cigar: { w: 2, left: true, draw: () => merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })) },
+  Pipe: { w: 7, draw: () => held(merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")), 2) },
+  Cigarette: { w: 5, draw: () => held(merge(sprite(["fwwwwwwe", "FsssssaE"], 30, 25, { f: "#d9a066", F: "#b07a45", w: "#f7f4ee", s: "#cfc9bf", a: "#8f8a82", e: "#ffb03a", E: "#e0483d" }), sprite([".s", "s.", ".s", "s."], 25, 33, { s: "#d8d8d8aa" })), 3) },
+  Toothpick: { w: 3, draw: () => held(merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")), 3) },
+  Cigar: { w: 2, draw: () => held(merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })), 3) },
 };
 const JAW = MK((r, c) => has(SKULL, r, c) && r >= 26);
 // Facial hair grows out of the skin: the dark outline only runs where it leaves the face,
@@ -389,7 +398,7 @@ const JAW = MK((r, c) => has(SKULL, r, c) && r >= 26);
 const FACE_IN = MK((r, c) => has(JAW, r, c) && BASE[r][c] !== "o" && r <= 35);
 const JAW1 = dil(JAW, 1);
 const cheek = (c) => { const d = Math.abs(c - CX); return d > 8 ? 26 : d > 7 ? 27 : d > 6 ? 28 : d > 5 ? 29 : 28; };
-const LIPS = U(box(30, 21, 30, 26), box(31, 22, 31, 25));
+const LIPS = U(box(31, 21, 31, 27), box(32, 22, 32, 25));
 const BEARD_FULL = MK((r, c) => has(JAW1, r, c) && c >= 14 && c <= 33 && r >= cheek(c) && (r <= 35 || (r === 36 && c >= 18 && c <= 29) || (r === 37 && c >= 20 && c <= 27)) && !has(LIPS, r, c) && !(r === 28 && (c === 23 || c === 24)));
 function whiskers(m, rp, { fringe = true } = {}) {
   const L = new Map(), off = (r, c) => !has(m, r, c) && !has(FACE_IN, r, c) && !has(LIPS, r, c);
@@ -412,7 +421,7 @@ const BEARDS = {
   None: { w: 55 },
   Stubble: { w: 15, draw: () => { const L = new Map(); for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (has(BEARD_FULL, r, c) && has(FACE_IN, r, c) && (r + c) % 2 === 0) L.set(r * N + c, has(BEARD_FULL, r - 1, c) || has(LIPS, r - 1, c) ? "#1a100a55" : "#1a100a2c"); return L; } },
   Mustache: { w: 12, draw: (hr) => whiskers(U(box(28, 20, 28, 22), box(28, 25, 28, 27), box(29, 19, 29, 28), box(30, 19, 30, 19), box(30, 28, 30, 28)), hr, { fringe: false }) },
-  Goatee: { w: 10, draw: (hr) => whiskers(U(box(32, 22, 32, 25), box(33, 21, 35, 26), box(36, 22, 36, 25)), hr) },
+  Goatee: { w: 10, draw: (hr) => whiskers(U(box(33, 22, 33, 25), box(34, 21, 35, 26), box(36, 22, 36, 25)), hr) },
   "Full Beard": { w: 8, draw: (hr) => whiskers(BEARD_FULL, hr) },
 };
 // fish hook hanging from the left lobe: eye at the top, shank, J-curve, barbed point
@@ -488,7 +497,7 @@ export const TRAITS = {
 export const KEYS = ["type", "gender", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
 export const LABELS = { type: "Skin", gender: "Gender", background: "Background", head: "Head", hair: "Hair Colour", eyes: "Eyes", face: "Face", mouth: "Mouth", beard: "Facial Hair", ear: "Ear", neck: "Neck", clothes: "Clothes", companion: "Companion" };
 export const LAYER_ORDER = ["background + pattern", "template + type", "clothes", "neck", "face", "facial hair", "mouth", "ear", "eyes", "head", "companion"];
-export const ANCHORS = { crown: [0, 8], scalp: [8, 15], brow: [19, 21], eyes: [21, 24], ears: [20, 27], cheeks: [24, 28], nose: [25, 27], mouth: [28, 32], jaw: [30, 37], shoulder: [29, 41], neck: [34, 39], chest: [38, 47] };
+export const ANCHORS = { crown: [0, 8], scalp: [8, 15], brow: [19, 21], eyes: [21, 24], ears: [20, 27], cheeks: [24, 28], nose: [25, 27], mouth: [29, 33], jaw: [30, 37], shoulder: [29, 41], neck: [34, 39], chest: [38, 47] };
 export const accessories = (p) => ["head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion"].filter((k) => p[k] && p[k] !== "None").length;
 let ALIEN_OK = null;
 function alienEyewearOK() {
@@ -555,7 +564,7 @@ export function render(p, { transparent = false } = {}) {
   const hc = T.hair ?? HAIR[p.hair] ?? HAIR.Brown, hr = ramp(hc, mul(hc, 0.32));
   for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", Object.assign([...sk], { eyes: T.eyes })], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]];
-    if (key === "mouth" && !NO_LIPS.has(kindOf(p))) layers.push(hookMouth(sk, t?.left));
+    if (key === "mouth" && !NO_LIPS.has(kindOf(p))) layers.push(hookMouth(sk));
     if (key === "head" && fem && p.type !== "Squid" && !HAIR_HEADS.has(p.head)) layers.push(femaleUnder(hr, !t?.draw || SCALP_OPEN.has(p.head)));
     // beams (over: true) shine through hair, hoods and helmets, so they draw after the head layer
     if (t?.draw && t.over) later.push(t.draw(arg ?? hr)); else if (t?.draw) layers.push(t.draw(arg ?? hr));
