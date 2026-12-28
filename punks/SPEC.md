@@ -87,7 +87,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   headset, helmet bubble).
 - **No beards.** Every other trait rolls as usual.
 
-## Trait catalogue (148 values)
+## Trait catalogue (143 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Embers, Snowfall, Diamond Dust.
@@ -101,8 +101,8 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   Goggles, Cyber Monocle, Gold Lasers, Diamond Eyes.
 - **Face (8):** Freckles, Black Eye, War Paint, Scar, Teardrop, Hook Tattoo,
   Plaster.
-- **Mouth (10):** Smile, Grin, Pipe, Cigarette, Gold Tooth, Fangs,
-  Toothpick, Cigar, Diamond Grill.
+- **Mouth (5):** Pipe, Cigarette, Toothpick, Cigar. Only things held in the
+  mouth: nothing may redraw or cover the hook.
   Every lipped mouth is a **hook smirk**: a fishhook lying on its side, with a
   ring eye at the left end, the shank as the mouth line, and a round bend at
   the right corner whose point curls back in (the XRPL punks wear an X, Xahau
@@ -119,7 +119,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
 - **Companion (7):** Raven, Parrot, Shoulder Squid, Crab, Drone, Ghost Wisp.
 
 **The Diamond tier** is the grail set, each well under 1%: the Diamond
-type (7 in the seed-2026 roll of 10,000), Diamond Crown, Diamond Eyes, Diamond Grill,
+type (7 in the seed-2026 roll of 10,000), Diamond Crown, Diamond Eyes,
 Diamond Stud, Diamond Hook, Iced Chain and the Diamond Dust background. Gems are cut
 four-facet rhombi with a bright cross seam and a sparkle. Gold Lasers are the
 yellow-white sibling of Laser Eyes, at about 1%.

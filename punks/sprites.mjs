@@ -366,25 +366,20 @@ const FACES = {
   "Hook Tattoo": { w: 2, draw: () => sprite(["..oo.", ".o..o", "..oo.", "...o.", "o..o.", "oo.o.", ".oo.."], 24, 28, { o: "#132f5ce0" }) },
   Plaster: { w: 4, draw: () => merge(paint(box(25, 28, 27, 32), ramp("#f1e6d4", "#b9a88f"), { outline: false }), solid(U(box(26, 29, 26, 31), box(25, 30, 27, 30)), "#c9564b")) },
 };
-// Every mouth is a hook: a flat line whose corner curls up into a point, so it reads as a smirk
-// (the XRPL punks wear an X, Xahau wears the hook). Anything held in the mouth sits on the right,
-// so those traits flip the curl to the left corner.
+// Every mouth is a hook (the XRPL punks wear an X, Xahau wears the hook), so the mouth traits are
+// only things held in it: nothing may redraw or cover the hook. They sit on the right, so those
+// traits mirror the hook and its bend lands on the left corner.
 const NO_LIPS = new Set(["Skull", "Robot", "Squid"]);
 const mirror = (L) => new Map([...L].map(([i, v]) => [Math.floor(i / N) * N + (N - 1 - (i % N)), v]));
 // the hook lies on its side: ring eye at one end, the shank is the mouth line, and the bend
 // rounds up at the corner with the point curling back in
-const HOOK_MOUTH = ["........X..", ".......X.X.", ".X.......X.", "X.XXXXXXX..", ".X........."];
+const HOOK_MOUTH = ["......XX.", ".X......X", "X.XXXXXX.", ".X......."];
 const lip = (sk) => mul(sk[0], 0.7);
-const hookMouth = (sk, left = false) => { const L = sprite(HOOK_MOUTH, 27, 19, { X: lip(sk) }); return left ? mirror(L) : L; };
+const hookMouth = (sk, left = false) => { const L = sprite(HOOK_MOUTH, 28, 19, { X: lip(sk) }); return left ? mirror(L) : L; };
 const MOUTHS = {
   None: { w: 60 },
-  Smile: { w: 14, draw: (sk) => solid(box(31, 22, 31, 26), lip(sk)) },
-  Grin: { w: 8, draw: (sk) => merge(solid(box(29, 20, 31, 27), lip(sk)), solid(box(30, 21, 30, 26), "#f4efe2")) },
   Pipe: { w: 7, left: true, draw: () => merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")) },
   Cigarette: { w: 5, left: true, draw: () => merge(sprite(["fwwwwwwe", "FsssssaE"], 30, 25, { f: "#d9a066", F: "#b07a45", w: "#f7f4ee", s: "#cfc9bf", a: "#8f8a82", e: "#ffb03a", E: "#e0483d" }), sprite([".s", "s.", ".s", "s."], 25, 33, { s: "#d8d8d8aa" })) },
-  "Gold Tooth": { w: 3, draw: (sk) => merge(solid(box(29, 20, 31, 27), lip(sk)), solid(box(30, 21, 30, 26), "#f4efe2"), solid(box(30, 23, 30, 23), "#f2c230")) },
-  "Diamond Grill": { w: 0.3, draw: (sk) => merge(solid(box(29, 20, 32, 27), lip(sk)), solid(box(30, 21, 31, 26), "#e6f6ff"), solid(MK((r, c) => r >= 30 && r <= 31 && c >= 21 && c <= 26 && (r + c) % 2 === 0), "#8fd0ff"), solid(box(30, 22, 30, 22), "#ffffff"), sparkle(28, 30)) },
-  Fangs: { w: 3, draw: () => merge(solid(U(box(31, 22, 32, 22), box(31, 25, 32, 25)), "#f7f2e4")) },
   Toothpick: { w: 3, left: true, draw: () => merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")) },
   Cigar: { w: 2, left: true, draw: () => merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })) },
 };
@@ -518,7 +513,7 @@ export function allowed(p, key) {
     const male = all.filter((v) => !FEMALE_HAIR.has(v));
     return HAIRLESS.includes(p.type) ? male.filter((v) => !HAIR_HEADS.has(v)) : male;
   }
-  if (key === "mouth" && p.type === "Alien") return ["None", "Cigarette", "Pipe", "Cigar", "Diamond Grill"].filter((v) => all.includes(v));
+  if (key === "mouth" && p.type === "Alien") return ["None", "Cigarette", "Pipe", "Cigar"].filter((v) => all.includes(v));
   if (key === "mouth") return p.type === "Squid" ? ["None"] : p.type === "Robot" ? ["None", "Pipe"] : p.type === "Ghost" ? ["None"] : p.type === "Skull" ? ["None", "Pipe", "Cigar", "Cigarette"] : all;
   if (key === "eyes" && p.type === "Alien") return all.filter((v) => alienEyewearOK().has(v));
   if (key === "beard") return !fem && ["Human", "Drowned", "Oni"].includes(kindOf(p)) ? all : ["None"];
