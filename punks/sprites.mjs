@@ -62,14 +62,9 @@ const BASE = [
   "......ockcCCCckkkkkkkkkkkckkkkkkkkCCCCCCCo......",
   "......ockkCCCCckkkkkkkkkkkkkkkkkkkCCCCCCCo......"
 ];
-// The mouth sits one row lower than the source art (row 31), leaving two rows of clear skin under
-// the nose so the hook mouth never touches it. Row 30 becomes plain upper lip; the shadow under the
-// lower lip moves down with the mouth. The mouth line itself is drawn by hookMouth().
-{
-  const set = (r, c, ch) => { BASE[r] = BASE[r].slice(0, c) + ch + BASE[r].slice(c + 1); };
-  for (let c = 21; c <= 26; c++) set(30, c, BASE[29][c]);
-  for (const c of [23, 24]) { set(28, c, "7"); set(32, c, "6"); set(33, c, "3"); } // no shadow under the nose
-}
+// The source art has a two-pixel shadow under the nose; it goes, so the nose ends on row 27 and
+// the hook mouth's point (row 28) always has clear skin between it and the nose.
+for (const c of [23, 24]) BASE[28] = BASE[28].slice(0, c) + "7" + BASE[28].slice(c + 1);
 // Female template: the jaw and neck come in one pixel on each side and the brows thin to one row.
 // It stays inside the male silhouette, so every trait still lands on it unchanged.
 const BASE_F = BASE.map((row, r) => {
@@ -216,7 +211,7 @@ function typeExtras(p, sk, bgAt) {
   if (t === "Oni") {
     const horn = poly([[16.5, 12], [13, 7], [11.5, 1.5], [15.5, 5.5], [20.5, 10.5]]);
     L.push(paint(U(horn, flipX(horn)), ramp("#efe4c8")));
-    L.push(solid(U(box(32, 22, 33, 22), box(32, 25, 33, 25)), "#f7f2e4"));
+    L.push(solid(U(box(31, 22, 32, 22), box(31, 25, 32, 25)), "#f7f2e4"));
   }
   if (t === "Drowned") {
     L.push(sprite(["oWo", "WoW", ".o."], 27, 14, { o: "#8a8169", W: "#d9d2b8" }), sprite(["oW", "Wo"], 17, 31, { o: "#8a8169", W: "#d9d2b8" }));
@@ -375,16 +370,16 @@ const FACES = {
   Plaster: { w: 4, draw: () => merge(paint(box(25, 28, 27, 32), ramp("#f1e6d4", "#b9a88f"), { outline: false }), solid(U(box(26, 29, 26, 31), box(25, 30, 27, 30)), "#c9564b")) },
 };
 // Every mouth is a hook (the XRPL punks wear an X, Xahau wears the hook): a fishhook on its side,
-// ring eye at the left, the shank as the mouth line on row 31, the bend rising at the right corner
-// and the point running back. It is the same on every punk and stays clear of the nose. Mouth
-// traits are only things held in the mouth, drawn over it; nothing redraws or flips the hook.
+// ring eye at the left, the shank as the mouth line on row 30, the bend rising at the right corner
+// to a one-pixel point that stops short of the nose. It is the same on every punk. Mouth traits
+// are only things held in the mouth; nothing redraws or flips the hook.
 const NO_LIPS = new Set(["Skull", "Robot", "Squid"]);
-const HOOK_MOUTH = [".......XX.", ".X.......X", "X.XXXXXXX.", ".X........"];
+const HOOK_MOUTH = ["........X.", ".X.......X", "X.XXXXXXX.", ".X........"];
 const lip = (sk) => mul(sk[0], 0.7);
-const hookMouth = (sk) => sprite(HOOK_MOUTH, 29, 19, { X: lip(sk) });
-// held items hang off the hook's bend at the right corner (one row down with the mouth, a few
-// columns out), so the hook stays whole instead of being covered
-const held = (L, dc) => new Map([...L].filter(([i]) => (i % N) + dc < N).map(([i, v]) => [i + N + dc, v]));
+const hookMouth = (sk) => sprite(HOOK_MOUTH, 28, 19, { X: lip(sk) });
+// held items hang off the hook's bend at the right corner (a few columns out), so the hook stays
+// whole instead of being covered
+const held = (L, dc) => new Map([...L].filter(([i]) => (i % N) + dc < N).map(([i, v]) => [i + dc, v]));
 const MOUTHS = {
   None: { w: 60 },
   Pipe: { w: 7, draw: () => held(merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")), 2) },
@@ -398,7 +393,7 @@ const JAW = MK((r, c) => has(SKULL, r, c) && r >= 26);
 const FACE_IN = MK((r, c) => has(JAW, r, c) && BASE[r][c] !== "o" && r <= 35);
 const JAW1 = dil(JAW, 1);
 const cheek = (c) => { const d = Math.abs(c - CX); return d > 8 ? 26 : d > 7 ? 27 : d > 6 ? 28 : d > 5 ? 29 : 28; };
-const LIPS = U(box(31, 21, 31, 27), box(32, 22, 32, 25));
+const LIPS = U(box(30, 21, 30, 27), box(31, 22, 31, 25));
 const BEARD_FULL = MK((r, c) => has(JAW1, r, c) && c >= 14 && c <= 33 && r >= cheek(c) && (r <= 35 || (r === 36 && c >= 18 && c <= 29) || (r === 37 && c >= 20 && c <= 27)) && !has(LIPS, r, c) && !(r === 28 && (c === 23 || c === 24)));
 function whiskers(m, rp, { fringe = true } = {}) {
   const L = new Map(), off = (r, c) => !has(m, r, c) && !has(FACE_IN, r, c) && !has(LIPS, r, c);
@@ -421,7 +416,7 @@ const BEARDS = {
   None: { w: 55 },
   Stubble: { w: 15, draw: () => { const L = new Map(); for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (has(BEARD_FULL, r, c) && has(FACE_IN, r, c) && (r + c) % 2 === 0) L.set(r * N + c, has(BEARD_FULL, r - 1, c) || has(LIPS, r - 1, c) ? "#1a100a55" : "#1a100a2c"); return L; } },
   Mustache: { w: 12, draw: (hr) => whiskers(U(box(28, 20, 28, 22), box(28, 25, 28, 27), box(29, 19, 29, 28), box(30, 19, 30, 19), box(30, 28, 30, 28)), hr, { fringe: false }) },
-  Goatee: { w: 10, draw: (hr) => whiskers(U(box(33, 22, 33, 25), box(34, 21, 35, 26), box(36, 22, 36, 25)), hr) },
+  Goatee: { w: 10, draw: (hr) => whiskers(U(box(32, 22, 32, 25), box(33, 21, 35, 26), box(36, 22, 36, 25)), hr) },
   "Full Beard": { w: 8, draw: (hr) => whiskers(BEARD_FULL, hr) },
 };
 // fish hook hanging from the left lobe: eye at the top, shank, J-curve, barbed point
@@ -497,7 +492,7 @@ export const TRAITS = {
 export const KEYS = ["type", "gender", "background", "head", "hair", "eyes", "face", "mouth", "beard", "ear", "neck", "clothes", "companion"];
 export const LABELS = { type: "Skin", gender: "Gender", background: "Background", head: "Head", hair: "Hair Colour", eyes: "Eyes", face: "Face", mouth: "Mouth", beard: "Facial Hair", ear: "Ear", neck: "Neck", clothes: "Clothes", companion: "Companion" };
 export const LAYER_ORDER = ["background + pattern", "template + type", "clothes", "neck", "face", "facial hair", "mouth", "ear", "eyes", "head", "companion"];
-export const ANCHORS = { crown: [0, 8], scalp: [8, 15], brow: [19, 21], eyes: [21, 24], ears: [20, 27], cheeks: [24, 28], nose: [25, 27], mouth: [29, 33], jaw: [30, 37], shoulder: [29, 41], neck: [34, 39], chest: [38, 47] };
+export const ANCHORS = { crown: [0, 8], scalp: [8, 15], brow: [19, 21], eyes: [21, 24], ears: [20, 27], cheeks: [24, 28], nose: [25, 27], mouth: [28, 32], jaw: [30, 37], shoulder: [29, 41], neck: [34, 39], chest: [38, 47] };
 export const accessories = (p) => ["head", "eyes", "face", "mouth", "beard", "ear", "neck", "companion"].filter((k) => p[k] && p[k] !== "None").length;
 let ALIEN_OK = null;
 function alienEyewearOK() {
