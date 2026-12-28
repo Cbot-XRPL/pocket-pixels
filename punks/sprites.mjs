@@ -454,7 +454,9 @@ const NECKS = {
 const CLOTHES = {
   "Red Tee": { w: 9, c: "#b8432f" }, "Blue Tee": { w: 9, c: "#2f5f9e" }, "Green Tee": { w: 7, c: "#3d7a4a" }, "White Tee": { w: 7, c: "#e9e6de" }, "Black Tee": { w: 8, c: "#2a2b30" },
   // OneXah mark: the white two-arm spiral on the brand's dark navy, 7x7 on the chest
-  "OneXah Tee": { w: 3, c: "#1c2030", draw: () => sprite(["..WWWWW", ".W.....", "W..WW..", "W.WWW.W", "..WW..W", ".....W.", "WWWWW.."], 41, 20, { W: "#f4f6fa" }) },
+  // brand tees carry a small pocket logo on the chest, clear of the collar, chains and pendants
+  "OneXah Tee": { w: 3, c: "#1c2030", draw: () => sprite([".WW..", "W....", "W.W.W", "....W", "..WW."], 42, 31, { W: "#f4f6fa" }) },
+  "XAH Tee": { w: 3, c: "#1d1554", draw: () => sprite(["W...W...", ".W.W....", "..W...T.", ".W.W..TT", "W...W.T."], 42, 30, { W: "#ffffff", T: "#d9d6f2" }) },
   Hoodie: { w: 20, c: "#6b6f76", draw: () => merge(paint(I(SHIRT, box(37, 0, 40, N)), ramp("#55595f"), { outline: false }), solid(U(line([[21, 39], [20.5, 46]], 1), line([[26, 39], [26.5, 46]], 1)), "#eceff3")) },
   "Striped Shirt": { w: 15, c: "#f1efe9", draw: () => solid(MK((r, c) => has(SHIRT, r, c) && r % 3 === 0 && r > 38), "#1f2f57") },
   Suit: { w: 12, c: "#26272e", draw: () => merge(solid(I(SHIRT, poly([[18, 37], [29, 37], [25, 48], [22, 48]])), "#efeeea"), solid(I(SHIRT, poly([[22.5, 38], [24.5, 38], [25, 47], [22, 47]])), "#a3242f"), solid(I(SHIRT, U(line([[18, 37], [22, 46]], 1), line([[29, 37], [25, 46]], 1))), "#15161b")) },
