@@ -103,9 +103,11 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   Plaster.
 - **Mouth (10):** Smile, Grin, Pipe, Cigarette, Gold Tooth, Fangs,
   Toothpick, Cigar, Diamond Grill.
-  Every lipped mouth is a **hook smirk**: a flat line whose right corner curls
-  up into a point (the XRPL punks wear an X, Xahau wears the hook). Traits held
-  in the mouth sit on the right, so they flip the curl to the left corner.
+  Every lipped mouth is a **hook smirk**: a fishhook lying on its side, with a
+  ring eye at the left end, the shank as the mouth line, and a round bend at
+  the right corner whose point curls back in (the XRPL punks wear an X, Xahau
+  wears the hook). Traits held in the mouth sit on the right, so they mirror
+  the hook and the bend lands on the left corner.
   Skull, Robot and Squid keep their own teeth, grille and tentacles.
 - **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Black Plug,
   Fang, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
