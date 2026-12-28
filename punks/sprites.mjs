@@ -377,15 +377,15 @@ const NO_LIPS = new Set(["Skull", "Robot", "Squid"]);
 const HOOK_MOUTH = ["........X.", ".X.......X", "X.XXXXXXX.", ".X........"];
 const lip = (sk) => mul(sk[0], 0.7);
 const hookMouth = (sk) => sprite(HOOK_MOUTH, 28, 19, { X: lip(sk) });
-// held items hang off the hook's bend at the right corner (a few columns out), so the hook stays
-// whole instead of being covered
-const held = (L, dc) => new Map([...L].filter(([i]) => (i % N) + dc < N).map(([i, v]) => [i + dc, v]));
+// held items sit in the right corner of the mouth, centred on the mouth line: one row up and a
+// couple of columns out from where they were first drawn
+const held = (L, dc, dr = -1) => new Map([...L].filter(([i]) => (i % N) + dc < N).map(([i, v]) => [i + dr * N + dc, v]));
 const MOUTHS = {
   None: { w: 60 },
-  Pipe: { w: 7, draw: () => held(merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")), 2) },
-  Cigarette: { w: 5, draw: () => held(merge(sprite(["fwwwwwwe", "FsssssaE"], 30, 25, { f: "#d9a066", F: "#b07a45", w: "#f7f4ee", s: "#cfc9bf", a: "#8f8a82", e: "#ffb03a", E: "#e0483d" }), sprite([".s", "s.", ".s", "s."], 25, 33, { s: "#d8d8d8aa" })), 3) },
-  Toothpick: { w: 3, draw: () => held(merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")), 3) },
-  Cigar: { w: 2, draw: () => held(merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })), 3) },
+  Pipe: { w: 7, draw: () => held(merge(paint(U(line([[25, 30.5], [33, 31.5]], 1.6), box(27, 32, 31, 36)), ramp("#6b3f22")), solid(box(27, 33, 27, 35), "#2a1a10"), solid(U(box(24, 35, 24, 35), box(22, 36, 22, 36), box(20, 35, 20, 35), box(18, 36, 18, 37)), "#d8d8d8aa")), 1) },
+  Cigarette: { w: 5, draw: () => held(merge(sprite(["fwwwwwwe", "FsssssaE"], 30, 25, { f: "#d9a066", F: "#b07a45", w: "#f7f4ee", s: "#cfc9bf", a: "#8f8a82", e: "#ffb03a", E: "#e0483d" }), sprite([".s", "s.", ".s", "s."], 25, 33, { s: "#d8d8d8aa" })), 2) },
+  Toothpick: { w: 3, draw: () => held(merge(solid(line([[25, 31.5], [33, 28.5]], 1), "#7a5a2a"), solid(line([[25, 30.5], [33, 27.5]], 1), "#f0dca0")), 2) },
+  Cigar: { w: 2, draw: () => held(merge(sprite(["oooooooooo.", "LLyYLLLLaRo", "DDyYDDDDaEo", "oooooooooo."], 29, 25, { o: "#1a100a", L: "#8a5a34", D: "#5e3a1f", y: "#f2c230", Y: "#a8790f", a: "#c9c4bb", R: "#ffb03a", E: "#e0483d" }), sprite(["..s", ".s.", "..s", ".s.", "s.."], 23, 35, { s: "#d8d8d8aa" })), 2) },
 };
 const JAW = MK((r, c) => has(SKULL, r, c) && r >= 26);
 // Facial hair grows out of the skin: the dark outline only runs where it leaves the face,

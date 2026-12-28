@@ -107,8 +107,8 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   ring eye at the left end, the shank as the mouth line on row 30, and a bend
   at the right corner rising to a one-pixel point (the XRPL punks wear an X,
   Xahau wears the hook). It is identical on every punk, never mirrored, and
-  the point stops short of the nose with clear skin between. Held items hang
-  off the bend at the right corner so the hook stays whole.
+  the point stops short of the nose with clear skin between. Held items sit
+  in the right corner of the mouth, centred on the mouth line.
   Skull, Robot and Squid keep their own teeth, grille and tentacles.
 - **Facial hair (5), Ear (9):** Gold Stud, Gold Hoop, Black Plug,
   Fang, Ear Cuff, Hook Earring, Diamond Stud, Diamond Hook.
