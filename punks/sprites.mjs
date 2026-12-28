@@ -438,12 +438,15 @@ const EARRINGS = {
   "Ear Cuff": { w: 4, draw: () => solid(U(box(20, 12, 20, 13), box(21, 12, 22, 12)), "#d7dde3") },
 };
 const chain = (col, dk) => solid(MK((r, c) => { const t = (c - CX) / 7.5; const y = 37 + 3 * (1 - t * t); return Math.abs(t) <= 1.05 && Math.abs(r - y) < 0.7; }), col);
+// a bowtie replaces the Suit's own necktie: plain shirt front with two buttons instead
+const SUIT_PLACKET = merge(solid(I(SHIRT, poly([[22.5, 38], [24.5, 38], [25, 47], [22, 47]])), "#efeeea"), solid(U(box(43, 23, 43, 23), box(45, 23, 45, 23)), "#a9a8a2"));
 const NECKS = {
   None: { w: 75 },
   "Gold Chain": { w: 12, draw: () => merge(chain("#f2c230"), solid(MK((r, c) => { const t = (c - CX) / 7.5; return Math.abs(t) <= 1 && Math.abs(r - (37 + 3 * (1 - t * t))) < 0.7 && c % 2 === 0; }), "#a8790f")) },
   "Iced Chain": { w: 0.3, draw: () => merge(solid(MK((r, c) => { const t = (c - CX) / 8; return Math.abs(t) <= 1.05 && Math.abs(r - (36.5 + 3.5 * (1 - t * t))) < 1.1; }), "#bfe6ff"), solid(MK((r, c) => { const t = (c - CX) / 8; return Math.abs(t) <= 1.05 && Math.abs(r - (36.5 + 3.5 * (1 - t * t))) < 1.1 && (r + c) % 2 === 0; }), "#ffffff"), gem(42.5, CX, 3, 3), sparkle(38, 17), sparkle(43, 30)) },
   "Silver Chain": { w: 9, draw: () => merge(chain("#dfe4ea"), solid(MK((r, c) => { const t = (c - CX) / 7.5; return Math.abs(t) <= 1 && Math.abs(r - (37 + 3 * (1 - t * t))) < 0.7 && c % 2 === 0; }), "#8f98a3")) },
-  Bowtie: { w: 4, draw: () => paint(U(poly([[18.5, 35.5], [23, 37.5], [18.5, 39.5]]), poly([[28.5, 35.5], [24, 37.5], [28.5, 39.5]]), box(36, 23, 38, 24)), ramp("#b0242f")) },
+  // hand-drawn: two full wings pinched into a darker centre knot, sitting on the collar
+  Bowtie: { w: 4, draw: () => sprite(["oo........oo", "oLo..oo..oRo", "oLRooKKooRDo", "oRRRDKKDRRDo", "oRDooKKooDDo", "oDo..oo..oDo", "oo........oo"], 36, 18, { o: OUT, R: "#a3202b", L: "#d24a52", D: "#6f131b", K: "#7d1820" }) },
   Scarf: { w: 6, draw: () => paint(U(I(dil(NECK, 2), box(34, 0, 39, N)), poly([[25, 38], [30, 38], [30.5, 46], [26.5, 46]])), ramp("#c0392b"), { tex: (r, c, col, rp, e) => (!e && r % 3 === 0 ? "#f1e6d0" : col) }) },
   "Dog Tags": { w: 4, draw: () => merge(solid(U(line([[17, 36], [22, 41]], 1), line([[30, 36], [25, 41]], 1)), "#dfe4ea"), paint(box(41, 20, 46, 23), ramp("#c9d0d8", "#1e2228")), paint(box(43, 24, 47, 27), ramp("#aab2bb", "#1e2228")), solid(U(box(43, 21, 44, 22), box(45, 25, 45, 26)), "#f4f7fa")) },
   "Hook Pendant": { w: 2, draw: () => merge(solid(line([[17, 36], [CX, 41], [30, 36]], 1), "#2a2420"), paint(line([[24.5, 41], [24.5, 45], [23, 46], [21.5, 44.5]], 1.4), ramp("#dfe4ea", "#5d6670"), { outline: false })) },
@@ -562,6 +565,7 @@ export function render(p, { transparent = false } = {}) {
     if (key === "head" && fem && p.type !== "Squid" && !HAIR_HEADS.has(p.head)) layers.push(femaleUnder(hr, !t?.draw || SCALP_OPEN.has(p.head)));
     // beams (over: true) shine through hair, hoods and helmets, so they draw after the head layer
     if (t?.draw && t.over) later.push(t.draw(arg ?? hr)); else if (t?.draw) layers.push(t.draw(arg ?? hr));
+    if (key === "clothes" && p.clothes === "Suit" && p.neck === "Bowtie") layers.push(SUIT_PLACKET);
     if (key === "head") layers.push(...later);
     if (key === "neck" && extras.front) layers.push(...extras.front);
   }
