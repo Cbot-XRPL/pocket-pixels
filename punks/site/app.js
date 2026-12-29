@@ -123,11 +123,13 @@ function rarityMeter(p) {
   const top = p.rank / N, [, tier, col] = TIERS.find(([t]) => top <= t);
   const SEG = 24, lit = Math.max(1, Math.round((1 - (p.rank - 1) / Math.max(1, N - 1)) * SEG));
   const topPct = Math.max(0.01, top * 100), topLabel = `${topPct < 1 ? topPct.toFixed(2) : topPct.toFixed(1)}%`;
+  // "Top N%" only for punks above the Common tier (top 40%); a Common says how many punks it is rarer than
+  const standing = tier !== "Common" ? `Top ${topLabel}` : `Rarer than ${Math.max(0, 100 - topPct).toFixed(1)}%`;
   let rare = null;
   for (const k of SHOWN) { const v = p[k]; if (v === undefined || v === "None" || k === "skin") continue; const c = counts[k]?.[v] ?? N; if (!rare || c < rare.c) rare = { k, v, c }; }
   const stat = (k, v) => el("div", {}, el("dt", {}, k), el("dd", { class: "num" }, v));
-  return el("section", { class: "meter", style: `--tier:${col}`, "aria-label": `Rarity: ${tier}, top ${topLabel}` },
-    el("div", { class: "meter-head" }, el("span", { class: "tier" }, el("span", {}, tier)), el("span", { class: "meter-top num" }, `Top ${topLabel}`)),
+  return el("section", { class: "meter", style: `--tier:${col}`, "aria-label": `Rarity: ${tier}, ${standing.toLowerCase()}` },
+    el("div", { class: "meter-head" }, el("span", { class: "tier" }, el("span", {}, tier)), el("span", { class: "meter-top num" }, standing)),
     el("div", { class: "bar", role: "meter", "aria-valuemin": "1", "aria-valuemax": String(SEG), "aria-valuenow": String(lit), "aria-label": "Rarity" },
       Array.from({ length: SEG }, (_, i) => el("i", i < lit ? { class: i === lit - 1 ? "on tip" : "on", style: `opacity:${(0.35 + (0.65 * (i + 1)) / lit).toFixed(2)}` } : {}))),
     el("div", { class: "scale" }, el("span", {}, "Common"), el("span", {}, "Grail")),
