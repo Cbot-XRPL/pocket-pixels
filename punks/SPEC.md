@@ -41,14 +41,14 @@ diffable.
 | Jaw      | 30-37 | Beards, squid tentacles                     |
 | Neck     | 34-39 | Chains, bowtie, scarf, lei                  |
 | Chest    | 38-47 | Clothes                                     |
-| Shoulder | 29-41 | Companions (cols 34-46); drone and wisp float at the head |
+| Shoulder | 29-41 | Shoulder pets (cols 1-14, viewer's left); drone and wisp float top right |
 
 ## Layer order (bottom to top)
 
 background and its pattern, type (base + type overlay), clothes, neck,
-face, facial hair, mouth, ear, eyes, head, companion. A held mouth item (Pipe,
-Cigarette, Toothpick, Cigar) is redrawn over a shoulder companion where the two
-overlap, so it always sits in front.
+face, facial hair, mouth, ear, eyes, head, companion. Shoulder pets sit on the
+viewer's left, the opposite side from anything held in the mouth, and draw last,
+so an earring on that side is hidden behind the pet.
 
 ## Skins and rules
 

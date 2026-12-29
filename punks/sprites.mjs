@@ -472,14 +472,18 @@ const CLOTHES = {
   "Camo Jacket": { w: 4, c: "#4f5b3a", draw: () => merge(solid(MK((r, c) => has(SHIRT, r, c) && r > 38 && ((r * 5 + c * 3) % 11 < 3) && BASE[r][c] !== "o"), "#333d24"), solid(MK((r, c) => has(SHIRT, r, c) && r > 38 && (r * 3 + c * 7) % 13 < 2), "#7a7350"), solid(I(SHIRT, box(38, 23, 47, 24)), "#23291a")) },
   Tracksuit: { w: 5, c: "#1f3b8a", draw: () => merge(solid(I(SHIRT, U(line([[9, 47], [13, 40], [17, 38]], 1.6), line([[38, 47], [34, 40], [30, 38]], 1.6))), "#f4f1ea"), solid(I(SHIRT, box(38, 23, 47, 24)), "#c9ced6")) },
 };
+// shoulder pets sit on the punk's right shoulder (viewer's left), away from anything held in the
+// mouth; the sprites are drawn facing the other way and mirrored, so they still face the punk.
+// Earrings on that side are simply hidden behind the pet.
+const mirror = (L) => new Map([...L].map(([i, v]) => [Math.floor(i / N) * N + (N - 1 - (i % N)), v]));
 const COMPANIONS = {
   None: { w: 90 },
-  Raven: { w: 2, draw: () => sprite(["....oooo..", "...oKKKKo.", "ooooKrKKKo", "oGGgKKKKKo", ".oooKKhhKo", "...oKhhhBo", "...oKhhBBo", "...oKKhBBo", "....oKBBBo", "....oKBBo.", ".....ooBBo", "....ff.oo."], 29, 34, { o: "#050507", K: "#2b2e3f", B: "#191a24", h: "#6a74b0", G: "#c3c8d2", g: "#7a7f8a", r: "#ff4d3d", f: "#8a8f99" }) },
+  Raven: { w: 2, draw: () => mirror(sprite(["....oooo..", "...oKKKKo.", "ooooKrKKKo", "oGGgKKKKKo", ".oooKKhhKo", "...oKhhhBo", "...oKhhBBo", "...oKKhBBo", "....oKBBBo", "....oKBBo.", ".....ooBBo", "....ff.oo."], 29, 34, { o: "#050507", K: "#2b2e3f", B: "#191a24", h: "#6a74b0", G: "#c3c8d2", g: "#7a7f8a", r: "#ff4d3d", f: "#8a8f99" })) },
   // Badger: sits on the shoulder in profile, snout toward the punk - white head, a dark stripe from the snout through the eye to a white-tipped ear, dark chest and legs, grey coat
-  Badger: { w: 2, draw: () => sprite(["........oo..", ".......oWKo.", "...ooooWKKo.", "..oWWWWKKKGo", ".oWWKKeKKWGo", "oNWKKWWWWWGo", "oWWWWWWWWGGo", ".oooDDWWGGGo", "...oDDDGGGGo", "...oDDGGGGDo", "...oDDGGGDDo", "...oDoDGDoDo", "...oo.ooo.o."], 28, 33, { o: OUT, W: "#f1efe9", K: "#2a2c33", e: "#e9e9ea", N: "#16110f", G: "#8b8f98", D: "#3a3c44" }) },
-  Parrot: { w: 3, draw: () => sprite(["...oooo..", "..oggggo.", ".ogwkgggo", "oyyogggGo", "oyoggggGo", ".o.rggGGo", "..orrgGGo", "..orrrGGo", "..obrrGo.", "..obbbo..", "...obo...", "..yy.yy.."], 29, 34, { o: OUT, g: "#3fae4a", G: "#2a7a34", y: "#f2c230", w: "#ffffff", k: "#111111", r: "#d6402e", b: "#2f6bd8" }) },
-  "Shoulder Squid": { w: 1.5, draw: () => sprite(["...oo...", "..oqqo..", ".oqqqqo.", ".oqqqQo.", ".oqkqkqo", ".oqqqqQo", "..oqqQo.", ".oqoqoqo", ".oqoqoqo", "..o.o.o."], 31, 35, { o: "#0c3e3a", q: "#2ee6d6", Q: "#18b3a6", k: "#0b1f1e" }) },
-  Crab: { w: 2.5, draw: () => sprite([".oo.......oo.", "occo.....occo", "oco..k.k..oco", ".ooocccccooo.", "..occccccccoo", ".oCCCCCCCCCo.", ".o.o.o.o.o.o."], 34, 33, { o: "#3a0e0a", c: "#e0483d", C: "#b0342c", k: "#111111" }) },
+  Badger: { w: 2, draw: () => mirror(sprite(["........oo..", ".......oWKo.", "...ooooWKKo.", "..oWWWWKKKGo", ".oWWKKeKKWGo", "oNWKKWWWWWGo", "oWWWWWWWWGGo", ".oooDDWWGGGo", "...oDDDGGGGo", "...oDDGGGGDo", "...oDDGGGDDo", "...oDoDGDoDo", "...oo.ooo.o."], 28, 33, { o: OUT, W: "#f1efe9", K: "#2a2c33", e: "#e9e9ea", N: "#16110f", G: "#8b8f98", D: "#3a3c44" })) },
+  Parrot: { w: 3, draw: () => mirror(sprite(["...oooo..", "..oggggo.", ".ogwkgggo", "oyyogggGo", "oyoggggGo", ".o.rggGGo", "..orrgGGo", "..orrrGGo", "..obrrGo.", "..obbbo..", "...obo...", "..yy.yy.."], 29, 34, { o: OUT, g: "#3fae4a", G: "#2a7a34", y: "#f2c230", w: "#ffffff", k: "#111111", r: "#d6402e", b: "#2f6bd8" })) },
+  "Shoulder Squid": { w: 1.5, draw: () => mirror(sprite(["...oo...", "..oqqo..", ".oqqqqo.", ".oqqqQo.", ".oqkqkqo", ".oqqqqQo", "..oqqQo.", ".oqoqoqo", ".oqoqoqo", "..o.o.o."], 31, 35, { o: "#0c3e3a", q: "#2ee6d6", Q: "#18b3a6", k: "#0b1f1e" })) },
+  Crab: { w: 2.5, draw: () => mirror(sprite([".oo.......oo.", "occo.....occo", "oco..k.k..oco", ".ooocccccooo.", "..occccccccoo", ".oCCCCCCCCCo.", ".o.o.o.o.o.o."], 34, 33, { o: "#3a0e0a", c: "#e0483d", C: "#b0342c", k: "#111111" })) },
   Drone: { w: 2, draw: () => sprite(["wwwww...wwwww", "..o.......o..", "..ooooooooo..", "..okkkrkkko..", "...okkkkko...", "....ooooo...."], 3, 33, { w: "#d7dde399", o: "#16191d", k: "#3a3f47", r: "#ff3b3b" }) },
   "Ghost Wisp": { w: 1, draw: () => sprite(["...ooo...", "..oGGGo..", ".oGGGGGo.", ".oGkGkGo.", ".oGGGGGo.", ".oGGoGGo.", ".oGGGGGo.", ".oGGGGGGo", "..oGoGoGo", "...o.o.o."], 5, 37, { o: "#9aaecbd0", G: "#eef3ffd9", k: "#26304a" }) },
 };
