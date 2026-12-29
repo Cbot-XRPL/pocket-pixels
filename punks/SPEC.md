@@ -87,7 +87,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   headset, helmet bubble).
 - **No beards.** Every other trait rolls as usual.
 
-## Trait catalogue (143 values)
+## Trait catalogue (144 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Embers, Snowfall, Diamond Dust.
@@ -117,7 +117,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
 - **Clothes (18):** five tees, OneXah Tee, XAH Tee, Hoodie, Striped Shirt, Suit, Leather Jacket,
   Kimono, Ugly Sweater, Captain's Coat, Lab Coat, Turtleneck, Camo Jacket,
   Tracksuit.
-- **Companion (7):** Raven, Parrot, Shoulder Squid, Crab, Drone, Ghost Wisp.
+- **Companion (8):** Raven, Badger, Parrot, Shoulder Squid, Crab, Drone, Ghost Wisp.
 
 **The Diamond tier** is the grail set, each well under 1%: the Diamond
 type (7 in the seed-2026 roll of 10,000), Diamond Crown, Diamond Eyes,
