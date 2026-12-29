@@ -364,7 +364,6 @@ const FACES = {
   "War Paint": { w: 4, draw: () => solid(U(box(25, 15, 25, 19), box(27, 15, 27, 19), box(25, 28, 25, 32), box(27, 28, 27, 32)), "#c8332e") },
   Scar: { w: 5, draw: () => solid(line([[16.5, 17], [21.5, 27]], 1), "#9b3a3ad0") },
   Teardrop: { w: 3, draw: () => sprite([".t.", "ttt", ".t."], 25, 27, { t: "#1f2a44" }) },
-  "Hook Tattoo": { w: 2, draw: () => sprite(["..oo.", ".o..o", "..oo.", "...o.", "o..o.", "oo.o.", ".oo.."], 24, 28, { o: "#132f5ce0" }) },
   Plaster: { w: 4, draw: () => merge(paint(box(25, 28, 27, 32), ramp("#f1e6d4", "#b9a88f"), { outline: false }), solid(U(box(26, 29, 26, 31), box(25, 30, 27, 30)), "#c9564b")) },
 };
 // Every mouth is a hook (the XRPL punks wear an X, Xahau wears the hook): a fishhook on its side,

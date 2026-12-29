@@ -87,7 +87,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   headset, helmet bubble).
 - **No beards.** Every other trait rolls as usual.
 
-## Trait catalogue (144 values)
+## Trait catalogue (143 values)
 
 - **Background (14):** eight flats plus six patterned rares: Starfield,
   Sunset, Ledger Grid, Embers, Snowfall, Diamond Dust.
@@ -99,8 +99,7 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
 - **Eyes (16):** Specs, Shades, Gold Aviators, 3D Glasses, Eye Patch, Monocle,
   VR Visor, Laser Eyes, Deal Shades, Heart Eyes, Steampunk Goggles, Ski
   Goggles, Cyber Monocle, Gold Lasers, Diamond Eyes.
-- **Face (8):** Freckles, Black Eye, War Paint, Scar, Teardrop, Hook Tattoo,
-  Plaster.
+- **Face (7):** Freckles, Black Eye, War Paint, Scar, Teardrop, Plaster.
 - **Mouth (5):** Pipe, Cigarette, Toothpick, Cigar. Only things held in the
   mouth: nothing may redraw or cover the hook.
   Every mouth is a **hook smirk**: a fishhook lying on its side, with a
@@ -130,7 +129,7 @@ yellow-white sibling of Laser Eyes, at about 1%.
 Black, Brown, Blonde, Ginger, White, Ash and Crimson; flat backgrounds lean
 slate, teal, oxblood and rust.
 
-Xahau nods: the hook-smirk mouth on every punk, Hook Teal and Ledger Grid backgrounds, the Hook Tattoo, Hook Earring,
+Xahau nods: the hook-smirk mouth on every punk, Hook Teal and Ledger Grid backgrounds, the Hook Earring,
 Diamond Hook and Hook Pendant (Xahau Hooks), the Node Headset, and the
 OneXah Tee and XAH Tee: pocket logos on the side of the chest so they clear
 the collar, chains and pendants. OneXah is the white spiral on dark navy; XAH
