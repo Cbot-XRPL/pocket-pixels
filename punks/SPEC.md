@@ -132,9 +132,10 @@ slate, teal, oxblood and rust.
 
 Xahau nods: the hook-smirk mouth on every punk, Hook Teal and Ledger Grid backgrounds, the Hook Tattoo, Hook Earring,
 Diamond Hook and Hook Pendant (Xahau Hooks), the Node Headset, and the
-OneXah Tee and XAH Tee: small white pocket logos on the chest (the OneXah
-spiral on dark navy, the Xahau X-and-arrow mark on indigo), set to the side so
-they clear the collar, chains and pendants.
+OneXah Tee and XAH Tee: pocket logos on the side of the chest so they clear
+the collar, chains and pendants. OneXah is the white spiral on dark navy; XAH
+is the Xahau app icon as a 9x7 patch (navy rounded square, white X with its
+broken leg and the arrow) on a charcoal tee.
 
 ## Review board
 
