@@ -561,12 +561,17 @@ export function render(p, { transparent = false } = {}) {
   const extras = typeExtras(p, sk), layers = [...extras], later = [];
   if (fem && T.lashes !== false) layers.push(new Map(LASHES.map(([r, c]) => [r * N + c, "#1a120c"])));
   const hc = T.hair ?? HAIR[p.hair] ?? HAIR.Brown, hr = ramp(hc, mul(hc, 0.32));
+  let held_ = null;
   for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", Object.assign([...sk], { eyes: T.eyes })], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]];
     if (key === "mouth") layers.push(hookMouth(sk));
     if (key === "head" && fem && p.type !== "Squid" && !HAIR_HEADS.has(p.head)) layers.push(femaleUnder(hr, !t?.draw || SCALP_OPEN.has(p.head)));
     // beams (over: true) shine through hair, hoods and helmets, so they draw after the head layer
-    if (t?.draw && t.over) later.push(t.draw(arg ?? hr)); else if (t?.draw) layers.push(t.draw(arg ?? hr));
+    const drawn = t?.draw ? t.draw(arg ?? hr) : null;
+    if (drawn && t.over) later.push(drawn); else if (drawn) layers.push(drawn);
+    if (key === "mouth") held_ = drawn;
+    // whatever is held in the mouth stays in front of a shoulder companion: redraw it where the two overlap
+    if (key === "companion" && drawn && held_) layers.push(new Map([...held_].filter(([i]) => drawn.has(i))));
     if (key === "clothes" && p.clothes === "Suit" && p.neck === "Bowtie") layers.push(SUIT_PLACKET);
     if (key === "head") layers.push(...later);
     if (key === "neck" && extras.front) layers.push(...extras.front);

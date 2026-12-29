@@ -46,7 +46,9 @@ diffable.
 ## Layer order (bottom to top)
 
 background and its pattern, type (base + type overlay), clothes, neck,
-face, facial hair, mouth, ear, eyes, head, companion.
+face, facial hair, mouth, ear, eyes, head, companion. A held mouth item (Pipe,
+Cigarette, Toothpick, Cigar) is redrawn over a shoulder companion where the two
+overlap, so it always sits in front.
 
 ## Skins and rules
 
