@@ -318,7 +318,15 @@ const HEADS = {
   Tricorn: { w: 4, draw: () => { const hat = poly([[7, 16], [9, 10], [15, 11.5], [19, 6], [CX, 5], [28, 6], [32, 11.5], [38, 10], [40, 16], [34, 17.5], [13, 17.5]]); return merge(paint(hat, ramp("#24222a")), solid(MK((r, c) => has(hat, r, c) && !has(hat, r - 1, c)), "#d9ac2f"), solid(MK((r, c) => has(hat, r, c) && !has(hat, r - 2, c) && has(hat, r - 1, c)), "#9c7a1c"), sprite([".w.", "wkw", ".w."], 11, 22, { w: "#f4efe6", k: "#24222a" })); } },
   Cap: { w: 8, draw: () => merge(paint(U(I(dil(SKULL, 1), box(0, 0, 15, N)), poly([[24, 12.5], [42, 13], [43, 16.5], [24, 17]])), ramp("#b03a2e"), { tex: (r, c, col, rp, e) => (!e && c > 31 && r >= 14 ? rp.d : !e && r < 14 && c === CX - 0.5 ? rp.d : col) }), paint(box(8, 23, 8, 24), ramp("#e0b23a"), { outline: false })) },
   "Top Hat": { w: 4, draw: () => merge(paint(U(poly([[16, 2], [31, 2], [32, 12], [15, 12]]), ell(13, CX, 2, 13.5)), ramp("#1d1c22"), { tex: (r, c, col, rp, e) => (!e && (r === 9 || r === 10) && c > 15 && c < 32 ? "#8a2d3a" : col) })) },
-  Hood: { w: 4, draw: () => { const hood = U(I(dil(HEAD, 3), box(0, 0, 36, N)), poly([[11, 30], [36, 30], [41, 41], [6, 41]])); const open = ell(24.5, CX, 13, 10); return merge(paint(D(hood, open), ramp("#3a3d44"), { tex: (r, c, col, rp, e) => (e ? col : has(dil(open, 1), r, c) ? "#24262b" : col) }), solid(U(line([[19, 36], [18.5, 44]], 1), line([[28, 36], [28.5, 44]], 1)), "#d8dce2")); } },
+  // Hood: a smooth dome over the whole head (ears tucked inside, no bumps) that tapers in under the jaw and
+  // closes at the collar like a cowl, instead of a cape with a hard bar across the chest. Drawstrings are
+  // skipped on a Hoodie, which already has its own.
+  Hood: { w: 4, draw: (hr, p) => {
+    const hood = U(I(ell(20.5, CX, 17.5, 13.5), box(0, 0, 31, N)), poly([[12.7, 31], [34.3, 31], [31.5, 41], [15.5, 41]]));
+    const open = ell(24, CX, 13.5, 10);
+    const L = paint(D(hood, open), ramp("#3a3d44"), { tex: (r, c, col, rp, e) => (e ? col : has(dil(open, 1), r, c) ? "#24262b" : col) });
+    return p?.clothes === "Hoodie" ? L : merge(L, solid(U(line([[20, 39], [19.5, 44]], 1), line([[27, 39], [27.5, 44]], 1)), "#d8dce2"));
+  } },
   Crown: { w: 0.8, draw: () => { const g = ramp("#e0b23a", "#5a3f10"); const spikes = U(...[16.5, 20, CX, 27, 30.5].map((x) => poly([[x - 2, 9], [x, 2.5], [x + 2, 9]]))); return merge(paint(U(spikes, box(8, 15, 11, 32)), g), sprite(["rR", "Rr"], 9, 19, { r: "#e0483d", R: "#ff8a7a" }), sprite(["bB", "Bb"], 9, 27, { b: "#2f6bd8", B: "#8fb4ff" }), sprite(["w"], 3, 23, { w: "#fff6c8" })); } },
   "Diamond Crown": { w: 0.2, draw: () => { const pl = ramp("#d5dde6", "#1e2733"); const body = U(box(8, 15, 12, 32), poly([[14.5, 9], [16.5, 4], [20, 9]]), poly([[19.5, 9], [CX, 3], [27.5, 9]]), poly([[27, 9], [30.5, 4], [32.5, 9]])); return merge(paint(body, pl, { tex: (r, c, col, rp, e) => (!e && r === 12 ? rp.d : col) }), gem(10, 18.5, 2, 2), gem(9.5, CX, 3, 3), gem(10, 28.5, 2, 2), gem(4, 16.5, 1.5, 1.5), gem(3, CX, 1.5, 1.5), gem(4, 30.5, 1.5, 1.5), sparkle(5, 35, true)); } },
   Halo: { w: 0.6, draw: () => merge(solid(D(ell(5.5, CX, 3.2, 10), ell(5.5, CX, 1.6, 8)), "#f6d86066"), solid(D(ell(5.5, CX, 2.4, 9), ell(5.5, CX, 1.4, 7.6)), "#ffe680")) },
@@ -530,7 +538,7 @@ export function allowed(p, key) {
   if (key === "eyes" && p.type === "Alien") return all.filter((v) => alienEyewearOK().has(v));
   if (key === "beard") return !fem && ["Human", "Drowned", "Oni"].includes(kindOf(p)) ? all : ["None"];
   if (key === "face") return ["Human", "Drowned", "Oni", "Ghost"].includes(kindOf(p)) ? all : ["None"];
-  if (key === "ear") return ["Squid", "Skull", "Alien"].includes(p.type) ? ["None"] : all;
+  if (key === "ear") return ["Squid", "Skull", "Alien"].includes(p.type) || p.head === "Hood" ? ["None"] : all; // a hood covers the ears
   if (key === "hair" && TYPES[p.type]?.hair) return []; // statues and robots have hair in their own material
   if (key === "hair" && fem && p.type !== "Squid") return all;
   if (key === "hair") return HAIR_HEADS.has(p.head) || (p.beard && p.beard !== "None" && p.beard !== "Stubble") ? all : [];
@@ -569,9 +577,9 @@ export function render(p, { transparent = false } = {}) {
   for (const [set, key, arg] of [[CLOTHES, "clothes"], [NECKS, "neck"], [FACES, "face"], [BEARDS, "beard", hr], [MOUTHS, "mouth", sk], [EARRINGS, "ear"], [EYEWEAR, "eyes", Object.assign([...sk], { eyes: T.eyes })], [HEADS, "head", hr], [COMPANIONS, "companion"]]) {
     const t = set[p[key]];
     if (key === "mouth") layers.push(hookMouth(sk));
-    if (key === "head" && fem && p.type !== "Squid" && !HAIR_HEADS.has(p.head)) layers.push(femaleUnder(hr, !t?.draw || SCALP_OPEN.has(p.head)));
+    if (key === "head" && fem && p.type !== "Squid" && p.head !== "Hood" && !HAIR_HEADS.has(p.head)) layers.push(femaleUnder(hr, !t?.draw || SCALP_OPEN.has(p.head)));
     // beams (over: true) shine through hair, hoods and helmets, so they draw after the head layer
-    const drawn = t?.draw ? t.draw(arg ?? hr) : null;
+    const drawn = t?.draw ? t.draw(arg ?? hr, p) : null;
     if (drawn && t.over) later.push(drawn); else if (drawn) layers.push(drawn);
     if (key === "mouth") held_ = drawn;
     // whatever is held in the mouth stays in front of a shoulder companion: redraw it where the two overlap

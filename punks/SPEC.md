@@ -98,6 +98,8 @@ Every type has a **Female** version, rolled at 3% (the rest are Male).
   Dreads, Big Curls; female-only Long Hair, Bob, Ponytail) and hats (Bandana, Beanie, Tricorn, Cap, Top Hat, Hood,
   Crown, Halo, Cowboy Hat, Viking Helmet, Wizard Hat, Chef Hat, Node Headset,
   Squid Buddy, Kitsune Mask, Army Helmet, Bucket Hat, Space Helmet, Diamond Crown).
+  The Hood is a smooth dome over the whole head that closes at the collar; it
+  covers the ears, so a hooded punk rolls no earring and shows no side hair.
 - **Eyes (16):** Specs, Shades, Gold Aviators, 3D Glasses, Eye Patch, Monocle,
   VR Visor, Laser Eyes, Deal Shades, Heart Eyes, Steampunk Goggles, Ski
   Goggles, Cyber Monocle, Gold Lasers, Diamond Eyes.
