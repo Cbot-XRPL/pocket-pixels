@@ -459,8 +459,8 @@ const CLOTHES = {
   // OneXah mark: the white two-arm spiral on the brand's dark navy, 7x7 on the chest
   // brand tees carry a small pocket logo on the chest, clear of the collar, chains and pendants
   "OneXah Tee": { w: 3, c: "#1c2030", draw: () => sprite([".WW..", "W....", "W.W.W", "....W", "..WW."], 42, 31, { W: "#f4f6fa" }) },
-  // XAH Tee: the Xahau app icon as a pocket patch - navy rounded square, white X with its broken leg and the arrow
-  "XAH Tee": { w: 3, c: "#55596a", draw: () => sprite([".NNNNNNN.", "NWNNNWNNN", "NNWNWNNNN", "NNNWNNTNN", "NNWNWNTTN", "NWNNNNTNN", ".NNNNNNN."], 40, 30, { N: "#140a52", W: "#ffffff", T: "#e4e2f5" }) },
+  // XAH Tee: the Xahau mark as a small white pocket logo straight on the navy shirt (no patch): X plus the arrow
+  "XAH Tee": { w: 3, c: "#1d1554", draw: () => sprite(["W.W...", ".W..T.", "W.W.TT", "....T."], 43, 31, { W: "#ffffff", T: "#e4e2f5" }) },
   Hoodie: { w: 20, c: "#6b6f76", draw: () => merge(paint(I(SHIRT, box(37, 0, 40, N)), ramp("#55595f"), { outline: false }), solid(U(line([[21, 39], [20.5, 46]], 1), line([[26, 39], [26.5, 46]], 1)), "#eceff3")) },
   "Striped Shirt": { w: 15, c: "#f1efe9", draw: () => solid(MK((r, c) => has(SHIRT, r, c) && r % 3 === 0 && r > 38), "#1f2f57") },
   Suit: { w: 12, c: "#26272e", draw: () => merge(solid(I(SHIRT, poly([[18, 37], [29, 37], [25, 48], [22, 48]])), "#efeeea"), solid(I(SHIRT, poly([[22.5, 38], [24.5, 38], [25, 47], [22, 47]])), "#a3242f"), solid(I(SHIRT, U(line([[18, 37], [22, 46]], 1), line([[29, 37], [25, 46]], 1))), "#15161b")) },
